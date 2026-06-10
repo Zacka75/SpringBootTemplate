@@ -1,0 +1,2 @@
+BUILD VERSION 2.0.0
+1) Nuovo microservizio di Approvazioni per autorizzare le operazioni dei microservizi in scrittura in base al ruolo che restituisce l'Authorization Server

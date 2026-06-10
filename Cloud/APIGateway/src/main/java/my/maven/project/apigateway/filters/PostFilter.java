@@ -29,6 +29,7 @@ public class PostFilter extends ZuulFilter {
 		HttpServletResponse servletResponse = ctx.getResponse();
 		
 		log.info(String.format("Location = %s -- location = %s", servletResponse.getHeader("Location"), servletResponse.getHeader("location")));
+		log.info(String.format("Authorization = %s -- authorization = %s", servletResponse.getHeader("Authorization"), servletResponse.getHeader("authorization")));
 		
 		return null;
 	}

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0"
+             xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+<!-- <persistence-unit name="jpa" transaction-type="RESOURCE_LOCAL"> GLASSFISH VUOLE JTA -->
+  <persistence-unit name="jpa" transaction-type="JTA">
+<!-- 		<jta-data-source>java:/JpaDataSource</jta-data-source> -->
+
+    <!-- This provider is just an example. -->
+<!--     <provider>org.hibernate.ejb.HibernatePersistence</provider> -->
+	<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+<!--     <provider>org.apache.openjpa.persistence.PersistenceProviderImpl</provider> -->
+
+    <!-- This is where the magic will happen. -->
+    <class>my.maven.project.entity.User</class>
+<!-- 	<exclude-unlisted-classes>false</exclude-unlisted-classes> -->
+
+    <properties>
+    	<!-- Commons properties -->
+        <property name="javax.persistence.jdbc.driver"   value="org.h2.Driver"/>
+        <property name="javax.persistence.jdbc.url"      value="jdbc:h2:mem:test;DB_CLOSE_DELAY=-1"/>
+        <property name="javax.persistence.jdbc.user"     value="root"/>
+        <property name="javax.persistence.jdbc.password" value="root"/>
+<!--         <property name="javax.persistence.jdbc.url"      value="jdbc:h2:~/sampleh2db;TRACE_LEVEL_FILE=0"/> -->
+<!--         <property name="javax.persistence.jdbc.user"     value="test"/> -->
+<!--         <property name="javax.persistence.jdbc.password" value="test"/> --> 
+
+		<property name="javax.persistence.schema-generation.database.action" 		value="drop-and-create"/>
+		<property name="javax.persistence.schema-generation.create-source" 			value="script"/>
+		<property name="javax.persistence.schema-generation.create-script-source" 	value="META-INF/sql/schema.sql" />
+		<property name="javax.persistence.sql-load-script-source" 					value="META-INF/sql/data.sql" />
+		<property name="javax.persistence.schema-generation.drop-source" 			value="script" />
+		<property name="javax.persistence.schema-generation.drop-script-source" 	value="META-INF/sql/drop.sql" />     
+
+        <!-- You may of course put any properties you want here -->
+<!--    <property name="hibernate.default_schema" value="TODO: default test schema goes here" /> -->
+<!--    <property name="hibernate.id.new_generator_mappings" value="true"/> -->
+<!--    <property name="hibernate.connection.url" value="jdbc:mysql://localhost/jpadb" /> -->
+<!--    <property name="hibernate.connection.driver_class" value="com.mysql.jdbc.Driver" /> -->
+<!--    <property name="hibernate.connection.driver_class" value="org.h2.Driver"/> -->
+<!--    <property name="hibernate.connection.username" value="root" /> -->
+<!--    <property name="hibernate.connection.password" value="mukesh" /> -->
+<!--    <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/> -->
+<!--    <property name="hibernate.archive.autodetection" value="class" /> -->
+<!--    <property name="hibernate.show_sql" value="true" /> -->
+<!--    <property name="hibernate.format_sql" value="true" /> -->
+<!--    <property name="hbm2ddl.auto" value="update" /> -->
+<!--    <property name="hibernate.hbm2ddl.auto" value="create-drop"/> -->
+
+
+        <!-- EclipseLink specific properties - https://wiki.eclipse.org/EclipseLink/Examples/JPA/Logging https://wiki.eclipse.org/EclipseLink/Examples/Foundation/Logging -->
+<!--         <property name="eclipselink.target-server" value="JBoss"/> -->
+        <property name="eclipselink.target-database" value="HSQL"/> <!-- Derby -->
+ 
+ 		<!-- EclipseLink should create the database schema automatically -->
+        <property name="eclipselink.ddl-generation" value="drop-and-create-tables"/>
+        <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+        
+        <property name="eclipselink.create-ddl-jdbc-file-name" value="schema.sql"/>
+<!--         <property name="eclipselink.drop-ddl-jdbc-file-name" value="dropDDL_ddlGeneration.jdbc"/> -->
+
+<!--         <property name="eclipselink.ddl-generation.output-mode" value="both"/> -->
+<!-- 		 <property name="eclipselink.ddl-generation.output-mode" value="sql-script"/> -->
+
+<!--  		<property name="eclipselink.application-location" value="c:/javabeat-database-files"/> -->
+<!-- 		<property name="eclipselink.deploy-on-startup" value="false"/> -->
+
+<!-- 		<property name="eclipselink.create-dml-jdbc-file-name" value="data.sql"/> DON'T WORK -->
+
+        
+        <property name="eclipselink.debug" value="ALL"/>
+        <property name="eclipselink.weaving" value="static"/>
+        <property name="eclipselink.logging.level" value="FINEST"/>
+        <property name="eclipselink.logging.level.cache" value="FINEST"/>
+        
+        <!-- logging system generic properties -->
+        <property name="eclipselink.logging.timestamp"  value="false"/>
+        <property name="eclipselink.logging.thread"     value="false"/>
+        <property name="eclipselink.logging.session"    value="false"/>
+        <!-- debug : forces eclipselink to log exceptions before throwing them -->
+        <property name="eclipselink.logging.exceptions" value="false"/>
+        
+        <!-- Note: Setting eclipselink.logging.level to FINE is not sufficient (as of EclipseLink 2.4.0 - Juno), you have to set eclipselink.logging.level.sql to FINE. -->
+        <property name="eclipselink.logging.level.sql" value="FINEST"/>
+        <!-- enable SQL parameter binding visibility logging to override ER 329852 -->
+        <!-- The logging of SQL parameters can be enabled, or disabled through the following properties: -->
+        <property name="eclipselink.logging.parameters" value="true"/> 
+        
+        <property name="eclipselink.query-results-cache"  value="false"/>
+        <property name="eclipselink.cache.shared.default" value="false"/>
+        
+        <!-- custom SessionLog implementation to use apache commons logging 1.1 API (so log4J) -->
+<!--         <property name="eclipselink.logging.logger" value="org.eclipse.persistence.logging.CommonsLoggingSessionLog"/> -->
+<!--         <property name="eclipselink.logging.logger" value="org.eclipse.persistence.logging.slf4j.SLF4JLogger"/> -->
+        
+		<!-- By default the log output goes to System.out or your console. To configure the output to be logged to file the persistence unit property eclipselink.logging.file can be set: ESCLUDE LA CONSOLE -->
+        <property name="eclipselink.logging.file" value="eclipseLinkPersistentLogging.log"/>
+        
+		<!-- EclipseLink's logging service is plug-able and several different logging integrations are supported including java.util.logging. To enable java.util.logging the persistence unit property eclipselink.logging.logger can be set: -->
+<!-- 		<property name="eclipselink.logging.logger" value="JavaLogger"/> SBIANCA IL FILE output.log-->
+        <!-- new for 10.3.4.0 http://wiki.eclipse.org/EclipseLink/Examples/JPA/Logging#Server_Logging  -->
+<!--         <property name="eclipselink.logging.logger" value="DefaultLogger"/>  -->
+		<!-- Most Java EE application servers have their own logging. To integrate with an application servers logging set the logger type to, -->
+<!-- 		<property name="eclipselink.logging.logger" value="ServerLogger"/> -->
+<!-- 		<property name="eclipselink.logging.logger" value="org.eclipse.persistence.logging.DefaultSessionLog"/> SEMBREREBBE CON GLASSFISH -->
+
+			<!-- NON FUNZIONA! -->
+<!-- 		<property name="jdbc.persistence.logging"        value="true" /> -->
+<!-- 		<property name="jdbc.persistence.logfile"        value="JDBC.log" /> -->
+
+        
+        <!-- Openjpa properties -->  
+<!--        <property name="openjpa.Log" value="DefaultLevel=ERROR, Tool=ERROR"/>     -->   
+<!-- 		<property name="openjpa.Log" value="openjpa.jdbc.SQL=trace"/>      -->
+
+    </properties>
+  </persistence-unit>
+</persistence>

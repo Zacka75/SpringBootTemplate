@@ -1,0 +1,648 @@
+2024-06-07 17:12:49.301  INFO 30956 --- [main] my.maven.project.TemplateApplication     : Starting TemplateApplication using Java 1.8.0_361 on andrea-inspiron5570 with PID 30956 (/media/veracrypt1/workspaceJ2EE/Spring/SpringBootTemplate/Microservice/Prova_Connection_Pool/target/classes started by andrea in /media/veracrypt1/workspaceJ2EE/Spring/SpringBootTemplate/Microservice/Prova_Connection_Pool)
+2024-06-07 17:12:49.304  INFO 30956 --- [main] my.maven.project.TemplateApplication     : The following 7 profiles are active: "dev", "mysql", "jpa", "configuration-disable", "eureka-disable", "no-discovery", "security"
+2024-06-07 17:12:49.909  INFO 30956 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-06-07 17:12:49.973  INFO 30956 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 1 JPA repository interfaces.
+2024-06-07 17:12:50.471  INFO 30956 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8082 (http)
+2024-06-07 17:12:50.480  INFO 30956 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-06-07 17:12:50.480  INFO 30956 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.63]
+2024-06-07 17:12:50.551  INFO 30956 --- [main] o.a.c.c.C.[.[localhost].[/Template]      : Initializing Spring embedded WebApplicationContext
+2024-06-07 17:12:50.552  INFO 30956 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1192 ms
+2024-06-07 17:12:50.615 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : Driver class com.mysql.cj.jdbc.Driver found in Thread context class loader sun.misc.Launcher$AppClassLoader@18b4aac2
+2024-06-07 17:12:50.694 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - configuration:
+2024-06-07 17:12:50.696 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : allowPoolSuspension................................false
+2024-06-07 17:12:50.697 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : autoCommit................................true
+2024-06-07 17:12:50.697 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : catalog................................none
+2024-06-07 17:12:50.697 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : connectionInitSql................................none
+2024-06-07 17:12:50.697 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : connectionTestQuery................................none
+2024-06-07 17:12:50.698 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : connectionTimeout................................30000
+2024-06-07 17:12:50.698 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : dataSource................................none
+2024-06-07 17:12:50.698 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : dataSourceClassName................................none
+2024-06-07 17:12:50.698 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : dataSourceJNDI................................none
+2024-06-07 17:12:50.699 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : dataSourceProperties................................{password=<masked>}
+2024-06-07 17:12:50.699 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : driverClassName................................"com.mysql.cj.jdbc.Driver"
+2024-06-07 17:12:50.699 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : exceptionOverrideClassName................................none
+2024-06-07 17:12:50.700 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : healthCheckProperties................................{}
+2024-06-07 17:12:50.700 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : healthCheckRegistry................................none
+2024-06-07 17:12:50.700 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : idleTimeout................................600000
+2024-06-07 17:12:50.700 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : initializationFailTimeout................................1
+2024-06-07 17:12:50.701 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : isolateInternalQueries................................false
+2024-06-07 17:12:50.701 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : jdbcUrl................................jdbc:mysql://127.0.0.1:3306/usersDB
+2024-06-07 17:12:50.701 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : keepaliveTime................................0
+2024-06-07 17:12:50.701 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : leakDetectionThreshold................................0
+2024-06-07 17:12:50.701 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : maxLifetime................................1800000
+2024-06-07 17:12:50.702 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : maximumPoolSize................................10
+2024-06-07 17:12:50.702 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : metricRegistry................................none
+2024-06-07 17:12:50.702 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : metricsTrackerFactory................................none
+2024-06-07 17:12:50.702 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : minimumIdle................................10
+2024-06-07 17:12:50.703 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : password................................<masked>
+2024-06-07 17:12:50.703 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : poolName................................"HikariPool-1"
+2024-06-07 17:12:50.703 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : readOnly................................false
+2024-06-07 17:12:50.703 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : registerMbeans................................false
+2024-06-07 17:12:50.703 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : scheduledExecutor................................none
+2024-06-07 17:12:50.704 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : schema................................none
+2024-06-07 17:12:50.704 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : threadFactory................................internal
+2024-06-07 17:12:50.704 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : transactionIsolation................................default
+2024-06-07 17:12:50.704 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : username................................"adminuser"
+2024-06-07 17:12:50.704 DEBUG 30956 --- [main] com.zaxxer.hikari.HikariConfig           : validationTimeout................................5000
+2024-06-07 17:12:50.705  INFO 30956 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-06-07 17:12:51.033 DEBUG 30956 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6f6cc7da
+2024-06-07 17:12:51.035  INFO 30956 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-06-07 17:12:51.090  INFO 30956 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-06-07 17:12:51.135 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=1, active=0, idle=1, waiting=0)
+2024-06-07 17:12:51.153  INFO 30956 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.9.Final
+2024-06-07 17:12:51.153 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@9d247e3
+2024-06-07 17:12:51.171 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3891eb66
+2024-06-07 17:12:51.186 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@430c6589
+2024-06-07 17:12:51.203 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6db325e0
+2024-06-07 17:12:51.217 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3268393f
+2024-06-07 17:12:51.230 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@51dda844
+2024-06-07 17:12:51.243 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@40b02d7f
+2024-06-07 17:12:51.255 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@20072a3b
+2024-06-07 17:12:51.301 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4423f36
+2024-06-07 17:12:51.302 DEBUG 30956 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - After adding stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:12:51.323 DEBUG 30956 --- [main] o.h.c.internal.RegionFactoryInitiator    : Cannot default RegionFactory based on registered strategies as `[]` RegionFactory strategies were registered
+2024-06-07 17:12:51.324 DEBUG 30956 --- [main] o.h.c.internal.RegionFactoryInitiator    : Cache region factory : org.hibernate.cache.internal.NoCachingRegionFactory
+2024-06-07 17:12:51.341  INFO 30956 --- [main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2024-06-07 17:12:51.463  INFO 30956 --- [main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2024-06-07 17:12:52.059  INFO 30956 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2024-06-07 17:12:52.072  INFO 30956 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-06-07 17:12:52.342 TRACE 30956 --- [main] t.a.AnnotationTransactionAttributeSource : Adding transactional method 'my.maven.project.service.TemplateService.getAllUsers' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-07 17:12:52.536 DEBUG 30956 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2024-06-07 17:12:52.613 DEBUG 30956 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 3 mappings in 'requestMappingHandlerMapping'
+2024-06-07 17:12:52.633 DEBUG 30956 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2024-06-07 17:12:52.642 DEBUG 30956 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2024-06-07 17:12:52.756  INFO 30956 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8082 (http) with context path '/Template'
+2024-06-07 17:12:52.764  INFO 30956 --- [main] my.maven.project.TemplateApplication     : Started TemplateApplication in 3.903 seconds (JVM running for 4.473)
+2024-06-07 17:13:21.136 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:13:21.138 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:13:51.140 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:13:51.141 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:14:21.142 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:14:21.143 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:14:30.487  INFO 30956 --- [http-nio-8082-exec-1] o.a.c.c.C.[.[localhost].[/Template]      : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-06-07 17:14:30.487  INFO 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-06-07 17:14:30.488 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2024-06-07 17:14:30.488 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2024-06-07 17:14:30.488 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
+2024-06-07 17:14:30.489 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@10b3ea72
+2024-06-07 17:14:30.489 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@3661b732
+2024-06-07 17:14:30.490 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='true': request parameters and headers will be shown which may lead to unsafe logging of potentially sensitive data
+2024-06-07 17:14:30.490  INFO 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2024-06-07 17:14:30.501 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id/1", parameters={}
+2024-06-07 17:14:30.509 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:30.512 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:30.512 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:30.518 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:14:30.519 DEBUG 30956 --- [http-nio-8082-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:30.550 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:30.551 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:30 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:30.596 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:30.723 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/importUser", parameters={multipart}
+2024-06-07 17:14:30.767 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:30.768 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:30.768 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:30.769 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={multipart}
+2024-06-07 17:14:30.769 DEBUG 30956 --- [http-nio-8082-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:30.770 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:30.770 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:30 CEST 2024, status=404, error=Not Found, path=/Template/template/impor (truncated)...]
+2024-06-07 17:14:30.770 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:30.980 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/createUser", parameters={}
+2024-06-07 17:14:30.981 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:30.982 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:30.982 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:30.982 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:14:30.983 DEBUG 30956 --- [http-nio-8082-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:30.983 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:30.983 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:30 CEST 2024, status=404, error=Not Found, path=/Template/template/creat (truncated)...]
+2024-06-07 17:14:30.984 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.055 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/createUser", parameters={}
+2024-06-07 17:14:31.056 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.057 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.057 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.057 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:14:31.058 DEBUG 30956 --- [http-nio-8082-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.058 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.058 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/creat (truncated)...]
+2024-06-07 17:14:31.059 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.080 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:14:31.081 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.082 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.082 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.083 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:14:31.083 DEBUG 30956 --- [http-nio-8082-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.084 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.084 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.085 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.104 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/downloadFileByFilename", parameters={}
+2024-06-07 17:14:31.105 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.106 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.106 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.106 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:14:31.107 DEBUG 30956 --- [http-nio-8082-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.107 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.107 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/downl (truncated)...]
+2024-06-07 17:14:31.108 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.125 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findAllUsers", parameters={}
+2024-06-07 17:14:31.126 DEBUG 30956 --- [http-nio-8082-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to my.maven.project.controller.TemplateController#getAllUsers()
+2024-06-07 17:14:31.127  INFO 30956 --- [http-nio-8082-exec-7] m.m.p.controller.TemplateController      : INIZIO getAllUsers
+2024-06-07 17:14:31.140 TRACE 30956 --- [http-nio-8082-exec-7] o.s.t.i.TransactionInterceptor           : Getting transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:14:31.149 TRACE 30956 --- [http-nio-8082-exec-7] o.s.t.i.TransactionInterceptor           : Getting transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:14:31.388 DEBUG 30956 --- [http-nio-8082-exec-7] org.hibernate.SQL                        : select users0_.ID as id1_0_, users0_.DATA_AGGIORNAMENTO as data_agg2_0_, users0_.DATA_ATTIVAZIONE as data_att3_0_, users0_.DATA_CREAZIONE as data_cre4_0_, users0_.DATA_DISATTIVAZIONE as data_dis5_0_, users0_.IS_ENABLED as is_enabl6_0_, users0_.PASSWORD as password7_0_, users0_.USERNAME as username8_0_ from USERS users0_ order by users0_.ID asc
+2024-06-07 17:14:31.422  INFO 30956 --- [http-nio-8082-exec-7] org.hibernate.SQL_SLOW                   : SlowQuery: 14 milliseconds. SQL: 'HikariProxyPreparedStatement@1655313180 wrapping com.mysql.cj.jdbc.ClientPreparedStatement: select users0_.ID as id1_0_, users0_.DATA_AGGIORNAMENTO as data_agg2_0_, users0_.DATA_ATTIVAZIONE as data_att3_0_, users0_.DATA_CREAZIONE as data_cre4_0_, users0_.DATA_DISATTIVAZIONE as data_dis5_0_, users0_.IS_ENABLED as is_enabl6_0_, users0_.PASSWORD as password7_0_, users0_.USERNAME as username8_0_ from USERS users0_ order by users0_.ID asc'
+2024-06-07 17:14:31.444 TRACE 30956 --- [http-nio-8082-exec-7] o.s.t.i.TransactionInterceptor           : Completing transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:14:31.444 TRACE 30956 --- [http-nio-8082-exec-7] o.s.t.i.TransactionInterceptor           : Completing transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:14:31.447  INFO 30956 --- [http-nio-8082-exec-7] m.m.p.controller.TemplateController      : FINE getAllUsers - response: []
+2024-06-07 17:14:31.450 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json]
+2024-06-07 17:14:31.453 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[]]
+2024-06-07 17:14:31.455 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2024-06-07 17:14:31.482 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findAllUsers", parameters={}
+2024-06-07 17:14:31.483 DEBUG 30956 --- [http-nio-8082-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to my.maven.project.controller.TemplateController#getAllUsers()
+2024-06-07 17:14:31.483  INFO 30956 --- [http-nio-8082-exec-8] m.m.p.controller.TemplateController      : INIZIO getAllUsers
+2024-06-07 17:14:31.484 TRACE 30956 --- [http-nio-8082-exec-8] o.s.t.i.TransactionInterceptor           : Getting transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:14:31.485 TRACE 30956 --- [http-nio-8082-exec-8] o.s.t.i.TransactionInterceptor           : Getting transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:14:31.485 DEBUG 30956 --- [http-nio-8082-exec-8] org.hibernate.SQL                        : select users0_.ID as id1_0_, users0_.DATA_AGGIORNAMENTO as data_agg2_0_, users0_.DATA_ATTIVAZIONE as data_att3_0_, users0_.DATA_CREAZIONE as data_cre4_0_, users0_.DATA_DISATTIVAZIONE as data_dis5_0_, users0_.IS_ENABLED as is_enabl6_0_, users0_.PASSWORD as password7_0_, users0_.USERNAME as username8_0_ from USERS users0_ order by users0_.ID asc
+2024-06-07 17:14:31.488 TRACE 30956 --- [http-nio-8082-exec-8] o.s.t.i.TransactionInterceptor           : Completing transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:14:31.488 TRACE 30956 --- [http-nio-8082-exec-8] o.s.t.i.TransactionInterceptor           : Completing transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:14:31.489  INFO 30956 --- [http-nio-8082-exec-8] m.m.p.controller.TemplateController      : FINE getAllUsers - response: []
+2024-06-07 17:14:31.489 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json]
+2024-06-07 17:14:31.490 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[]]
+2024-06-07 17:14:31.490 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2024-06-07 17:14:31.509 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/uploadFile", parameters={multipart}
+2024-06-07 17:14:31.528 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.529 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.529 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.529 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={multipart}
+2024-06-07 17:14:31.530 DEBUG 30956 --- [http-nio-8082-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.530 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.530 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/uploa (truncated)...]
+2024-06-07 17:14:31.531 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.550 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : PUT "/Template/template/updateUser", parameters={}
+2024-06-07 17:14:31.550 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.551 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.551 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.552 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for PUT "/Template/error", parameters={}
+2024-06-07 17:14:31.552 DEBUG 30956 --- [http-nio-8082-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.552 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.553 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/updat (truncated)...]
+2024-06-07 17:14:31.553 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.557 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : PUT "/Template/template/updateUser", parameters={}
+2024-06-07 17:14:31.558 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.559 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.559 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.560 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for PUT "/Template/error", parameters={}
+2024-06-07 17:14:31.560 DEBUG 30956 --- [http-nio-8082-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.561 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.561 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/updat (truncated)...]
+2024-06-07 17:14:31.562 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.578 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/exportUser", parameters={}
+2024-06-07 17:14:31.579 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.580 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.580 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.580 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:14:31.581 DEBUG 30956 --- [http-nio-8082-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.581 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.581 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/expor (truncated)...]
+2024-06-07 17:14:31.582 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.597 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/uploadMultiFile", parameters={multipart}
+2024-06-07 17:14:31.601 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.602 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.602 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.603 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={multipart}
+2024-06-07 17:14:31.603 DEBUG 30956 --- [http-nio-8082-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.604 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.604 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/uploa (truncated)...]
+2024-06-07 17:14:31.605 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.621 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id/123", parameters={}
+2024-06-07 17:14:31.622 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.623 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.623 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.623 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:14:31.623 DEBUG 30956 --- [http-nio-8082-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.624 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.624 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.624 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.630 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id/123", parameters={}
+2024-06-07 17:14:31.630 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.631 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.631 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.632 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:14:31.632 DEBUG 30956 --- [http-nio-8082-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.633 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.633 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.634 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.655 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.655 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.657 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.657 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.657 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.658 DEBUG 30956 --- [http-nio-8082-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.658 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.658 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:14:31.659 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.669 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.670 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.671 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.671 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.671 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.673 DEBUG 30956 --- [http-nio-8082-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.673 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.673 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:14:31.674 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.685 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id=1", parameters={user_id:[1]}
+2024-06-07 17:14:31.686 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.686 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.687 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.687 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id=1", parameters={user_id:[1]}
+2024-06-07 17:14:31.687 DEBUG 30956 --- [http-nio-8082-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.688 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.688 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.689 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.703 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:14:31.703 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.704 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.704 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.705 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:14:31.705 DEBUG 30956 --- [http-nio-8082-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.706 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.706 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:14:31.706 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.720 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id2/", parameters={}
+2024-06-07 17:14:31.721 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.722 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.722 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.722 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:14:31.722 DEBUG 30956 --- [http-nio-8082-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.723 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.723 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.723 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.728 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:14:31.728 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.729 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.730 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.730 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:14:31.730 DEBUG 30956 --- [http-nio-8082-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.731 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.731 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.731 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.751 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id=10", parameters={user_id:[10]}
+2024-06-07 17:14:31.751 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.752 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.752 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.753 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id=10", parameters={user_id:[10]}
+2024-06-07 17:14:31.753 DEBUG 30956 --- [http-nio-8082-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.753 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.753 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:14:31.754 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.766 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.767 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.768 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.768 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.768 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.768 DEBUG 30956 --- [http-nio-8082-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.769 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.769 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.769 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:31.773 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.774 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:14:31.775 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:14:31.775 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:14:31.775 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:14:31.775 DEBUG 30956 --- [http-nio-8082-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:14:31.776 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:14:31.776 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:14:31 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:14:31.776 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:14:51.145 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:14:51.146 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:15:21.147 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:15:21.148 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:15:51.149 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:15:51.151 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:16:21.152 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:16:21.153 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:16:51.154 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:16:51.156 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:17:21.157 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:17:21.158 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:17:51.159 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:17:51.160 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:18:21.160 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:18:21.162 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:18:51.163 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:18:51.164 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:19:21.164 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:19:21.165 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:19:51.166 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:19:51.167 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:20:21.168 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:20:21.170 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:20:51.171 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:20:51.172 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:21:21.173 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:21:21.174 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:21:51.175 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:21:51.177 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:22:13.541 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id/1", parameters={}
+2024-06-07 17:22:13.542 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:13.545 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:13.545 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:13.546 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:22:13.546 DEBUG 30956 --- [http-nio-8082-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:13.547 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:13.547 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:13 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:13.547 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:13.687 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/importUser", parameters={multipart}
+2024-06-07 17:22:13.739 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:13.740 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:13.741 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:13.741 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={multipart}
+2024-06-07 17:22:13.741 DEBUG 30956 --- [http-nio-8082-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:13.742 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:13.742 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:13 CEST 2024, status=404, error=Not Found, path=/Template/template/impor (truncated)...]
+2024-06-07 17:22:13.743 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:13.990 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/createUser", parameters={}
+2024-06-07 17:22:13.990 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:13.991 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:13.991 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:13.991 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:22:13.992 DEBUG 30956 --- [http-nio-8082-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:13.992 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:13.992 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:13 CEST 2024, status=404, error=Not Found, path=/Template/template/creat (truncated)...]
+2024-06-07 17:22:13.993 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.084 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/createUser", parameters={}
+2024-06-07 17:22:14.084 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.085 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.086 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.086 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:22:14.086 DEBUG 30956 --- [http-nio-8082-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.087 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.087 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/creat (truncated)...]
+2024-06-07 17:22:14.087 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.111 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:22:14.111 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.112 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.112 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.113 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:22:14.113 DEBUG 30956 --- [http-nio-8082-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.114 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.114 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.115 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.137 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/downloadFileByFilename", parameters={}
+2024-06-07 17:22:14.138 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.139 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.139 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.139 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:22:14.140 DEBUG 30956 --- [http-nio-8082-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.140 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.140 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/downl (truncated)...]
+2024-06-07 17:22:14.141 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.161 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findAllUsers", parameters={}
+2024-06-07 17:22:14.162 DEBUG 30956 --- [http-nio-8082-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to my.maven.project.controller.TemplateController#getAllUsers()
+2024-06-07 17:22:14.162  INFO 30956 --- [http-nio-8082-exec-6] m.m.p.controller.TemplateController      : INIZIO getAllUsers
+2024-06-07 17:22:14.163 TRACE 30956 --- [http-nio-8082-exec-6] o.s.t.i.TransactionInterceptor           : Getting transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:22:14.163 TRACE 30956 --- [http-nio-8082-exec-6] o.s.t.i.TransactionInterceptor           : Getting transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:22:14.164 DEBUG 30956 --- [http-nio-8082-exec-6] org.hibernate.SQL                        : select users0_.ID as id1_0_, users0_.DATA_AGGIORNAMENTO as data_agg2_0_, users0_.DATA_ATTIVAZIONE as data_att3_0_, users0_.DATA_CREAZIONE as data_cre4_0_, users0_.DATA_DISATTIVAZIONE as data_dis5_0_, users0_.IS_ENABLED as is_enabl6_0_, users0_.PASSWORD as password7_0_, users0_.USERNAME as username8_0_ from USERS users0_ order by users0_.ID asc
+2024-06-07 17:22:14.167 TRACE 30956 --- [http-nio-8082-exec-6] o.s.t.i.TransactionInterceptor           : Completing transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:22:14.167 TRACE 30956 --- [http-nio-8082-exec-6] o.s.t.i.TransactionInterceptor           : Completing transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:22:14.169  INFO 30956 --- [http-nio-8082-exec-6] m.m.p.controller.TemplateController      : FINE getAllUsers - response: []
+2024-06-07 17:22:14.169 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json]
+2024-06-07 17:22:14.170 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[]]
+2024-06-07 17:22:14.170 DEBUG 30956 --- [http-nio-8082-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2024-06-07 17:22:14.208 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findAllUsers", parameters={}
+2024-06-07 17:22:14.209 DEBUG 30956 --- [http-nio-8082-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to my.maven.project.controller.TemplateController#getAllUsers()
+2024-06-07 17:22:14.209  INFO 30956 --- [http-nio-8082-exec-9] m.m.p.controller.TemplateController      : INIZIO getAllUsers
+2024-06-07 17:22:14.210 TRACE 30956 --- [http-nio-8082-exec-9] o.s.t.i.TransactionInterceptor           : Getting transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:22:14.211 TRACE 30956 --- [http-nio-8082-exec-9] o.s.t.i.TransactionInterceptor           : Getting transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:22:14.211 DEBUG 30956 --- [http-nio-8082-exec-9] org.hibernate.SQL                        : select users0_.ID as id1_0_, users0_.DATA_AGGIORNAMENTO as data_agg2_0_, users0_.DATA_ATTIVAZIONE as data_att3_0_, users0_.DATA_CREAZIONE as data_cre4_0_, users0_.DATA_DISATTIVAZIONE as data_dis5_0_, users0_.IS_ENABLED as is_enabl6_0_, users0_.PASSWORD as password7_0_, users0_.USERNAME as username8_0_ from USERS users0_ order by users0_.ID asc
+2024-06-07 17:22:14.214 TRACE 30956 --- [http-nio-8082-exec-9] o.s.t.i.TransactionInterceptor           : Completing transaction for [org.springframework.data.jpa.repository.support.SimpleJpaRepository.findAll]
+2024-06-07 17:22:14.214 TRACE 30956 --- [http-nio-8082-exec-9] o.s.t.i.TransactionInterceptor           : Completing transaction for [my.maven.project.service.TemplateService.getAllUsers]
+2024-06-07 17:22:14.216  INFO 30956 --- [http-nio-8082-exec-9] m.m.p.controller.TemplateController      : FINE getAllUsers - response: []
+2024-06-07 17:22:14.216 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json]
+2024-06-07 17:22:14.216 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[]]
+2024-06-07 17:22:14.217 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2024-06-07 17:22:14.233 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/uploadFile", parameters={multipart}
+2024-06-07 17:22:14.255 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.256 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.256 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.257 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={multipart}
+2024-06-07 17:22:14.257 DEBUG 30956 --- [http-nio-8082-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.257 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.258 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/uploa (truncated)...]
+2024-06-07 17:22:14.258 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.276 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : PUT "/Template/template/updateUser", parameters={}
+2024-06-07 17:22:14.276 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.277 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.278 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.278 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for PUT "/Template/error", parameters={}
+2024-06-07 17:22:14.278 DEBUG 30956 --- [http-nio-8082-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.278 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.278 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/updat (truncated)...]
+2024-06-07 17:22:14.279 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.282 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : PUT "/Template/template/updateUser", parameters={}
+2024-06-07 17:22:14.283 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.284 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.284 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.284 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for PUT "/Template/error", parameters={}
+2024-06-07 17:22:14.284 DEBUG 30956 --- [http-nio-8082-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.285 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.285 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/updat (truncated)...]
+2024-06-07 17:22:14.286 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.304 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/exportUser", parameters={}
+2024-06-07 17:22:14.305 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.306 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.306 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.306 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={}
+2024-06-07 17:22:14.307 DEBUG 30956 --- [http-nio-8082-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.307 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.307 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/expor (truncated)...]
+2024-06-07 17:22:14.308 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.322 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/Template/template/uploadMultiFile", parameters={multipart}
+2024-06-07 17:22:14.327 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.328 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.328 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.328 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/Template/error", parameters={multipart}
+2024-06-07 17:22:14.328 DEBUG 30956 --- [http-nio-8082-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.329 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.329 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/uploa (truncated)...]
+2024-06-07 17:22:14.329 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.345 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id/123", parameters={}
+2024-06-07 17:22:14.345 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.347 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.347 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.347 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:22:14.347 DEBUG 30956 --- [http-nio-8082-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.347 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.348 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.348 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.354 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id/123", parameters={}
+2024-06-07 17:22:14.355 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.356 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.357 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.357 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:22:14.358 DEBUG 30956 --- [http-nio-8082-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.358 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.359 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.359 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.381 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.381 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.382 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.382 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.382 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.382 DEBUG 30956 --- [http-nio-8082-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.383 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.383 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:22:14.383 DEBUG 30956 --- [http-nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.394 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.394 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.395 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.395 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.395 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.396 DEBUG 30956 --- [http-nio-8082-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.396 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.396 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:22:14.397 DEBUG 30956 --- [http-nio-8082-exec-9] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.411 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id=1", parameters={user_id:[1]}
+2024-06-07 17:22:14.411 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.412 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.412 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.413 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id=1", parameters={user_id:[1]}
+2024-06-07 17:22:14.413 DEBUG 30956 --- [http-nio-8082-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.413 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.414 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.414 DEBUG 30956 --- [http-nio-8082-exec-8] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.427 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:22:14.428 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.429 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.429 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.429 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:22:14.429 DEBUG 30956 --- [http-nio-8082-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.430 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.430 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:22:14.430 DEBUG 30956 --- [http-nio-8082-exec-7] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.444 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById/user_id2/", parameters={}
+2024-06-07 17:22:14.444 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.445 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.445 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.445 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error", parameters={}
+2024-06-07 17:22:14.446 DEBUG 30956 --- [http-nio-8082-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.446 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.446 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.446 DEBUG 30956 --- [http-nio-8082-exec-10] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.452 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:22:14.452 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.453 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.453 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.454 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id2=", parameters={user_id2:[]}
+2024-06-07 17:22:14.454 DEBUG 30956 --- [http-nio-8082-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.454 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.454 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.455 DEBUG 30956 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.475 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : DELETE "/Template/template/deleteUserById?user_id=10", parameters={user_id:[10]}
+2024-06-07 17:22:14.476 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.476 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.477 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.477 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for DELETE "/Template/error?user_id=10", parameters={user_id:[10]}
+2024-06-07 17:22:14.477 DEBUG 30956 --- [http-nio-8082-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.478 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.478 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/delet (truncated)...]
+2024-06-07 17:22:14.478 DEBUG 30956 --- [http-nio-8082-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.492 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.492 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.493 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.493 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.493 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.494 DEBUG 30956 --- [http-nio-8082-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.494 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.494 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.495 DEBUG 30956 --- [http-nio-8082-exec-3] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:14.499 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : GET "/Template/template/findUserById?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.499 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2024-06-07 17:22:14.500 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
+2024-06-07 17:22:14.500 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2024-06-07 17:22:14.501 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/Template/error?user_id=123", parameters={user_id:[123]}
+2024-06-07 17:22:14.501 DEBUG 30956 --- [http-nio-8082-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2024-06-07 17:22:14.501 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [application/json] and supported [application/json, application/*+json, application/json, application/*+json]
+2024-06-07 17:22:14.502 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Fri Jun 07 17:22:14 CEST 2024, status=404, error=Not Found, path=/Template/template/findU (truncated)...]
+2024-06-07 17:22:14.502 DEBUG 30956 --- [http-nio-8082-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2024-06-07 17:22:21.178 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:22:21.179 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:22:51.180 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:22:51.181 DEBUG 30956 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:23:24.200  INFO 31475 --- [main] my.maven.project.TemplateApplication     : Starting TemplateApplication using Java 1.8.0_361 on andrea-inspiron5570 with PID 31475 (/media/veracrypt1/workspaceJ2EE/Spring/SpringBootTemplate/Microservice/Prova_Connection_Pool/target/classes started by andrea in /media/veracrypt1/workspaceJ2EE/Spring/SpringBootTemplate/Microservice/Prova_Connection_Pool)
+2024-06-07 17:23:24.204  INFO 31475 --- [main] my.maven.project.TemplateApplication     : The following 7 profiles are active: "dev", "mysql", "jpa", "configuration-disable", "eureka-disable", "no-discovery", "security"
+2024-06-07 17:23:24.804  INFO 31475 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-06-07 17:23:24.866  INFO 31475 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 1 JPA repository interfaces.
+2024-06-07 17:23:25.360  INFO 31475 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8082 (http)
+2024-06-07 17:23:25.379  INFO 31475 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-06-07 17:23:25.379  INFO 31475 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.63]
+2024-06-07 17:23:25.450  INFO 31475 --- [main] o.a.c.c.C.[.[localhost].[/Template]      : Initializing Spring embedded WebApplicationContext
+2024-06-07 17:23:25.451  INFO 31475 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1200 ms
+2024-06-07 17:23:25.509 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : Driver class com.mysql.cj.jdbc.Driver found in Thread context class loader sun.misc.Launcher$AppClassLoader@18b4aac2
+2024-06-07 17:23:25.589 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - configuration:
+2024-06-07 17:23:25.591 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : allowPoolSuspension................................false
+2024-06-07 17:23:25.591 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : autoCommit................................true
+2024-06-07 17:23:25.591 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : catalog................................none
+2024-06-07 17:23:25.591 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : connectionInitSql................................none
+2024-06-07 17:23:25.592 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : connectionTestQuery................................none
+2024-06-07 17:23:25.592 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : connectionTimeout................................30000
+2024-06-07 17:23:25.592 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : dataSource................................none
+2024-06-07 17:23:25.592 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : dataSourceClassName................................none
+2024-06-07 17:23:25.592 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : dataSourceJNDI................................none
+2024-06-07 17:23:25.593 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : dataSourceProperties................................{password=<masked>}
+2024-06-07 17:23:25.593 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : driverClassName................................"com.mysql.cj.jdbc.Driver"
+2024-06-07 17:23:25.593 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : exceptionOverrideClassName................................none
+2024-06-07 17:23:25.593 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : healthCheckProperties................................{}
+2024-06-07 17:23:25.593 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : healthCheckRegistry................................none
+2024-06-07 17:23:25.593 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : idleTimeout................................600000
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : initializationFailTimeout................................1
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : isolateInternalQueries................................false
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : jdbcUrl................................jdbc:mysql://127.0.0.1:3306/usersDB
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : keepaliveTime................................0
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : leakDetectionThreshold................................0
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : maxLifetime................................1800000
+2024-06-07 17:23:25.594 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : maximumPoolSize................................10
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : metricRegistry................................none
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : metricsTrackerFactory................................none
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : minimumIdle................................10
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : password................................<masked>
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : poolName................................"HikariPool-1"
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : readOnly................................false
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : registerMbeans................................false
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : scheduledExecutor................................none
+2024-06-07 17:23:25.595 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : schema................................none
+2024-06-07 17:23:25.596 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : threadFactory................................internal
+2024-06-07 17:23:25.596 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : transactionIsolation................................default
+2024-06-07 17:23:25.596 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : username................................"adminuser"
+2024-06-07 17:23:25.596 DEBUG 31475 --- [main] com.zaxxer.hikari.HikariConfig           : validationTimeout................................5000
+2024-06-07 17:23:25.596  INFO 31475 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-06-07 17:23:25.919 DEBUG 31475 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@17222c11
+2024-06-07 17:23:25.921  INFO 31475 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-06-07 17:23:25.976  INFO 31475 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-06-07 17:23:26.022 DEBUG 31475 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=1, active=0, idle=1, waiting=0)
+2024-06-07 17:23:26.039  INFO 31475 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.9.Final
+2024-06-07 17:23:26.040 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5abe7e28
+2024-06-07 17:23:26.057 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6b2e65ea
+2024-06-07 17:23:26.075 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2438049d
+2024-06-07 17:23:26.087 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3edfdf5f
+2024-06-07 17:23:26.099 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6f0d314a
+2024-06-07 17:23:26.115 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@38e03b59
+2024-06-07 17:23:26.131 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73551fec
+2024-06-07 17:23:26.145 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7af12e68
+2024-06-07 17:23:26.158 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5d527552
+2024-06-07 17:23:26.158 DEBUG 31475 --- [HikariPool-1 connection adder] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - After adding stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:23:26.212 DEBUG 31475 --- [main] o.h.c.internal.RegionFactoryInitiator    : Cannot default RegionFactory based on registered strategies as `[]` RegionFactory strategies were registered
+2024-06-07 17:23:26.213 DEBUG 31475 --- [main] o.h.c.internal.RegionFactoryInitiator    : Cache region factory : org.hibernate.cache.internal.NoCachingRegionFactory
+2024-06-07 17:23:26.232  INFO 31475 --- [main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2024-06-07 17:23:26.358  INFO 31475 --- [main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2024-06-07 17:23:26.955  INFO 31475 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2024-06-07 17:23:26.968  INFO 31475 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-06-07 17:23:27.239 TRACE 31475 --- [main] t.a.AnnotationTransactionAttributeSource : Adding transactional method 'my.maven.project.service.TemplateService.getAllUsers' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-07 17:23:27.448 DEBUG 31475 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2024-06-07 17:23:27.530 DEBUG 31475 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 3 mappings in 'requestMappingHandlerMapping'
+2024-06-07 17:23:27.555 DEBUG 31475 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2024-06-07 17:23:27.567 DEBUG 31475 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2024-06-07 17:23:27.687  INFO 31475 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8082 (http) with context path '/Template'
+2024-06-07 17:23:27.696  INFO 31475 --- [main] my.maven.project.TemplateApplication     : Started TemplateApplication in 3.936 seconds (JVM running for 4.503)
+2024-06-07 17:23:56.023 DEBUG 31475 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:23:56.024 DEBUG 31475 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.
+2024-06-07 17:24:26.026 DEBUG 31475 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Pool stats (total=10, active=0, idle=10, waiting=0)
+2024-06-07 17:24:26.027 DEBUG 31475 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Fill pool skipped, pool is at sufficient level.

@@ -3,18 +3,17 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	
-	<groupId>my.maven.project.SpringBootTemplate.cloud.servicediscovery</groupId>
 	<artifactId>ServiceDiscovery</artifactId>
 	<packaging>jar</packaging>
 	
 	<name>ServiceDiscovery</name>
 	<description>Service Discovery</description>
-	<url>http://localhost:8761/ http://localhost:8761/eureka/apps http://localhost:8761/eureka/apps/DME_Template</url>
+	<url>http://localhost:8761/ http://localhost:8761/eureka/apps http://localhost:8761/eureka/apps/Template</url>
 	
 	<parent>
 		<groupId>my.maven.project.SpringBootTemplate.cloud</groupId>
 		<artifactId>Cloud</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+		<version>1.0.0</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>	
 

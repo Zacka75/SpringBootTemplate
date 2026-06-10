@@ -1,0 +1,58 @@
+version: '3.7'
+
+# https://www.cloudsavvyit.com/14508/how-to-assign-a-static-ip-to-a-docker-container/
+networks:
+
+  logstash-net:
+    driver: bridge
+#    driver: overlay	
+#    ipam:
+#      config:
+#        - subnet: 172.22.0.0/16
+#    external:
+#      name: ssmnet
+
+services:
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.15.2
+#    build:
+#      context: logstash/
+#      args:
+#        ELK_VERSION: $ELK_VERSION
+    container_name: logstash
+    hostname: logstash
+    ports:
+      - 9600:9600
+      - 8089:8089
+#    volumes:
+#    - settings:/usr/share/logstash/pipeline/
+#    - ./settings/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+#    - ./settings/pipelines.yml:/usr/share/logstash/config/pipelines.yml
+#    - ./pipelines:/usr/share/logstash/pipeline:ro
+#    - ./data:/usr/share/logstash/data
+    volumes:
+      - type: bind
+        source: ./settings/logstash.yml
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+      - type: bind
+#        source: ./logstash/pipeline
+        source: ./pipelines
+        target: /usr/share/logstash/pipeline
+        read_only: true
+#      - type: bind
+#        source: ./data
+#        target: /usr/share/logs/
+#        read_only: true
+    environment:
+      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
+#    depends_on:
+#      - elasticsearch
+    networks:
+      - logstash-net
+
+volumes:
+  settings:
+    driver: local
+

@@ -1,0 +1,276 @@
+version: '3.9'
+
+# https://www.cloudsavvyit.com/14508/how-to-assign-a-static-ip-to-a-docker-container/
+#sudo docker-compose build --no-cache  
+#sudo docker-compose --verbose up
+#sudo docker-compose down
+
+#sudo docker system prune --all
+#sudo docker-compose down --rmi all -v --remove-orphans
+
+#sudo docker network create dockernetwork --driver bridge
+#sudo docker network inspect dockernetwork
+
+#sudo docker exec -it Template /bin/sh
+
+#https://stackoverflow.com/questions/31746182/docker-compose-wait-for-container-x-before-starting-y
+#https://docs.docker.com/compose/compose-file/05-services/#healthcheck
+#https://docs.docker.com/compose/compose-file/compose-file-v3/
+
+networks:
+
+  ssmnet:
+    driver: bridge
+#    driver: overlay	# PER docker-swarm
+    ipam:
+      config:
+        - subnet: 172.22.0.0/16
+#    external:
+#      name: ssmnet     # VUOLE UNA RETE ESTERNA ESISTENTE
+
+services:
+
+  mysqlserver:
+    container_name: mysqlcontainer
+#    image: mysql:8.0.23
+    build: ./database/MySQL/
+#    build: ./build/mysql/ #this is pointing to my Dockerfile
+#    command: --default-authentication-plugin=mysql_native_password # NON CONOSCE QUESTA PROPERTY
+#    command: mysqld --user=root
+#    command: mysqld --init-file="/tmp/database/install_db.sql"
+#    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+#    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --init-file /docker-entrypoint-initdb.d/init.sql  
+#    restart: always
+#    env_file: .env
+    ports:
+      - 3306:3306
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.6
+    environment:
+#      - MYSQL_PORT=3306
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+      - MYSQL_USER=system
+      - MYSQL_PASSWORD=system
+      - MYSQL_DATABASE=securityDB
+    volumes:
+#      - ./mysql/data:/var/lib/mysql:rw # NOK NON RIESCE A SCRIVERE SU PARTIZIONI NTFS
+#      - ~/mysql/data:/var/lib/mysql # NOK NON SI RIESCE A CAPIRE DOVE PUNTA, NON E' LA HOME
+      - /home/andrea/mysql/data:/var/lib/mysql
+    healthcheck:
+#      test: ["CMD", "nc", "-z","localhost", "3306"]
+#      test: curl -f http://localhost:3306 || exit 1 # TEST DEL CONTAINER TRAMITE curl PER OTTENERE UNA RISPOSTA DAL CONTAINER ( DEFAULT = "NONE" )
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uandrea", "-pandrea"]
+#      test: ["CMD-SHELL", "curl -f http://localhost:3306 || exit 1"]
+      interval: 10s # SPECIFICA IL TEMPO O L'INTERVALLO TEMPORALE DA ASPETTARE PRIMA DI ESEGUIRE IL PROCESSO DI HEALTHCHECK SARA' ESEGUITO E QUINDI LA SUA TEMPORIZZAZIONE ( DEFAULT = 30s )
+#      timeout: 60s # DEFINISCE LA DURATA TEMPORALE PER ASPETTARE CHE UN HEALTHCHECK RITORNI UN EXIT CODE PRIMA DI DICHIARARLO FAILED ( DEFAULT = 30s )
+      retries: 5 # USATO PER DEFINIRE IN NUMERO DI TENTATIVI HEALTHCHECK FALLITI RICHIESTI PER DICHIARARE UN CONTAINER COME UNHEALTHY ( DEFAULT = 3 )
+      start_period: 20s ( DEFAULT = 0s ) # SPECIFICA IL NUMERO DI SECONDI CHE IL CONTAINER HA BISOGNO PER IL BOOTSTRAP; DURANTE QUESTO PERIODO, UN CONTROLLO HEALTCHECK CON UN CODICE D'USCITA MAGGIORE DI 1 NON MARCHERA' IL CONTAINER COME UNHEALTHY, MENTRE UN CODICE UGUALE A 0 MARKERA' IL CONTAINER COME HEALTHY
+
+  rabbitmq:
+    container_name: "rabbitmq"
+    image: rabbitmq:3.8-management
+    environment:
+      - RABBITMQ_DEFAULT_USER=rabbit
+      - RABBITMQ_DEFAULT_PASS=rabbit
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.11
+
+#Kafka takes the support of Zookeeper to handle load balancing (like Netflix Eureka in Microservices).
+  zookeeper:
+#    image: 'bitnami/zookeeper:latest'
+#    image: wurstmeister/zookeeper:latest
+    build: ./Stream/Kafka/Zookeeper
+    container_name: zookeeper
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.3
+    ports:
+      - '2181:2181'
+    environment:
+      - ALLOW_ANONYMOUS_LOGIN=yes
+      - ZOO_ENABLE_AUTH=yes
+      - ZOO_SERVER_USERS=kafka
+      - ZOO_SERVER_PASSWORDS=kafka_password
+
+  kafka1:
+#    image: 'bitnami/kafka:latest'
+#    image: wurstmeister/kafka:latest
+    build: ./Stream/Kafka/Kafka1
+    container_name: Kafka1
+#    hostname: kafka.example.com
+#    command: /opt/bitnami/kafka/bin/kafka-topics.sh --create --topic users --bootstrap-server kafka:9092 --partitions 1 --replication-factor 1
+#    command: /kafka/bin/kafka-topics.sh --create --topic users --bootstrap-server kafka:9092 --partitions 1 --replication-factor 1
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.4
+    ports:
+      - '9093:9092'
+    expose:
+      - "9093"
+    environment:
+#      - KAFKA_BROKER_ID=1
+#ERROR: No listener or advertised hostname configuration provided in environment. Please define KAFKA_LISTENERS / (deprecated) KAFKA_ADVERTISED_HOST_NAME
+#      - KAFKA_ADVERTISED_HOST_NAME=localhost
+      - KAFKA_LISTENERS=PLAINTEXT://:9092
+#      - KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092
+#testStreams-a5105632-84d9-49c0-9c4a-62999613b2ef-StreamThread-1" org.apache.kafka.streams.errors.StreamsException: Deserialization exception handler is set to fail upon a deserialization error. If you would rather have the streaming pipeline continue after a deserialization error, please set the default.deserialization.exception.handler appropriately.
+#      - KAFKA_LISTENERS=PLAINTEXT://127.0.0.1:9092
+#org.apache.kafka.common.errors.TimeoutException: Topic usersStream not present in metadata after 60000 ms.
+#      - KAFKA_LISTENERS=CLIENT://:9092,EXTERNAL://:9093 
+#Error creating broker listeners from 'CLIENT://:9092,EXTERNAL://:9093': No security protocol defined for listener CLIENT: No security protocol defined for listener INTERNAL
+#      - KAFKA_LISTENERS=INTERNAL://:9093,CLIENT://:9092 
+#Error creating broker listeners from 'INTERNAL://:9093,CLIENT://:9092': No security protocol defined for listener INTERNAL: No security protocol defined for listener INTERNAL
+#      - KAFKA_LISTENERS= INSIDE://0.0.0.0:9093,OUTSIDE://0.0.0.0:9092 
+#Error creating broker listeners from 'INSIDE://0.0.0.0:9093,OUTSIDE://0.0.0.0:9092': No security protocol defined for listener INSIDE: No security protocol defined for listener INSIDE
+#      - KAFKA_LISTENERS=SASL_SSL://:9092 
+#: requirement failed: Each listener must have a different port, listeners: PLAINTEXT://:9092,SASL_SSL://:9092
+
+#requirement failed: inter.broker.listener.name must be a listener name defined in advertised.listeners. The valid options based on currently configured listeners are SASL_SSL
+#ERROR: missing mandatory config: KAFKA_ZOOKEEPER_CONNECT
+      - KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181
+
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:9092
+#      - KAFKA_CFG_ADVERTISED_LISTENERS=CLIENT://kafka:9092,EXTERNAL://localhost:9093
+#      - KAFKA_ADVERTISED_LISTENERS=SASL_SSL://:9092
+#      - KAFKA_CFG_ADVERTISED_LISTENERS=INTERNAL://kafka:9093,CLIENT://kafka:9092
+#      - KAFKA_ADVERTISED_LISTENERS= INSIDE://kafka:9093,OUTSIDE://localhost:9092
+#      - KAFKA_ADVERTISED_LISTENERS= PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT
+#      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CLIENT:PLAINTEXT,EXTERNAL:PLAINTEXT
+#      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=SASL_SSL:PLAINTEXT
+#      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=INTERNAL:SSL,CLIENT:SASL_SSL
+#      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=INSIDE:PLAINTEXT,OUTSIDE:PLAINTEXT
+#      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+#      - KAFKA_INTER_BROKER_LISTENER_NAME=CLIENT
+#      - KAFKA_INTER_BROKER_LISTENER_NAME=SASL_SSL
+#      - KAFKA_INTER_BROKER_LISTENER_NAME=CLIENT
+#ConfigException: Listener with name CLIENT defined in inter.broker.listener.name not found in listener.security.protocol.map.
+#      - KAFKA_INTER_BROKER_LISTENER_NAME= INSIDE
+#ConfigException: Listener with name INSIDE defined in inter.broker.listener.name not found in listener.security.protocol.map.
+
+      - KAFKA_CERTIFICATE_PASSWORD=certificatePassword123
+      - KAFKA_TLS_TYPE=JKS # or PEM
+
+      - ALLOW_PLAINTEXT_LISTENER=yes
+
+#      - KAFKA_CREATE_TOPICS= "test:1:1:compact"
+
+      - KAFKA_AUTO_CREATE_TOPICS_ENABLE= true
+
+      - KAFKA_ZOOKEEPER_USER=kafka
+      - KAFKA_ZOOKEEPER_PASSWORD=kafka_password
+      - KAFKA_CLIENT_USER=user
+      - KAFKA_CLIENT_PASSWORD=password
+
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+
+      - KAFKA_ADVERTISED_PORT=9092
+
+    depends_on:
+      - zookeeper
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Both .jks and .pem files are supported
+      # - './kafka.keystore.pem:/opt/bitnami/kafka/config/certs/kafka.keystore.pem:ro'
+      # - './kafka.keystore.key:/opt/bitnami/kafka/config/certs/kafka.keystore.key:ro'
+      # - './kafka.truststore.pem:/opt/bitnami/kafka/config/certs/kafka.truststore.pem:ro'
+#      - './kafka.keystore.jks:/opt/bitnami/kafka/config/certs/kafka.keystore.jks:ro'
+#      - './kafka.truststore.jks:/opt/bitnami/kafka/config/certs/kafka.truststore.jks:ro'
+
+#    entrypoint: /bin/bash
+#    stdin_open: true
+#    tty: true
+
+  kafka2:
+    build: ./Stream/Kafka/Kafka2
+    container_name: Kafka2
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.5
+    ports:
+      - '9094:9092'
+    expose:
+      - "9094"
+    environment:
+      - KAFKA_LISTENERS=PLAINTEXT://:9092
+      - KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:9092
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      - KAFKA_CERTIFICATE_PASSWORD=certificatePassword123
+      - KAFKA_TLS_TYPE=JKS # or PEM
+      - ALLOW_PLAINTEXT_LISTENER=yes
+      - KAFKA_CREATE_TOPICS="test:1:1:compact"
+      - KAFKA_AUTO_CREATE_TOPICS_ENABLE=true
+      - KAFKA_ZOOKEEPER_USER=kafka
+      - KAFKA_ZOOKEEPER_PASSWORD=kafka_password
+      - KAFKA_CLIENT_USER=user
+      - KAFKA_CLIENT_PASSWORD=password
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+      - KAFKA_ADVERTISED_PORT=9092
+    depends_on:
+      - zookeeper
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./Kafka2/server.properties:/kafka/config/server.properties
+#      - ./Kafka2/data/:/tmp/kafka-logs/
+
+#  myapp:
+#    image: 'YOUR_APPLICATION_IMAGE'
+#    networks:
+#      - app-tier
+#    environment:
+#      - KAFKA_CFG_ZOOKEEPER_CONNECT=zookeeper:2181
+#      - ALLOW_PLAINTEXT_LISTENER=yes
+#+     - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CLIENT:PLAINTEXT,EXTERNAL:PLAINTEXT
+#+     - KAFKA_CFG_LISTENERS=CLIENT://:9092,EXTERNAL://:9093
+#+     - KAFKA_CFG_ADVERTISED_LISTENERS=CLIENT://kafka:9092,EXTERNAL://localhost:9093
+#+     - KAFKA_INTER_BROKER_LISTENER_NAME=CLIENT
+
+
+volumes:
+  data01:
+    driver: local
+  data02:
+    driver: local
+  certs:
+    driver: local
+
+#volumes:
+#    mysql_data:
+#    mysql_config:
+#    db-data:
+#      external: true
+
+#  postgres:
+#    image: postgres:11.2-alpine
+#    environment:
+#      POSTGRES_PASSWORD: root
+#      POSTGRES_USER: root
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - ./init-db/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+#      - ./databasePSQL/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+
+#	mariadb:
+#	  image: mariadb
+#	  ports:
+#	     - 3306:3306
+#	  expose:
+#	     - 3306
+#	  volumes:
+#	     - ./docker/mariadb/data:/var/lib/mysql:rw
+#	     - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+#	  environment:
+#	     MYSQL_ALLOW_EMPTY_PASSWORD: "yes"

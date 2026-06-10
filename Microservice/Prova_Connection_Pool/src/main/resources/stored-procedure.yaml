@@ -1,0 +1,16 @@
+  jpa:
+    database-platform: org.hibernate.dialect.Oracle12cDialect
+    open-in-view: false
+    show-sql: false
+    generate-ddl: false
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+        session.events.log.LOG_QUERIES_SLOWER_THAN_MS: 1
+        dialect: org.hibernate.dialect.Oracle12cDialect
+        ddl-auto: validate 
+        temp:
+          use_jdbc_metadata_defaults: false  
+        proc:
+          param_null_passing: true # PER PERMETTERE ALLE STORED PROCEDURE DI ACCETTARE PARAMETRI IN INPUT A NULL

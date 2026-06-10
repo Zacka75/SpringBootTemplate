@@ -1,0 +1,89 @@
+version: '3.7'
+
+# https://www.cloudsavvyit.com/14508/how-to-assign-a-static-ip-to-a-docker-container/
+#sudo docker-compose build   
+#sudo docker-compose up
+#sudo docker-compose down
+networks:
+
+  ssmnet:
+    driver: bridge
+#    driver: overlay	
+    ipam:
+      config:
+        - subnet: 172.22.0.0/16
+#    external:
+#      name: ssmnet
+
+services:
+
+  mysqlserver:
+#    image: mysql:8.0.23 # mysqlserver uses an image, skipping
+    build: .
+#    build: ./build/mysql/ #this is pointing to my Dockerfile
+    container_name: mysqlcontainer
+#    command: --default-authentication-plugin=mysql_native_password # NON CONOSCE QUESTA PROPERTY
+#    command: mysqld --user=root
+#    command: mysqld --init-file="/tmp/database/install_db.sql"
+#    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+#    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --init-file /docker-entrypoint-initdb.d/init.sql  
+#    restart: always
+    ports:
+      - 3306:3306
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.6
+    environment:
+#      - MYSQL_PORT=3306
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+      - MYSQL_USER=system
+      - MYSQL_PASSWORD=system
+      - MYSQL_DATABASE=securityDB
+#      - MYSQL_URL=jdbc:mysql://mysqlserver/petclinic	
+#    env_file: environment.env
+    volumes:
+#      - ./mysql/data:/var/lib/mysql:rw # NOK NON RIESCE A SCRIVERE SU PARTIZIONI NTFS
+#      - ~/mysql/data:/var/lib/mysql # NOK NON SI RIESCE A CAPIRE DOVE PUNTA, NON E' LA HOME
+      - /home/andrea/mysql/data:/var/lib/mysql
+#      - .schema_users.sql:/docker-entrypoint-initdb.d/5_schema.sql:rw # :ro A VOLTE DA ERRORE PERMESSO NEGATO
+#      - .data_users.sql:/docker-entrypoint-initdb.d/6_data.sql
+#      - mysql_data:/var/lib/mysql # The designated data directory /var/lib/mysql/ is unusable. You can remove all files that the server added to it.
+#      - mysql_config:/etc/mysql/conf.d
+#      - db-data:/docker-entrypoint-initdb.d
+#      - db-data:/volume_data:myUser:myGroup
+#    healthcheck:
+#      test: "/usr/bin/mysql --user=root --password=password --execute \"SHOW DATABASES;\""
+#      interval: 2s
+#      timeout: 20s
+#      retries: 10
+
+#volumes:
+#    mysql_data:
+#    mysql_config:
+#    db-data:
+#      external: true # ERROR: Volume mysql_data declared as external, but could not be found. Please create the volume manually using `docker volume create --name=mysql_data` and try again.
+#      driver: local
+
+#  postgres:
+#    image: postgres:11.2-alpine
+#    environment:
+#      POSTGRES_PASSWORD: root
+#      POSTGRES_USER: root
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - ./init-db/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+#      - ./databasePSQL/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+
+#	mariadb:
+#	  image: mariadb
+#	  ports:
+#	     - 3306:3306
+#	  expose:
+#	     - 3306
+#	  volumes:
+#	     - ./docker/mariadb/data:/var/lib/mysql:rw
+#	     - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+#	  environment:
+#	     MYSQL_ALLOW_EMPTY_PASSWORD: "yes"

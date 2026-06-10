@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: template
+  name: template
+  namespace: template  
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: template
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: template
+    spec:
+      containers:
+        - name: template
+#          env
+#            - name: SPRING_PROFILES_ACTIVE
+#              value: docker,dev,mysql,jpa,configuration,eureka,discovery
+#          image: infoserviziweb/template
+#          image: docker.io/library/template:latest # OK
+          image: template
+          imagePullPolicy: Never
+#          livenessProbe:
+#            exec:
+#              command:
+#                - sh status.sh
+#            initialDelaySeconds: 10
+          ports:
+            - containerPort: 8082
+              hostPort: 8082
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: template-claim0
+              mountPath: /logs
+            - name: template-claim1
+              mountPath: /settings
+      hostname: template
+      restartPolicy: Always
+      volumes:
+        - name: template-claim0
+          persistentVolumeClaim:
+            claimName: template-claim0
+        - name: template-claim1
+          configMap:
+            name: template-configmap
+#            defaultMode: 0744
+            items:
+            - key: "application.properties"
+              path: "application.properties"
+            - key: "application-dev.properties"
+              path: "application-dev.properties"
+            - key: "application-eureka.properties"
+              path: "application-eureka.properties"
+            - key: "application-configuration-disable.properties"
+              path: "application-configuration-disable.properties"
+            - key: "application-jpa.properties"
+              path: "application-jpa.properties"
+            - key: "application-mysql.properties"
+              path: "application-mysql.properties"
+            - key: "application-rabbitmq-disable.properties"
+              path: "application-rabbitmq-disable.properties"
+status: {}

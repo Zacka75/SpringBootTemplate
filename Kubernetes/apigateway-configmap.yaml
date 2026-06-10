@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: apigateway-configmap
+  namespace: template
+data:
+
+  application.properties: |
+    spring.profiles.active=routeK8s,eureka
+    spring.application.name=APIGateway
+    server.port=8080
+
+    logging.level.org.springframework=INFO
+    logging.level.org.springframework.web=DEBUG
+    logging.level.org.springframework.cloud=DEBUG
+    logging.level.org.springframework.security=DEBUG
+    logging.level.=error
+
+    oauth-check-token-url=http://securityserver:8081/security-server/oauth/check_token
+    #oauth-check-token-url=http://SECURITYSERVER/security-server/oauth/check_token # I/O error on POST request for "http://SECURITYSERVER/security-server/oauth/check_token": Operation timed out
+    oauth-check-token-clientId=system
+    oauth-check-token-clientSecret=system
+
+  application-routeK8s.properties: |
+    zuul.routes.SecurityServer.path=/SecurityAPI/**
+    zuul.routes.SecurityServer.url=http://securityserver:8081
+    zuul.routes.SecurityServer.stripPrefix=true
+    zuul.routes.SecurityServer.sensitiveHeaders=
+
+    zuul.routes.Template.path=/TemplateAPI/**
+    zuul.routes.Template.url=http://template:8082
+    #zuul.routes.Template.url=http://TEMPLATE # ConnectTimeoutException: Connect to TEMPLATE:80 [TEMPLATE/10.111.156.56] failed: connect timed out
+    zuul.routes.Template.stripPrefix=true
+    zuul.routes.Template.sensitiveHeaders=
+
+    #zuul.routes.Template.sensitiveHeaders=Cookie,Set-Cookie,Location,Authorization
+    #zuul.routes.Template.customSensitiveHeaders=true
+
+  application-eureka.properties: |
+    eureka.client.enabled=true
+    eureka.client.register-with-eureka=true
+    eureka.client.fetch-registry=true
+    eureka.client.serviceUrl.defaultZone=http://servicediscovery:8761/eureka
+    eureka.client.healthcheck.enabled=true
+    spring.cloud.discovery.enabled=true
+    spring.cloud.service-registry.auto-registration.enabled=true

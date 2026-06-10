@@ -23,13 +23,14 @@ public class PreFilter extends ZuulFilter {
 	public Object run() {
 		RequestContext ctx = RequestContext.getCurrentContext();
 		
-		HttpServletRequest servletRequest = ctx.getRequest();
-		
+		HttpServletRequest servletRequest = ctx.getRequest(); 
+        
 		log.info(String.format("%s request to %s", servletRequest.getMethod(), servletRequest.getRequestURL().toString()));
 
 		HttpServletResponse servletResponse = ctx.getResponse();
 		
 		log.info(String.format("Location = %s -- location = %s", servletResponse.getHeader("Location"), servletResponse.getHeader("location")));
+		log.info(String.format("Authorization = %s -- authorization = %s", servletResponse.getHeader("Authorization"), servletResponse.getHeader("authorization")));
 
 		return null;
 	}

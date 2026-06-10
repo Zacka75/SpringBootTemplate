@@ -1,0 +1,1 @@
+https://www.cloudsavvyit.com/14663/how-to-inspect-a-docker-images-content-without-starting-a-container/

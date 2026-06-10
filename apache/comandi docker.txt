@@ -1,0 +1,16 @@
+ 2027  docker ps
+ 2028  docker image ls
+ 2029  docker rm image apache
+ 2030  docker image rm apache
+ 2031  docker image rm -f apache
+ 2032  docker image ls
+ 2033  docker build -t apache .
+ 2034  docker run -p 90:80 -it apache bash
+ 2035  docker image ls
+ 2036  docker image rm -f apache
+ 2037  docker ps
+ 2038  docker build -t apache .
+ 2039  docker run -p 90:80 -it apache bash
+
+
+docker exec -it apache bash

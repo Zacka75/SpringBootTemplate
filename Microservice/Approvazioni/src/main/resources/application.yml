@@ -1,0 +1,18 @@
+spring:
+  profiles:
+    active: dev,mysql,jpa,smtp,configuration-disable,eureka,discovery
+#    active: dev,mysql,jpa,smtp,configuration-disable,eureka-disable,discovery-no
+    
+  application:
+    name: Approvazioni
+  
+server:
+  port: 8083
+  servlet:
+    context-path: /Approvazioni    
+    
+ms-timeout-reading: 30000
+ms-timeout-connection: 5000
+ms-security-enable: true
+
+ms-template-base-uri: http://localhost:8082/Template/

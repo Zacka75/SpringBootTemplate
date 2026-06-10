@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: es02-configmap
+  namespace: template
+data:
+  spring.profiles.active: "mysql,docker"
+  network.host: es02
+
+  elasticsearch.yml: |
+    cluster.name: es-docker-cluster
+    node.name: es02
+    bootstrap.memory_lock: true
+    discovery.seed_hosts: ["es01", "es02"]
+    cluster.initial_master_nodes: ["es01"]
+    network.host: es02

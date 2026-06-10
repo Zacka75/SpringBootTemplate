@@ -1,0 +1,37 @@
+1) docker network create elastic-dock --driver bridge
+   docker network inspect elastic-dock
+
+1) ElasticSearch
+   - docker run -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+     NOK: docker run -d --name elasticsearch --net somenetwork -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:tag
+   - docker build --tag=elasticsearch-custom .
+     docker run -ti -v /usr/share/elasticsearch/data elasticsearch-custom
+   - http://localhost:9200/_search?pretty&size=1000
+   - curl http://localhost:9200/_cat/indices?v
+
+2) - docker run --name es01-test --net elastic-dock -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+   - docker run --name kib01-test --net elastic-dock -p 5601:5601 -e "ELASTICSEARCH_HOSTS=http://es01-test:9200" docker.elastic.co/kibana/kibana:7.15.2
+   - docker build --tag=kibana-custom .
+   - docker run -ti kibana-custom
+   - http://localhost:5601
+   - http://localhost:5601/status
+
+3) docker run --name lt01-test --net elastic-dock --rm -it -v ~/pipeline/:/usr/share/logstash/pipeline/ -v ~/settings/:/usr/share/logstash/config/ -v ~/settings/logstash.yml:/usr/share/logstash/config/logstash.yml docker.elastic.co/logstash/logstash:7.15.2
+   docker run --name lt01-test --net elastic-dock --rm -it -v /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Logging/Logstash/settings/:/usr/share/logstash/pipeline/ -e "ELASTICSEARCH_HOSTS=http://es01-test:9200" docker.elastic.co/logstash/logstash:7.15.2 logstash -f /usr/share/logstash/pipeline/logstash.conf
+   - docker build --tag=logstash-custom .
+   - docker run -ti -v /usr/share/elasticsearch/data logstash-custom
+
+
+
+-v $PWD:/app
+
+docker run --name elasticsearch --net elastic-dock -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+
+docker run --name kib01-test --net elastic-dock -p 5601:5601 -e "ELASTICSEARCH_HOSTS=http://elasticsearch:9200" docker.elastic.co/kibana/kibana:7.15.2
+
+docker run --name lt01-test --net elastic-dock --rm -it -e "ELASTICSEARCH_HOSTS=http://es01-test:9200" docker.elastic.co/logstash/logstash:7.15.2 logstash -f /usr/share/logstash/pipeline/logstash.conf
+
+
+
+
+DA PROVARE: docker run -p 5601:5601 -p 9200:9200 -p 5044:5044 -it --name elk sebp/elk

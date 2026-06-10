@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+#kind: Deployment
+kind: StatefulSet
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: mysqlserver
+  name: mysqlserver
+  namespace: template
+spec:
+#  serviceName: mysqlserver
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: mysqlserver
+#  strategy:
+#    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: mysqlserver
+    spec:
+      containers:
+        - name: mysqlcontainer
+          image: mysql:8.0.23
+          env:
+            - name: MYSQL_ALLOW_EMPTY_PASSWORD
+              value: "true"
+            - name: MYSQL_DATABASE
+              value: securityDB
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysqlserver-secret
+                  key: ROOT_PASSWORD
+            - name: MYSQL_USER
+              value: system
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysqlserver-secret
+                  key: password
+          livenessProbe:
+            exec:
+              command:
+                - mysqladmin
+                - ping
+                - -h
+                - localhost
+                - -uandrea
+                - -pandrea
+                #- bash
+                #- "-c"
+                #- |
+                #mysqladmin -uroot -p$MYSQL_ROOT_PASSWORD ping
+                #command: ["mysqladmin", "ping"]
+            failureThreshold: 5
+            periodSeconds: 10
+            timeoutSeconds: 60
+          readinessProbe:
+            exec:
+              command:
+              - bash
+              - "-c"
+              - |
+                mysql -h127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD -e'SELECT 1'
+              # Check we can execute queries over TCP (skip-networking is off).
+              #command: ["mysql", "-h", "127.0.0.1", "-e", "SELECT 1"]
+            initialDelaySeconds: 30
+            periodSeconds: 2
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: "500m"
+              ephemeral-storage: "1Gi"
+              memory: "1Gi"
+            requests:
+              cpu: "500m"
+              ephemeral-storage: "1Gi"
+              memory: "1Gi"
+          ports:
+            - containerPort: 3306
+              hostPort: 3306
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: mysqlserver-claim0
+              mountPath: /var/lib/mysql
+            - name: mysql-initdb
+              mountPath: /docker-entrypoint-initdb.d
+      restartPolicy: Always
+      volumes:
+        - name: mysqlserver-claim0
+          persistentVolumeClaim:
+            claimName: mysqlserver-claim0
+        - name: mysql-initdb
+          configMap:
+            name: mysqlserver-configmap
+status: {}

@@ -14,6 +14,12 @@ import javax.validation.metadata.BeanDescriptor;
 
 import org.springframework.stereotype.Component;
  
+/**
+ * 
+ * @author by Andrea Zaccanti
+ * @Created 15 Maggio 2020
+ * 
+ */
 @Component
 public class RequestValidator implements Validator {
     
@@ -56,7 +62,8 @@ public class RequestValidator implements Validator {
 	public ExecutableValidator forExecutables() {
 		ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
 		ExecutableValidator executableValidator = factory.getValidator().forExecutables();
-//		return executableValidator;
+		/* ExecutableValidator executableValidator = */ factory.getValidator().forExecutables();
+//		return executableValidator;	
 		return null;
 	}
 	

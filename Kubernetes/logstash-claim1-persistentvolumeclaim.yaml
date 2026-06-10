@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  creationTimestamp: null
+  labels:
+    io.kompose.service: logstash-claim1
+  name: logstash-claim1
+  namespace: template
+spec:
+  accessModes:
+#    - ReadOnlyMany
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+  selector:
+    matchLabels:
+      name: logstash-volume1
+status: {}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: logstash-volume1
+  namespace: template
+  labels:
+    name: logstash-volume1
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/media/D/workspaceJ2EE/Spring/SpringBootTemplate/Logging/Logstash/pipelines/"
+    type: Directory

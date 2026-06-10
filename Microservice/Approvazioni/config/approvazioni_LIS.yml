@@ -1,0 +1,101 @@
+spring:
+  profiles:
+    active: dev,discovery
+    
+  application:
+    name: MDM-Approvazioni2
+    
+  datasource:
+    url: jdbc:oracle:thin:@10.142.0.2:1521:lottomatica
+    username: MDMV2_LIS
+    password: MDMV2_LIS
+    driver-class-name: oracle.jdbc.OracleDriver
+    xa:
+      data-source-class-name: oracle.jdbc.xa.client.OracleXADataSource    
+    hikari:
+      connection-timeout: 6000
+      maximum-pool-size: 5
+
+  jpa:
+    database-platform: org.hibernate.dialect.Oracle12cDialect
+    open-in-view: false
+    show-sql: false
+    generate-ddl: false
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+        session.events.log.LOG_QUERIES_SLOWER_THAN_MS: 1   
+        dialect: org.hibernate.dialect.Oracle12cDialect
+        ddl-auto: validate 
+        temp:
+          use_jdbc_metadata_defaults: false
+          
+  cloud:
+    config:
+      discovery:
+        enabled: false
+      enabled: false
+    consul:
+      enabled: false           
+      
+# LOGS CONFIGURATION 
+#logs-path: ../logs   
+logging:
+  level: 
+    root: info
+    org:
+      springframework:
+        web: DEBUG
+      hibernate:
+        SQL: DEBUG
+        type.descriptor.sql.BasicBinder: TRACE   
+        cache: DEBUG 
+                            
+  file:
+    path: /var/log
+    max-size: 10MB
+    max-history: 5
+    name: ${logs-path}/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: ${logs-path}/${spring.application.name}-%d{yyyy-MM-dd}.%i.gz
+    
+keycloak:
+  auth-server-url: http://10.142.0.6:8080/auth
+  realm: linearsystem
+  bearer-only: true
+  public-client: true
+  use-resource-role-mappings: false   
+  resource: springboot-mc
+  credentials:
+    secret: 6ec171d9-06b7-4a18-b557-9d750f8537ea  
+  
+server:
+  port: 8193
+  servlet:
+    context-path: /approvazioni    
+  
+smtp-host: authsmtp.securemail.pro
+smtp-port: 465
+smtp-username: mdm@linearlab.it
+smtp-password: mdmlinearlab  
+smtp-reply-from: noreply@linearsystem.it
+    
+ms-timeout-reading: 30000
+ms-timeout-connection: 5000
+ms-security-enable: true
+
+ms-apps-base-uri: http://MDM-Applicazioni2/applicazioni/
+ms-configurazioni-base-uri: http://MDM-Configurazioni2/configurazioni/
+ms-distribuzioni-base-uri: http://MDM-Distribuzioni2/distribuzioni/
+
+eureka:
+  client:
+    enabled: true
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+       defaultZone: http://localhost:8761/eureka 
+#    healthcheck:
+#      enabled: true

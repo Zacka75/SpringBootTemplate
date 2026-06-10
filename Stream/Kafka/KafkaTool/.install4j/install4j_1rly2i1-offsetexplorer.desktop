@@ -1,0 +1,8 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=Offset Explorer 2.0
+Exec="/media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/offsetexplorer" %U
+Icon=/media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/offsetexplorer.png
+Categories=Application;
+StartupWMClass=install4j-com-kafkatool-ui-MainApp

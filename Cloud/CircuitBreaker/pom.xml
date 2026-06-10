@@ -3,18 +3,19 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>my.maven.project.SpringBootTemplate.cloud.circuitbreaker</groupId>
+<!-- 	<groupId>my.maven.project.SpringBootTemplate.cloud.circuitbreaker</groupId> -->
 	<artifactId>CircuitBreaker</artifactId>
 	<packaging>jar</packaging>
 	
 	<name>CircuitBreaker</name>
 	<description>Circuit Breaker</description>
-	<url>http://localhost:8083/hystrix -> http://localhost:8080/hystrix.stream http://localhost:8080/actuator/hystrix.stream http://localhost:8080/hystrix.stream</url>
+	<url>http://localhost:8083/hystrix -> http://localhost:8080/hystrix.stream http://localhost:8080/actuator/hystrix.stream</url>
 	
 	<parent>
 		<groupId>my.maven.project.SpringBootTemplate.cloud</groupId>
 		<artifactId>Cloud</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+<!-- 		<version>0.0.1-SNAPSHOT</version> -->
+		<version>1.0.0</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 
@@ -26,10 +27,12 @@
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+			<version>2.2.10.RELEASE</version> <!-- 2021-11-17 ULTIMATE -->			
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-netflix-hystrix-dashboard</artifactId>
+			<version>2.2.10.RELEASE</version> <!-- 2021-11-17 ULTIMATE -->
 		</dependency>
 <!-- 		<dependency> -->
 <!-- 			<groupId>org.springframework.cloud</groupId> -->

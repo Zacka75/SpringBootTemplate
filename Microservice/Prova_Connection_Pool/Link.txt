@@ -1,0 +1,5 @@
+https://stackoverflow.com/questions/73496010/how-to-check-how-many-connection-pool-is-being-used-at-this-instant
+
+https://blog.devgenius.io/database-connection-pooling-and-monitoring-in-spring-boot-prometheus-grafana-92c95e8e7cc0
+
+https://www.baeldung.com/spring-boot-tomcat-connection-pool

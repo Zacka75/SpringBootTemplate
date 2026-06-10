@@ -1,0 +1,17 @@
+# CONFIGURATION CLIENT
+spring:
+  cloud:
+    config:
+      enabled: true
+      fail-fast: true
+      server.git:
+        uri: file://${user.dir}/config-local-git
+        cloneOnStart: true
+      discovery:
+        enabled: true
+        service-id: Template 
+        profile: prod
+        send-state: true
+        
+  config.import: configserver:http://localhost:8888
+#  config.import: configserver:http://configurationserver:8888

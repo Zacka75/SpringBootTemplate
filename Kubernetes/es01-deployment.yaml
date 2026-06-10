@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: es01
+  name: es01
+  namespace: template
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: es01
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: es01
+    spec:
+      containers:
+        - env:
+            - name: ES_JAVA_OPTS
+              value: -Xms512m -Xmx512m
+#            - name: ES_PATH_CONF
+#              value: /usr/share/elasticsearch/config
+#            - name: bootstrap.memory_lock
+            - name: BOOTSTRAP_MEMORY_LOCK
+              value: "true"
+            - name: cluster.initial_master_nodes
+#            - name: CLUSTER_INITIAL_MASTER_NODES
+              value: es01
+#            - name: cluster.name
+            - name: CLUSTER_NAME
+              value: es-docker-cluster
+            - name: discovery.seed_hosts
+#            - name: DISCOVERY_SEED_HOSTS
+              value: es01,es02
+#            - name: node.name
+            - name: NODE_NAME
+              value: es01
+            - name: NETWORK_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: es01-configmap
+                  key: network.host
+            - name: NETWORK_HOST2
+              valueFrom:
+                configMapKeyRef:
+                  name: es01-configmap
+                  key: elasticsearch_file_name
+          image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+#          command:
+#           - "/usr/share/elasticsearch/config3/init.sh"
+#           - "tail"
+#           - "-f"
+#           - "/dev/null"
+#          - bash
+#          - cp /usr/share/elasticsearch/config3/elasticsearch.yml /usr/share/elasticsearch/config/
+#          - /usr/share/elasticsearch/config3/init.sh
+#          command: [ "/bin/sh", "-c", "env" ] # , "ls -l /usr/share/elasticsearch/config" ]
+#          command: [ "/bin/echo", "$(SPECIAL_LEVEL_KEY) $(SPECIAL_TYPE_KEY)" ]
+#          command: [ "/usr/share/elasticsearch/config3/init.sh" ]
+#           command: ["/bin/sh"]
+#           args: ["-c", "while true; do echo hello; sleep 10;done"]
+          name: es01
+          ports:
+            - containerPort: 9200
+              hostPort: 9200
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: data01
+              mountPath: /usr/share/elasticsearch/data
+            - name: config01
+              mountPath: /usr/share/elasticsearch/config2
+            - name: config02
+              mountPath: /usr/share/elasticsearch/config3
+      hostname: es01
+      restartPolicy: Always
+      volumes:
+        - name: data01
+          persistentVolumeClaim:
+            claimName: es01-claim0
+        - name: config01
+          configMap:
+            name: "es01-configmap"
+        - name: config02
+          configMap:
+            # Provide the name of the ConfigMap you want to mount.
+            name: es01-configmap
+            defaultMode: 0744
+            # An array of keys from the ConfigMap to create as files
+            items:
+            - key: "elasticsearch.yml"
+              path: "elasticsearch.yml"
+            - key: "init.sh"
+              path: "init.sh"
+status: {}

@@ -1,0 +1,13 @@
+https://labs.play-with-k8s.com/
+
+https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/auth?client_id=cloud-services&redirect_uri=https%3A%2F%2Fconsole.redhat.com%2Fopenshift%2Fcreate%2Flocal&state=2c9e3591-3ebf-433f-8dd7-e11519fc6b82&response_mode=fragment&response_type=code&scope=openid&nonce=1ba1eda4-2e44-452d-8754-b443e2dc9f52
+
+https://console.redhat.com/openshift/create/local
+
+https://minikube.sigs.k8s.io/docs/start/
+
+https://kompose.io/
+
+https://hub.docker.com/repository/docker/infoserviziweb/configurationserver/general
+
+https://www.html.it/guide/docker/

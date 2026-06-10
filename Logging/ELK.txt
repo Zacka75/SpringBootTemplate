@@ -1,0 +1,204 @@
+Elasticsearch - Logstash - Kibana
+
+Logstash : è un Log Shippers e risiede nello stesso host essendo in ascolto su differenti porte in ascolto dei microservizi; lo stream è il Log4j log messages
+
+Elasticsearch : è un Log Storage e risiede in un nodo centralizzato, il quale ha la responsabilità di fare da collettore dei log messages provenienti da molteplici sorgenti e li rispedisce  ad un altri endpoint, quali database, dashboard or endpoint per il processamento real-time.
+
+Log Stream Processor analizzano i real-time log events per prendere delle decisioni. I risultati sono rispediti a dashboard o a database o sistemi di analisi di anomalie, i quali possono prendere decisioni autonome per la risoluzione.
+
+Kibana : è un Log Dashboard e risiede in un nodo centralizzato per la visualizzazione dei risultati di tutti i log in grafici e diagrammi.
+
+Download e installazione:
+https://www.elastic.co/downloads/kibana
+https://www.elastic.co/downloads/elasticsearch
+https://www.elastic.co/downloads/logstash
+    
+1) pom.xml del microservizio:
+
+	<!-- CENTRALIZED LOGGING -->
+	<dependency>
+		<groupId>net.logstash.logback</groupId>
+		<artifactId>logstash-logback-encoder</artifactId>
+<!-- 		<version>4.6</version> -->
+<!-- 		java.lang.IllegalStateException: Logback configuration error detected:  -->
+<!-- 		ERROR in net.logstash.logback.appender.LogstashTcpSocketAppender[stash] - Unable shutdown disruptor java.lang.NoSuchMethodError: ch.qos.logback.core.encoder.Encoder.close()V -->
+		<version>6.1</version>
+	</dependency>
+
+	<!-- Exception in thread "main" java.lang.NoClassDefFoundError: ch/qos/logback/core/util/StatusListenerConfigHelper -->		
+	<dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.2.3</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.2.3</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
+            <version>1.2.3</version>
+        </dependency>
+	<!-- java.lang.NoSuchMethodError: com.fasterxml.jackson.databind.ObjectMapper.readerFor(Ljava/lang/Class;)Lcom/fasterxml/jackson/databind/ObjectReader	 -->
+           <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+		<version>2.9.4</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+		<version>2.9.4</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+		<version>2.9.4</version>
+            </dependency>
+
+Le versioni inferiori della libreria jackson-* non risolvono il problema
+
+2) src/main/resources del microservizio, creare un file logback.xml :
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<configuration>
+
+	<include resource="org/springframework/boot/logging/logback/defaults.xml" />
+			
+	<include resource="org/springframework/boot/logging/logback/console-appender.xml" />			
+
+	<appender name="stash" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+	
+	    <destination>localhost:4560</destination>
+	    
+		<!-- encoder is required! -->
+		<encoder class="net.logstash.logback.encoder.LogstashEncoder" />
+		
+	</appender>
+
+	<root level="INFO">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="stash" />
+	</root>
+
+</configuration>
+
+3) Dentro la cartella config dell'installazione di logstash, creare un file logstash.conf :
+
+input {
+  tcp {
+    port => 4560
+    host => localhost
+  }
+#  file {
+#    type => "java"
+#    path => "/ltm/data/SSM/Logs/ssmrisk.log"
+#    codec => multiline {
+#      pattern => "^%{YEAR}-%{MONTHNUM}-%{MONTHDAY} %{TIME}.*"
+#      negate => "true"
+#      what => "previous"
+#    }
+#  }
+}
+
+filter {
+  #If log line contains tab character followed by 'at' then we will tag that entry as stacktrace
+  if [message] =~ "\tat" {
+    grok {
+      match => ["message", "^(\tat)"]
+      add_tag => ["stacktrace"]
+    }
+  }
+ 
+}
+
+output {
+  elasticsearch { 
+	hosts => ["localhost:9200"] 
+#	index => "logback-%{+YYYY.MM.dd}"
+	}
+  stdout { codec => rubydebug }
+}
+
+4) Eseguire i tre applicativi rispettando l'ordine, dalla root dei tre applicativi:
+   - ./elasticsearch/bin/elasticsearch
+   - ./kibana/bin/kibana
+   - ./logstash/bin/logstash -f ./logstash/config/logstash.conf
+   Eseguire il Service Discovery
+   Eseguire il microservizio
+
+5) Eseguire un metodo del microservizio per permettere la tracciatura dei log.
+
+6) Con il browser andare su localhost:5601 per vedere la Dashboard di Kibana
+
+7) Nel menu delle impostazioni, creare in indice di nome: logstash-* e Time-field name: @timestamp
+
+8) Andare nel menu Discover ed analizzare i log
+
+
+
+Distributed tracing with Spring Cloud Sleuth
+
+1) Aggiungere la dipendenza al microservizio :
+
+	<!-- DISTRIBUTED TRACING PER CHIAMATE REST TRA MICROSERVIZI -->
+	<dependency>
+		<groupId>org.springframework.cloud</groupId>
+		<artifactId>spring-cloud-starter-sleuth</artifactId>
+		<!-- <version>2.1.2.RELEASE</version> -->
+	</dependency>	
+
+2) Aggiungere la proprietà al file logback.xml :
+
+	<property name="spring.application.name" value="SSM_Risk" />
+
+3) A SEGUITO DI ERRORI DI COMPILAZIONE ED ECCEZIONI EXTRA, INSERITE IN MANIERA RISOLUTIVA LE SEGUENTI ECCEZIONI
+            
+			<!-- DISTRIBUTED TRACING PER CHIAMATE REST TRA MICROSERVIZI -->
+<!-- 			<dependency> -->
+<!-- 				<groupId>org.springframework.cloud</groupId> -->
+<!-- 				<artifactId>spring-cloud-starter-sleuth</artifactId> -->
+<!-- 			</dependency>	 -->
+			<!-- 				<version>2.1.2.RELEASE</version> -->
+<!-- 			<dependency> -->
+<!-- 				<groupId>org.springframework.cloud</groupId> -->
+<!-- 				<artifactId>spring-cloud-starter-hystrix</artifactId> -->
+<!-- 				<version>1.4.7.RELEASE</version> -->
+<!-- 			</dependency>	 -->
+			
+<!-- 					<dependency> -->
+<!-- 			<groupId>org.springframework.boot</groupId> -->
+<!-- 			<artifactId>spring-boot-starter-actuator</artifactId> -->
+<!-- 			<version>2.1.3.RELEASE</version> -->
+<!-- 		</dependency> -->
+<!-- 		<dependency> -->
+<!-- 			<groupId>org.springframework.boot</groupId> -->
+<!-- 			<artifactId>spring-boot-starter-hateoas</artifactId> -->
+<!-- 			<version>2.1.3.RELEASE</version> -->
+<!-- 		</dependency> -->
+<!-- 		<dependency> -->
+<!-- 			<groupId>org.springframework.cloud</groupId> -->
+<!-- 			<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId> -->
+<!-- 			<version>2.1.2.RELEASE</version> -->
+<!-- 		</dependency> -->
+<!-- 		<dependency> -->
+<!-- 			<groupId>org.springframework.cloud</groupId> -->
+<!-- 			<artifactId>spring-cloud-starter-netflix-zuul</artifactId> -->
+<!-- 			<version>2.1.2.RELEASE</version> -->
+<!-- 		</dependency> -->
+<!-- 		<dependency> -->
+<!-- 			<groupId>org.springframework.data</groupId> -->
+<!-- 			<artifactId>spring-data-rest-hal-browser</artifactId> -->
+<!-- 			<version>3.1.9.RELEASE</version> -->
+<!-- 		</dependency>	 -->
+
+INSERITO TraceID e SpanID NEI LOG; DA TESTARE IN RETE ED IN CASO DI CHIAMATE REST TRA MICROSERVIZI
+

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: apigateway
+  name: apigateway
+  namespace: template
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: apigateway
+  strategy: {}
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: apigateway
+    spec:
+      containers:
+        - name: apigateway
+#          image: infoserviziweb/apigateway
+          image: apigateway
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+              hostPort: 8080
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: apigateway-claim0
+              mountPath: /settings
+      hostname: apigateway
+      restartPolicy: Always
+      volumes:
+        - name: apigateway-claim0
+          configMap:
+            name: apigateway-configmap
+#            defaultMode: 0744
+            items:
+            - key: "application.properties"
+              path: "application.properties"
+            - key: "application-routeK8s.properties"
+              path: "application-routeK8s.properties"
+            - key: "application-eureka.properties"
+              path: "application-eureka.properties"
+status: {}

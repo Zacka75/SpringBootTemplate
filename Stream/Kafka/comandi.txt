@@ -1,0 +1,22 @@
+Using the Command Line
+In this example, we will create a Kafka client instance that will connect to the server instance that is running on the same docker network as the client.
+
+Step 1: Create a network
+$ docker network create app-tier --driver bridge
+
+Step 2: Launch the Zookeeper server instance
+Use the --network app-tier argument to the docker run command to attach the Zookeeper container to the app-tier network.
+
+$ docker run -d --name zookeeper-server --network app-tier -e ALLOW_ANONYMOUS_LOGIN=yes bitnami/zookeeper:latest
+
+Step 2: Launch the Kafka server instance
+Use the --network app-tier argument to the docker run command to attach the Kafka container to the app-tier network.
+
+$ docker run -d --name kafka-server --network app-tier -e ALLOW_PLAINTEXT_LISTENER=yes -e KAFKA_CFG_ZOOKEEPER_CONNECT=zookeeper-server:2181 bitnami/kafka:latest
+
+Step 3: Launch your Kafka client instance
+Finally we create a new container instance to launch the Kafka client and connect to the server created in the previous step:
+
+$ docker run -it --rm --network app-tier -e KAFKA_CFG_ZOOKEEPER_CONNECT=zookeeper-server:2181 bitnami/kafka:latest kafka-topics.sh --list  --bootstrap-server kafka-server:9092
+
+https://www.kafkatool.com/download.html

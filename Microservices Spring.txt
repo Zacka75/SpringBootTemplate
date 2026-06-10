@@ -1,0 +1,216 @@
+SPRING CLOUD EUREKA SERVER:
+
+1) Creare un nuovo progetto che abbia le dipendenze di maven di:
+   - spring-cloud-starter-netflix-eureka-server (automaticamente vengono aggiunte le cloud-common dependency: spring-cloud-dependencies alla versione Greenwich.SR1)
+
+2) Aggiungere nel main l'annotation @EnableEurekaServer
+
+3) Aggiungere nell'application.properties :
+
+server.port=8090
+eureka.instance.hostname=localhost
+eureka.client.register-with-eureka=false
+eureka.client.fetch-registry=false
+
+4) Avviare l'applicazione e puntare con il browser all'indirizzo : http://localhost:8090/
+
+SPRING CLOUD EUREKA CLIENT:
+
+1) Creare un nuovo progetto o upgradare il progetto di un microservizio con le dipendenze di maven di:
+   - spring-cloud-starter-netflix-eureka-client (automaticamente vengono aggiunte le cloud-common dependency: spring-cloud-dependencies alla versione Greenwich.SR1)
+
+2) Aggiungere nel main l'annotation @EnableEurekaClient ANALOGA A @EnableDiscoveryClient (MA LA REGISTRAZIONE AL SERVER EUREKA FUNZIONA ANCHE SENZA ANNOTATION)
+
+3) Aggiungere nell'application.properties:
+
+spring.application.name=SSMRISK
+eureka.client.serviceUrl.defaultZone=http://localhost:8090/eureka/
+
+4) Avviare l'applicazione e verificare con il browser all'indirizzo http://localhost:8090/ l'avvenuta registrazione del nome logico SSMRISK tra le istanze registrate in Eureka Server.
+
+TEST DI CHIAMATA CON RestTemplate:
+
+Per praticità, ho riutilizzato lo stesso microservizio SSM_Risk cambiando nell'application.properties la porta ed il nome da registrare in Eureka server:
+
+spring.application.name=SSM_Risk_Client
+server.port = 8084 
+
+1) Creata nuova configuratione del RestTemplate aggiungendo l'annotation @LoadBalance :
+
+    @Bean(name = "loadBalancedRestTemplate")
+    @LoadBalanced
+    RestTemplate loadBalancedRestTemplate() {
+        return new RestTemplate();
+    }
+
+2) Modificata la classe dei Rest Test in questo modo:
+
+	private static final String URL = "http://SSMRISK";
+	private static final String CONTEXT = "/SSM_Risk/risk";
+
+	@Autowired
+//	@LoadBalanced //OK, SEMPLICEMENTE AGGIUNGENDO L'ANNOTATION LA PRESENTE RestTemplate
+	private RestTemplate restTemplate;
+	
+	@Autowired
+//	@LoadBalanced // INDIFFERENTE SE GIA' PRECEDENTEMENTE CONFIGURATO CON LA STESSA ANNOTATION
+	private RestTemplate loadBalancedRestTemplate;
+
+	...
+
+	ResponseEntity<AllTerminalResponse> response = loadBalancedRestTemplate.postForEntity(URL + CONTEXT + "/getAllTerminals", entity, AllTerminalResponse.class);
+
+3) Lanciare il test e verificare che nei log appaia:
+
+2019-06-28 15:25:48 INFO  c.n.u.c.ShutdownEnabledTimer - Shutdown hook installed for: NFLoadBalancer-PingTimer-SSMRISK
+2019-06-28 15:25:48 INFO  c.n.loadbalancer.BaseLoadBalancer - Client: SSMRISK instantiated a LoadBalancer: DynamicServerListLoadBalancer:{NFLoadBalancer:name=SSMRISK,current list of Servers=[],Load balancer stats=Zone stats: {},Server stats: []}ServerList:null
+2019-06-28 15:25:48 INFO  c.n.l.DynamicServerListLoadBalancer - Using serverListUpdater PollingServerListUpdater
+2019-06-28 15:25:48 INFO  c.n.config.ChainedDynamicProperty - Flipping property: SSMRISK.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
+2019-06-28 15:25:48 INFO  c.n.l.DynamicServerListLoadBalancer - DynamicServerListLoadBalancer for client SSMRISK initialized: DynamicServerListLoadBalancer:{NFLoadBalancer:name=SSMRISK,current list of Servers=[eurekahost:8083],Load balancer stats=Zone stats: {defaultzone=[Zone:defaultzone;	Instance count:1;	Active connections count: 0;	Circuit breaker tripped count: 0;	Active connections per server: 0.0;]
+},Server stats: [[Server:eurekahost:8083;	Zone:defaultZone;	Total Requests:0;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Thu Jan 01 01:00:00 CET 1970;	First connection made: Thu Jan 01 01:00:00 CET 1970;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:0.0;	90 percentile resp time:0.0;	95 percentile resp time:0.0;	min resp time:0.0;	max resp time:0.0;	stddev resp time:0.0]
+]}ServerList:org.springframework.cloud.netflix.ribbon.eureka.DomainExtractingServerList@29b489a9
+
+Se lanciato in debug, si può notare nella console di Eureka server la registrazione dell'istanza client.
+
+
+
+LOGGING AND TRACING : VEDERE GUIDA ELK.txt
+
+
+
+SPRING CLOUD HYSTRIX FOR FAULT-TOLLERANT MICROSERVICES
+
+1) Inserire la dipendenza nel pom.xml dell'APIGateway :
+
+	<!-- MONITORING - CIRCUIT BREAKER -->
+	<dependency>
+		<groupId>org.springframework.cloud</groupId>
+		<artifactId>spring-cloud-starter-hystrix</artifactId>
+		<version>1.4.7.RELEASE</version>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-web</artifactId>
+		<!-- <version>2.1.3.RELEASE</version> -->
+	</dependency>
+   Se il progetto è creato nuovo, allora aggiungere la dipendenza :
+
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-actuator</artifactId>
+	</dependency>
+
+2) Nel main dell'applicazione aggiungere l'annotation @EnableCircuitBreaker e nell'application.properties aggiungere le righe:
+
+#management.endpoints.web.exposure.include=*
+management.endpoints.web.exposure.include: hystrix.stream
+management.endpoints.web.base-path: /
+
+la quale abilita l'app ed espone l'endpoint /hystrix.stream per la collezione di metriche.
+
+3) Creare il Controller :
+
+@RestController
+@RequestMapping("/")
+public class SsmCircuitBreakerController {
+	
+	private static final Logger logger = LoggerFactory.getLogger( SsmCircuitBreakerController.class );
+	
+	@Autowired
+	SsmCircuitBreakerComponent component;
+	
+	@RequestMapping("/hubongw")
+	public String getHub() {
+		logger.info("Search Request in API gateway for getting Hub, forwarding to search-service");
+		return component.getHub();
+	}
+
+}
+
+4) Creare un component:
+
+@Component
+public class SsmCircuitBreakerComponent {
+	
+	@LoadBalanced
+	@Autowired
+	RestTemplate restTemplate;
+	
+	@HystrixCommand(fallbackMethod = "getDefaultHub")
+	public String getHub() {
+		String hub = restTemplate.getForObject("http://search-service/search/hub/fault", String.class);
+		return hub;
+	}
+	
+	public String getDefaultHub() {
+		return "Possibily SFO";
+	}
+
+}
+
+5) Creare la classe di configurazione del RestTemplate:
+
+@Configuration
+public class RestTemplateConfig {
+	
+	@Bean
+//	@LoadBalanced
+	public RestTemplate restTemplate() {
+		return new RestTemplate();
+	}
+
+}
+
+Nel componente il metodo getHub() è annotato con @HystrixCommand(fallbackMethod = "getDefaultHub"), il quale dice a Spring che questo metodo è soggetto a failure. La libreria Spring Cloud wrappa questi metodi
+a gestire il fault-tolerance e latency-tolerance abilitando il circuit breaker. 
+L'annotation @HystrixCommand tipicamente segue con un fallbackMethod; in caso di guasti, Hystrix automaticamente abilita il fallbackMethod sul quale dirotta il traffico.
+
+
+SPRING CLOUD CIRCUIT BREAKER DASHBOARD
+
+1) Creare un nuovo progetto Spring Boot con le dipendenze di Hystrix, Hystrix Dashboard e Actuator
+
+2) Nel main aggiungere l'annotation @EnableHystrixDashboard
+
+3) Configurare nell'application.properties il server.port=8092 ed avviare il servizio
+
+4) Puntare con il browser l'indirizzo http://localhost:8092/hystrix
+
+5) Inserire nel campo indirizzo l'url del servizio da monitorare: http://localhost:8091/hystrix.stream per SSMAPIGateway o http://localhost:8083/hystrix.stream per SSM_Risk
+
+MONITORING MULTIPLI CON TURBINE
+
+1) Turbine lavora con differenti host name ed ogni istanza è eseguita in separati hosts. Per eseguire turbine in locale, configurare differenti hostname nell'/etc/hosts.
+
+2) Creare un nuovo progetto Spring Boot con le dipendenze Hystrix, Hystrix Dashboard e di Turbine. 
+
+3) Nel main inserire le annotation @EnableTurbine e @EnableHystrixDashboard
+
+4) Apportare le seguenti modifiche all'application.properties
+
+server.port=8092
+turbine.app-config=SSM_Risk,SSM_APIGateway
+
+#application.name=turbineserver
+#turbine.cluster-name-expression= new String('default')
+#turbine.app-config=SSM_Risk,SSM_APIGateway
+#turbine.server.port=9090
+#turbine.server.eureka=
+#turbine.client.serviceUrl.defaultZone=http://localhost:8090/eureka/
+#eureka.client.service-url.defaultZone=http://localhost:8090/eureka/
+
+5) Per ogni microservizio, aggiungere le dipendenza di hystrix, inserire nel main le annotation @EnableHystrix e nel RestController annotare i metodi con @HystrixCommand
+
+6) Ogni microservizio, dovrà avere nell'application.properties :
+
+hystrix:
+  command:
+    default:
+      circuitBreaker:
+        enabled: false
+      execution:
+        isolation:
+          thread:
+            timeoutInMillisecounds: 210000
+        timeout:
+          enabled: false

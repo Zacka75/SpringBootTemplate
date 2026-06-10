@@ -1,0 +1,12 @@
+https://stackoverflow.com/questions/23617831/what-is-the-order-of-precedence-when-there-are-multiple-springs-environment-pro
+
+https://docs.spring.io/spring-boot/docs/1.2.0.M1/reference/html/boot-features-profiles.html
+
+https://reflectoring.io/spring-boot-profiles/
+
+https://hackernoon.com/step-by-step-guide-to-profiles-with-spring-boot-ty2n31e3
+
+https://www.baeldung.com/spring-profiles
+
+https://stackoverflow.com/questions/38133808/spring-multiple-profiles-active
+

@@ -1,0 +1,3 @@
+https://developer.hashicorp.com/consul/downloads
+
+sudo docker run -p 8500:8500 consul

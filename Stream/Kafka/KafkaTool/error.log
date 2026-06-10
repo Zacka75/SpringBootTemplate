@@ -1,0 +1,15 @@
+12/nov/2021 16:24:09.022 INFO  com.kafkatool.ui.MainApp - Starting application : Offset Explorer
+12/nov/2021 16:24:09.048 INFO  com.kafkatool.ui.MainApp - Version : 2.2
+12/nov/2021 16:24:09.049 INFO  com.kafkatool.ui.MainApp - Built : Sep 26, 2021
+12/nov/2021 16:24:09.049 INFO  com.kafkatool.ui.MainApp - user.home : /home/andrea
+12/nov/2021 16:24:09.049 INFO  com.kafkatool.ui.MainApp - user.dir : /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool
+12/nov/2021 16:24:09.050 INFO  com.kafkatool.ui.MainApp - os.name : Linux
+12/nov/2021 16:24:09.050 INFO  com.kafkatool.ui.MainApp - java.runtime.version : 1.8.0_131-b11
+12/nov/2021 16:24:09.050 INFO  com.kafkatool.ui.MainApp - max memory=3541 MB
+12/nov/2021 16:24:09.050 INFO  com.kafkatool.ui.MainApp - available processors=8
+12/nov/2021 16:24:09.051 INFO  com.kafkatool.ui.MainApp - java.security.auth.login.config=null
+12/nov/2021 16:24:09.141 INFO  com.kafkatool.common.ExternalDecoderManager - Finding plugins in directory /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins
+12/nov/2021 16:24:09.146 INFO  com.kafkatool.common.ExternalDecoderManager - Found files in plugin directory, count=1
+12/nov/2021 16:24:09.148 INFO  com.kafkatool.ui.MainApp - Loading user settings
+12/nov/2021 16:24:09.253 INFO  com.kafkatool.ui.MainApp - Loading server group settings
+12/nov/2021 16:24:09.255 INFO  com.kafkatool.ui.MainApp - Loading server connection settings

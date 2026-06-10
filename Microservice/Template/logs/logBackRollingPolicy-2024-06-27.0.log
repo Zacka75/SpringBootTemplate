@@ -1,0 +1,189 @@
+2024-06-27 17:12:04,795 INFO org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-06-27 17:12:04,802 INFO org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-06-27 17:12:05,715 WARN org.springframework.boot.actuate.endpoint.EndpointId [restartedMain] Endpoint ID 'hystrix.stream' contains invalid characters, please migrate to a valid format.
+2024-06-27 17:12:07,034 INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate [restartedMain] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2024-06-27 17:12:07,258 INFO org.springframework.data.repository.config.RepositoryConfigurationDelegate [restartedMain] Finished Spring Data repository scanning in 210 ms. Found 8 JPA repository interfaces.
+2024-06-27 17:12:07,771 INFO org.springframework.integration.config.DefaultConfiguringBeanFactoryPostProcessor [restartedMain] No bean named 'errorChannel' has been explicitly defined. Therefore, a default PublishSubscribeChannel will be created.
+2024-06-27 17:12:07,788 INFO org.springframework.integration.config.DefaultConfiguringBeanFactoryPostProcessor [restartedMain] No bean named 'integrationHeaderChannelRegistry' has been explicitly defined. Therefore, a default DefaultHeaderChannelRegistry will be created.
+2024-06-27 17:12:07,924 INFO org.springframework.cloud.context.scope.GenericScope [restartedMain] BeanFactory id=b00f9ac0-1760-3994-966d-5da32c3291a3
+2024-06-27 17:12:08,433 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.integration.config.IntegrationManagementConfiguration' of type [org.springframework.integration.config.IntegrationManagementConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,444 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.boot.autoconfigure.integration.IntegrationAutoConfiguration$IntegrationJmxConfiguration' of type [org.springframework.boot.autoconfigure.integration.IntegrationAutoConfiguration$IntegrationJmxConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,459 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.cloud.stream.config.BindersHealthIndicatorAutoConfiguration' of type [org.springframework.cloud.stream.config.BindersHealthIndicatorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,465 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'bindersHealthContributor' of type [org.springframework.cloud.stream.config.BindersHealthIndicatorAutoConfiguration$BindersHealthContributor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,476 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'bindersHealthIndicatorListener' of type [org.springframework.cloud.stream.config.BindersHealthIndicatorAutoConfiguration$BindersHealthIndicatorListener] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,487 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.cloud.stream.binder.rabbit.config.ExtendedBindingHandlerMappingsProviderConfiguration' of type [org.springframework.cloud.stream.binder.rabbit.config.ExtendedBindingHandlerMappingsProviderConfiguration$$EnhancerBySpringCGLIB$$df073afe] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,504 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'rabbitExtendedPropertiesDefaultMappingsProvider' of type [org.springframework.cloud.stream.binder.rabbit.config.ExtendedBindingHandlerMappingsProviderConfiguration$$Lambda$592/1324653197] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,519 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'BindingHandlerAdvise' of type [org.springframework.cloud.stream.config.BindingHandlerAdvise] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,521 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration' of type [org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,524 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,526 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'loadBalancerClientsDefaultsMappingsProvider' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration$$Lambda$593/584587397] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,540 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'defaultsBindHandlerAdvisor' of type [org.springframework.cloud.commons.config.DefaultsBindHandlerAdvisor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,555 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'spelConverter' of type [org.springframework.cloud.stream.config.SpelExpressionConverterConfiguration$SpelConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,566 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'spring.jmx-org.springframework.boot.autoconfigure.jmx.JmxProperties' of type [org.springframework.boot.autoconfigure.jmx.JmxProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,579 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'org.springframework.boot.autoconfigure.jmx.JmxAutoConfiguration' of type [org.springframework.boot.autoconfigure.jmx.JmxAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,589 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'mbeanServer' of type [com.sun.jmx.mbeanserver.JmxMBeanServer] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:08,639 INFO org.springframework.context.support.PostProcessorRegistrationDelegate$BeanPostProcessorChecker [restartedMain] Bean 'integrationChannelResolver' of type [org.springframework.integration.support.channel.BeanFactoryChannelResolver] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2024-06-27 17:12:09,409 INFO org.springframework.boot.web.embedded.tomcat.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 8082 (http)
+2024-06-27 17:12:09,420 INFO org.apache.catalina.core.StandardService [restartedMain] Starting service [Tomcat]
+2024-06-27 17:12:09,421 INFO org.apache.catalina.core.StandardEngine [restartedMain] Starting Servlet engine: [Apache Tomcat/9.0.63]
+2024-06-27 17:12:09,498 INFO org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/Template] [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-06-27 17:12:09,499 INFO org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 4696 ms
+2024-06-27 17:12:09,876 WARN com.netflix.config.sources.URLConfigurationSource [restartedMain] No URLs will be polled as dynamic configuration sources.
+2024-06-27 17:12:09,876 INFO com.netflix.config.sources.URLConfigurationSource [restartedMain] To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2024-06-27 17:12:09,889 INFO com.netflix.config.DynamicPropertyFactory [restartedMain] DynamicPropertyFactory is initialized with configuration sources: com.netflix.config.ConcurrentCompositeConfiguration@780f98ba
+2024-06-27 17:12:10,323 INFO org.springframework.boot.autoconfigure.h2.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:mysql://127.0.0.1:3306/usersDB'
+2024-06-27 17:12:10,588 INFO org.springframework.boot.actuate.endpoint.web.ServletEndpointRegistrar [restartedMain] Registered '/actuator/hystrix.stream' to hystrix.stream-actuator-endpoint
+2024-06-27 17:12:12,443 INFO bitronix.tm.BitronixTransactionManager [restartedMain] Bitronix Transaction Manager version 2.1.4
+2024-06-27 17:12:12,444 INFO bitronix.tm.Configuration [restartedMain] JVM unique ID: <Template>
+2024-06-27 17:12:12,760 INFO bitronix.tm.recovery.Recoverer [restartedMain] recovery committed 0 dangling transaction(s) and rolled back 0 aborted transaction(s) on 1 resource(s) [jdbc/Template] (restricted to serverId 'Template')
+2024-06-27 17:12:12,787 DEBUG org.springframework.transaction.jta.JtaTransactionManager [restartedMain] Using JTA UserTransaction: a BitronixTransactionManager with 0 in-flight transaction(s)
+2024-06-27 17:12:12,787 DEBUG org.springframework.transaction.jta.JtaTransactionManager [restartedMain] Using JTA TransactionManager: a BitronixTransactionManager with 0 in-flight transaction(s)
+2024-06-27 17:12:12,957 INFO org.hibernate.jpa.internal.util.LogHelper [restartedMain] HHH000204: Processing PersistenceUnitInfo [name: default]
+2024-06-27 17:12:13,044 INFO org.hibernate.Version [restartedMain] HHH000412: Hibernate ORM core version 5.6.9.Final
+2024-06-27 17:12:13,267 DEBUG org.hibernate.cache.internal.RegionFactoryInitiator [restartedMain] Cannot default RegionFactory based on registered strategies as `[]` RegionFactory strategies were registered
+2024-06-27 17:12:13,268 DEBUG org.hibernate.cache.internal.RegionFactoryInitiator [restartedMain] Cache region factory : org.hibernate.cache.internal.NoCachingRegionFactory
+2024-06-27 17:12:13,283 INFO org.hibernate.annotations.common.Version [restartedMain] HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2024-06-27 17:12:13,453 INFO org.hibernate.dialect.Dialect [restartedMain] HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2024-06-27 17:12:13,803 INFO org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator [restartedMain] HHH000490: Using JtaPlatform implementation: [org.springframework.boot.orm.jpa.hibernate.SpringJtaPlatform]
+2024-06-27 17:12:14,706 INFO org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [restartedMain] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2024-06-27 17:12:17,181 INFO bitronix.tm.recovery.IncrementalRecoverer [restartedMain] incremental recovery committed 0 dangling transaction(s) and rolled back 0 aborted transaction(s) on resource [xa/modifyUserToApprovazioni] (restricted to serverId 'Template')
+2024-06-27 17:12:17,200 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.modifyUserToApprovazioni' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-java.lang.Exception
+2024-06-27 17:12:17,205 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.getUserById' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,206 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.createUser' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-java.lang.Exception
+2024-06-27 17:12:17,206 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.createUserReserved' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,206 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.getAllUsers' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,207 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.getAllUsersPaginated' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,207 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.modifyUserToApprovazioniReserved' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,207 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.getUsersByUsernameOrPassword' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,207 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.deleteUserExample' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,208 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.getUsersByUsernameAndPassword' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,208 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.getUsersByFilter' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,208 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.updateUser' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-java.lang.Exception
+2024-06-27 17:12:17,208 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.updateUserReserved' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,209 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.deleteUser' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-java.lang.Exception
+2024-06-27 17:12:17,209 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.deleteUserReserved' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,210 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.TemplateService.callProcedure' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,684 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.StoricoOperazioniService.createStoricoOperazioni' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-java.lang.Exception
+2024-06-27 17:12:17,686 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.StoricoOperazioniService.getAllStoricoOperazioni' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:17,686 TRACE org.springframework.transaction.annotation.AnnotationTransactionAttributeSource [restartedMain] Adding transactional method 'my.maven.project.service.StoricoOperazioniService.getStoricoOperazioniById' with attribute: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly,-java.lang.Exception
+2024-06-27 17:12:18,423 WARN com.netflix.config.sources.URLConfigurationSource [restartedMain] No URLs will be polled as dynamic configuration sources.
+2024-06-27 17:12:18,424 INFO com.netflix.config.sources.URLConfigurationSource [restartedMain] To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2024-06-27 17:12:18,682 DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter [restartedMain] ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2024-06-27 17:12:18,842 DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping [restartedMain] 35 mappings in 'requestMappingHandlerMapping'
+2024-06-27 17:12:19,319 DEBUG org.springframework.web.servlet.handler.SimpleUrlHandlerMapping [restartedMain] Patterns [/webjars/**, /**, /swagger-ui*/**] in 'resourceHandlerMapping'
+2024-06-27 17:12:19,355 DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver [restartedMain] ControllerAdvice beans: 3 @ExceptionHandler, 1 ResponseBodyAdvice
+2024-06-27 17:12:20,036 INFO org.springframework.cloud.function.context.catalog.BeanFactoryAwareFunctionRegistry [restartedMain] Can't determine default function definition. Please use 'spring.cloud.function.definition' property to explicitly define it.
+2024-06-27 17:12:20,805 INFO org.springframework.boot.devtools.autoconfigure.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-06-27 17:12:20,940 INFO org.springframework.cloud.netflix.eureka.config.DiscoveryClientOptionalArgsConfiguration [restartedMain] Eureka HTTP Client uses RestTemplate.
+2024-06-27 17:12:21,433 WARN org.springframework.cloud.loadbalancer.config.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger [restartedMain] Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2024-06-27 17:12:21,634 INFO org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver [restartedMain] Exposing 3 endpoint(s) beneath base path '/actuator'
+2024-06-27 17:12:22,169 INFO org.apache.kafka.clients.admin.AdminClientConfig [restartedMain] AdminClientConfig values: 
+	bootstrap.servers = [localhost:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.2
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2024-06-27 17:12:22,236 INFO org.apache.kafka.common.utils.AppInfoParser [restartedMain] Kafka version: 3.1.1
+2024-06-27 17:12:22,237 INFO org.apache.kafka.common.utils.AppInfoParser [restartedMain] Kafka commitId: 97671528ba54a138
+2024-06-27 17:12:22,237 INFO org.apache.kafka.common.utils.AppInfoParser [restartedMain] Kafka startTimeMs: 1719501142234
+2024-06-27 17:12:22,264 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:22,267 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:22,370 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:22,370 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:22,496 INFO org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/Template] [RMI TCP Connection(1)-127.0.0.1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-06-27 17:12:22,497 INFO org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Initializing Servlet 'dispatcherServlet'
+2024-06-27 17:12:22,497 DEBUG org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Detected StandardServletMultipartResolver
+2024-06-27 17:12:22,497 DEBUG org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Detected AcceptHeaderLocaleResolver
+2024-06-27 17:12:22,497 DEBUG org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Detected FixedThemeResolver
+2024-06-27 17:12:22,500 DEBUG org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@58ad850a
+2024-06-27 17:12:22,501 DEBUG org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Detected org.springframework.web.servlet.support.SessionFlashMapManager@56358ee3
+2024-06-27 17:12:22,501 DEBUG org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] enableLoggingRequestDetails='true': request parameters and headers will be shown which may lead to unsafe logging of potentially sensitive data
+2024-06-27 17:12:22,501 INFO org.springframework.web.servlet.DispatcherServlet [RMI TCP Connection(1)-127.0.0.1] Completed initialization in 4 ms
+2024-06-27 17:12:22,571 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:22,571 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:22,872 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:22,873 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:23,275 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:23,275 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:24,180 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:24,182 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:25,190 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:25,192 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:26,200 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:26,202 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:27,311 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:27,313 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:28,221 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:28,222 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:29,230 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:29,232 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:30,138 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:30,140 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:31,348 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:31,350 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.
+2024-06-27 17:12:32,357 INFO org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Node -1 disconnected.
+2024-06-27 17:12:32,358 WARN org.apache.kafka.clients.NetworkClient [kafka-admin-client-thread | adminclient-1] [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Broker may not be available.

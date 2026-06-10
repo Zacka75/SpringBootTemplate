@@ -1,0 +1,194 @@
+docker login -u "infoserviziweb" -p "Andrea.75" docker.io
+cd ../Cloud/APIGateway/
+docker build -t infoserviziweb/apigateway .
+docker push infoserviziweb/apigateway
+cd ../../Security/SecurityServer/
+docker build -t infoserviziweb/securityserver .
+docker push infoserviziweb/securityserver
+docker tag template infoserviziweb/spring_boot_template/template NON NECESSARIO
+
+docker ps -A
+docker image ls
+docker image rm infoserviziweb/template
+
+minikube stop &&
+minikube delete --all --purge &&
+docker system prune -a
+ 
+minikube start --kubernetes-version=v1.22.0
+
+minikube start &&
+minikube logs --file=logs.txt &&
+minikube kubectl -- create namespace template &&
+minikube kubectl -- config set-context --current --namespace=template
+
+cd ../Cloud/APIGateway && minikube image build -t apigateway . &&
+cd ../../Security/SecurityServer && minikube image build -t securityserver . &&
+cd ../../Microservice/Template && minikube image build -t template .
+
+minikube image build -t apigateway ../Cloud/APIGateway/ &&
+minikube image build -t securityserver ../Security/SecurityServer/ &&
+minikube image build -t template ../Microservice/Template/
+
+minikube kubectl -- get pod -A &&
+minikube kubectl -- get deploy -A
+minikube kubectl -- get svc -A
+minikube kubectl -- get pv -A
+minikube kubectl -- get pvc -A
+
+minikube kubectl -- apply -f mysqlserver-secret.yaml &&
+minikube kubectl -- apply -f mysqlserver-configmap.yaml &&
+minikube kubectl -- apply -f mysqlserver-claim0-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f mysqlserver-deployment.yaml &&
+minikube kubectl -- apply -f mysqlserver-service.yaml
+
+minikube kubectl -- apply -f servicediscovery-deployment.yaml &&
+minikube kubectl -- apply -f servicediscovery-service.yaml
+ 
+minikube kubectl -- apply -f apigateway-configmap.yaml &&
+minikube kubectl -- apply -f apigateway-deployment.yaml &&
+minikube kubectl -- apply -f apigateway-service.yaml 
+
+minikube kubectl -- apply -f securityserver-configmap.yaml &&
+minikube kubectl -- apply -f securityserver-deployment.yaml &&
+minikube kubectl -- apply -f securityserver-service.yaml
+
+minikube kubectl -- apply -f configurationserver-deployment.yaml &&
+minikube kubectl -- apply -f configurationserver-claim0-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f configurationserver-service.yaml
+ 
+minikube kubectl -- apply -f es01-configmap.yaml &&
+minikube kubectl -- apply -f es02-configmap.yaml &&
+minikube kubectl -- apply -f es01-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f es02-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f es01-deployment.yaml &&
+minikube kubectl -- apply -f es01-service.yaml &&
+minikube kubectl -- apply -f es02-deployment.yaml &&
+minikube kubectl -- apply -f es02-service.yaml
+
+minikube kubectl -- apply -f logstash-configmap.yaml &&
+minikube kubectl -- apply -f logstash-claim0-persistentvolumeclaim.yaml && 
+minikube kubectl -- apply -f logstash-claim1-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f logstash-service.yaml &&
+minikube kubectl -- apply -f logstash-deployment.yaml
+
+minikube kubectl -- apply -f kibana-configmap.yaml &&
+minikube kubectl -- apply -f kibana-claim1-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f certs-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f kibana-deployment.yaml &&
+minikube kubectl -- apply -f kibana-service.yaml 
+
+minikube kubectl -- apply -f template-secret.yaml &&
+minikube kubectl -- apply -f template-configmap.yaml &&
+minikube kubectl -- apply -f template-claim0-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f template-claim1-persistentvolumeclaim.yaml &&
+minikube kubectl -- apply -f template-deployment.yaml &&
+minikube kubectl -- apply -f template-service.yaml 
+
+PER ERRORI:
+minikube kubectl -- logs configurationserver-564f54679-f5nwz
+minikube kubectl -- exec -it configurationserver-6889544689-2rwx9 -- sh 
+minikube kubectl -- exec es01-546d7dc44c-dg5kg -- env
+minikube kubectl -- describe Pod logstash-576f9bc5d-df44b
+minikube kubectl -- get events
+minikube kubectl -- cluster-info dump
+minikube kubectl -- exec es01-56fdc9c849-ddd9m -n template -- bash -c "while true; do  date;  sleep 3; done"
+minikube kubectl -- exec es01-56fdc9c849-ddd9m -n template -- "/usr/share/elasticsearch/config3/init.sh"
+
+kubectl run --rm -it myshell --image=container-registry.oracle.com/mysql/community-operator -- mysqlsh
+kubectl run --rm -it myshell --image=container-registry.oracle.com/mysql/community-operator -- mysqlsh root@mycluster --sql
+
+minikube kubectl -- get pod servicediscovery-846d6dd55-zdrbb  -o custom-columns=NAME:metadata.name,IP:status.podIP
+minikube kubectl -- get nodes -o wide
+minikube kubectl -- describe node | grep Addresses: -A 4
+http://192.168.49.2:30002/
+minikube service logstash --url -n template
+http://192.168.49.2:30009
+http://192.168.49.2:30010
+
+minikube kubectl -- cluster-info :
+Kubernetes control plane is running at https://192.168.49.2:8443
+CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+minikube kubectl -- delete pod template-5bcd8bbbcc-mnvgb
+minikube kubectl -- delete deploy template
+minikube kubectl -- delete svc template
+minikube kubectl -- delete sts logstash
+
+TEST:
+
+- Configuration server:
+  curl -X GET "http://192.168.49.2:30004/Template/docker,mysql,jpa,configuration,eureka,discovery" -H 'Content-Type: application/json'
+
+curl -X POST "192.168.49.2:9200/_xpack/security/role/tasks_bugfix" -H 'Content-Type: application/json' -d'{"indices": [{"names": [ ".tasks" ],"privileges": [ "all" ]}]}'
+
+curl -u elastic:changeme -XDELETE 192.168.49.2:9200/_xpack/security/privilege/kibana-.kibana/space_all
+curl -u elastic:changeme -XDELETE 192.168.49.2:9200/_xpack/security/privilege/kibana-.kibana/space_read
+
+curl -XDELETE 192.168.49.2:9200/.kibana*
+
+PER RISOLVERE GLI ALLARMI SU ELASTICSEARCH DI SPAZIO DISCO AL LIMITE CHE NON PERMETTONO A KIBANA DI PARTIRE:
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_cluster/settings -d '{ "transient": { "cluster.routing.allocation.disk.threshold_enabled": false } }'
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_all/_settings -d '{"index.blocks.read_only_allow_delete": null}'
+OK:
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_cluster/settings -d '{ "persistent": { "cluster.routing.allocation.disk.watermark.low": "96%", 
+																												"cluster.routing.allocation.disk.watermark.high": "99%",
+																												"cluster.routing.allocation.disk.watermark.flood_stage": "99%",
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen": "99%",
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen.max_headroom": "1GB"																												
+																												} }'
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_cluster/settings -d '{ "persistent": { "cluster.routing.allocation.disk.watermark.low": "50mb"} }'
+RESET TO DEAULT:
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_cluster/settings -d '{ "persistent": { "cluster.routing.allocation.disk.watermark.low": null,  
+																												"cluster.routing.allocation.disk.watermark.high": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen.max_headroom": null																												
+																												} }'
+																												
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_cluster/settings -d '{ "persistent": { "cluster.routing.allocation.disk.watermark.low": "90%", 
+																												"cluster.routing.allocation.disk.watermark.low.max_headroom": "100GB", 
+																												"cluster.routing.allocation.disk.watermark.low": "90%",
+																												"cluster.routing.allocation.disk.watermark.low.max_headroom": "100GB",
+																												"cluster.routing.allocation.disk.watermark.high": "95%",
+																												"cluster.routing.allocation.disk.watermark.high.max_headroom": "20GB",
+																												"cluster.routing.allocation.disk.watermark.flood_stage": "97%",
+																												"cluster.routing.allocation.disk.watermark.flood_stage.max_headroom": "5GB",
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen": "97%",
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen.max_headroom": "5GB"																												
+																												} }'
+curl -XPUT -H "Content-Type: application/json" http://192.168.49.2:9200/_cluster/settings -d '{ "persistent": { "cluster.routing.allocation.disk.watermark.low": null, 
+																												"cluster.routing.allocation.disk.watermark.low.max_headroom": null, 
+																												"cluster.routing.allocation.disk.watermark.high": null,
+																												"cluster.routing.allocation.disk.watermark.high.max_headroom": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage.max_headroom": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen": null,
+																												"cluster.routing.allocation.disk.watermark.flood_stage.frozen.max_headroom": null																												
+																												} }'																												
+																												
+TEST TO LOGSTASH VERSO KIBANA:
+curl -XGET 'http://192.168.49.2:4560/?pretty'
+curl -XGET 'http://192.168.49.2:4560/?pretty=true'
+curl -XGET 'localhost:9600/_node/<types>'
+curl -XGET 'localhost:9600/_node/stats/<types>'
+curl -XGET 'localhost:9600/_node/pipelines?pretty'
+curl -XGET 'localhost:9600/_node/pipelines/test?pretty'
+curl -XGET 'localhost:9600/_node/os?pretty'
+curl -XGET 'localhost:9600/_node/stats/os?pretty'
+curl -XGET 'localhost:9600/_node/jvm?pretty'
+curl -XGET 'localhost:9600/_node/stats/jvm?pretty'
+curl -XGET 'localhost:9600/_node/plugins?pretty'
+curl -XGET 'localhost:9600/_node/stats/pipelines?pretty'
+curl -XGET 'localhost:9600/_node/stats/pipelines/test?pretty'
+curl -XGET 'localhost:9600/_node/stats/process?pretty'
+curl -XGET 'localhost:9600/_node/stats/events?pretty'
+curl -XGET 'localhost:9600/_node/stats/reloads?pretty'
+curl -XGET 'localhost:9600/_node/hot_threads?pretty'
+curl -XGET 'localhost:9600/_node/hot_threads?human=true'
+
+
+curl --header 'Content-Type: application/json' --request PUT --data @data.json http://192.168.49.2:4560/logstash-mmost
+curl --header 'Content-Type: application/json' --request PUT http://192.168.49.2:4560/logstash-mmost --data '{"timestamp": "2023-03-17 19:07:27.793 +01:00", "level": "debug", "msg": "Testing 123"}'
+
+curl -X PUT "http://192.168.49.2:4560/indicators" -H "accept: application/json" -H "Content-Type: application/json" -d '{"indicator":"127.0.0.1", "group": "everyone", "provider": "laFusionCenter:type", "confidence":"4", "tlp":"green", "count":"1"}'

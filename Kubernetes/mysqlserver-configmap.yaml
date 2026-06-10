@@ -1,0 +1,355 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysqlserver-configmap
+  namespace: template
+data:
+  schema_users.sql: |
+    CREATE SCHEMA IF NOT EXISTS usersDB;
+    CREATE USER 'adminuser'@'%' IDENTIFIED BY 'adminpass';
+    GRANT USAGE ON *.* TO adminuser@'%';
+    GRANT ALL PRIVILEGES ON usersDB.* TO adminuser@'%';
+    USE usersDB;
+
+    CREATE TABLE IF NOT EXISTS GRANTS (
+        ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+        CODE VARCHAR(32) NOT NULL, 
+        DESCRIPTION VARCHAR(255) NOT NULL, 
+        IS_ENABLED BOOLEAN DEFAULT 1 NOT NULL 
+        --	CONSTRAINT GRANTS_PK PRIMARY KEY (ID)
+    );
+
+    CREATE TABLE IF NOT EXISTS ROLES  (
+        ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+        CODE VARCHAR(32) NOT NULL, 
+        DESCRIPTION VARCHAR(512) NOT NULL, 
+        IS_ENABLED BOOLEAN DEFAULT 1 NOT NULL 
+        --	CONSTRAINT ROLES_PK PRIMARY KEY (ID)
+        --	ID_GRANT BIGINT,
+        --	CONSTRAINT ROLE_GRANT_FK1 FOREIGN KEY (ID_GRANT) REFERENCES GRANTS (ID)
+    );
+
+    CREATE TABLE IF NOT EXISTS ROLE_GRANT (
+        ID_ROLE BIGINT NOT NULL, 
+        ID_GRANT BIGINT NOT NULL, 
+        CONSTRAINT ROLE_GRANT_FK2 FOREIGN KEY (ID_GRANT) REFERENCES GRANTS (ID), 
+        CONSTRAINT ROLE_GRANT_FK1 FOREIGN KEY (ID_ROLE) REFERENCES ROLES (ID)
+    );
+
+        -- REALIZZA SOLO LA @ManyToMany
+        -- CREATE TABLE IF NOT EXISTS USER_GROUP (
+        -- 	ID_USER BIGINT NOT NULL, 
+        -- 	ID_GROUP BIGINT NOT NULL, 
+        -- 	CONSTRAINT USER_GROUP_FK2 FOREIGN KEY (ID_GROUP) REFERENCES `GRUPPI` (ID), 
+        -- 	CONSTRAINT USER_GROUP_FK1 FOREIGN KEY (ID_USER) REFERENCES USERS (ID),
+        -- 	CONSTRAINT USER_GROUP_PK PRIMARY KEY (ID_USER,ID_GROUP)
+        -- );
+
+    CREATE TABLE IF NOT EXISTS `GRUPPI` (
+        ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+        CODE VARCHAR(32) NOT NULL, 
+        DESCRIPTION VARCHAR(512) NOT NULL, 
+        IS_ENABLED BOOLEAN DEFAULT 1 NOT NULL,
+        ID_ROLE BIGINT,
+        --	CONSTRAINT GROUPS_PK PRIMARY KEY (ID)
+        CONSTRAINT GROUP_ROLE_FK1 FOREIGN KEY (ID_ROLE) REFERENCES ROLES (ID)
+    );
+
+        -- REALIZZA SOLO LA @ManyToMany
+        -- CREATE TABLE IF NOT EXISTS GROUP_ROLE (
+        -- 	ID_GROUP BIGINT NOT NULL, 
+        -- 	ID_ROLE BIGINT NOT NULL, 
+        -- 	CONSTRAINT GROUP_ROLE_FK1 FOREIGN KEY (ID_GROUP) REFERENCES `GRUPPI` (ID), 
+        -- 	CONSTRAINT GROUP_ROLE_FK2 FOREIGN KEY (ID_ROLE) REFERENCES ROLES (ID),
+        -- 	CONSTRAINT UC_GROUP_ROLE UNIQUE (ID_GROUP,ID_ROLE)
+        -- );
+
+    CREATE TABLE IF NOT EXISTS USERS (
+        ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+        USERNAME VARCHAR(32) NOT NULL, 
+        PASSWORD VARCHAR(512) NOT NULL, 
+        IS_ENABLED BOOLEAN DEFAULT 1 NOT NULL, 
+        --	ID_DETAILS BIGINT,
+        --	DATA_CREAZIONE DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        --  DATA_CREAZIONE DATETIME NOT NULL DEFAULT(CURRENT_DATE),
+        DATA_CREAZIONE DATETIME NOT NULL DEFAULT NOW(),
+        DATA_ATTIVAZIONE DATETIME,
+        DATA_AGGIORNAMENTO DATETIME,
+        DATA_DISATTIVAZIONE DATETIME,
+        --	CONSTRAINT UC_IdDetails UNIQUE (ID_DETAILS),
+        --	UNIQUE (ID_DETAILS),
+        --	CONSTRAINT USERS_PK PRIMARY KEY (ID), 
+        --	CONSTRAINT USER_DETAILS_FK1 FOREIGN KEY (ID_DETAILS) REFERENCES DETAILS (ID)
+        ID_GROUP BIGINT,
+        CONSTRAINT USER_GROUP_FK1 FOREIGN KEY (ID_GROUP) REFERENCES GRUPPI (ID)
+    );
+
+    CREATE TABLE IF NOT EXISTS DETAILS (
+        --	ID BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+        --	ID BIGINT NOT NULL,
+        --	ID_USER BIGINT AUTO_INCREMENT PRIMARY KEY,
+        ID BIGINT AUTO_INCREMENT PRIMARY KEY,	
+        --	ID BIGINT DEFAULT 0 PRIMARY KEY,
+        ID_USER BIGINT NOT NULL,	
+        NAME VARCHAR(30) NOT NULL, 
+        SURNAME VARCHAR(50) NOT NULL, 
+        DATA_DI_NASCITA DATE NOT NULL, 
+        ETA INTEGER NOT NULL, 
+        SESSO VARCHAR(50) NOT NULL, 
+        CF VARCHAR(50) NOT NULL, 
+        ADDRESS VARCHAR(30) NOT NULL, 
+        PHONE_NUMBER VARCHAR(30) NOT NULL, 
+        EMAIL VARCHAR(50) NOT NULL,
+        DATA_DAL DATETIME,
+        DATA_AL DATETIME,
+        INFO JSON, -- https://dev.mysql.com/doc/refman/5.7/en/storage-requirements.html
+        --	CONSTRAINT UC_IdUser UNIQUE (ID,ID_USER),
+        --	UNIQUE (ID_USER)
+        --	CONSTRAINT DETAILS_PK PRIMARY KEY (ID)
+        --  CONSTRAINT USER_DETAILS_FK2 FOREIGN KEY (ID_USER) REFERENCES DETAILS (ID)
+        CONSTRAINT USER_DETAILS_FK2 FOREIGN KEY (ID_USER) REFERENCES USERS (ID)
+    );
+
+    CREATE TABLE IF NOT EXISTS SECURITY (
+        ID_SECURITY BIGINT AUTO_INCREMENT PRIMARY KEY,
+        HASH_PASSWORD VARCHAR(100) NOT NULL, 
+        CONSTRAINT USER_SECURITY_FK1 FOREIGN KEY (ID_SECURITY) REFERENCES USERS (ID)
+    );
+
+        -- NON REALIZZA LA @OneToOne
+        -- CREATE TABLE IF NOT EXISTS SECURITY (
+        -- 	ID_SECURITY BIGINT AUTO_INCREMENT PRIMARY KEY,
+        -- 	HASH_PASSWORD VARCHAR(100) NOT NULL
+        -- );
+
+        -- CREATE TABLE IF NOT EXISTS USER_SECURITY (
+        --  ID_USER BIGINT NOT NULL, 
+        --  ID_SECURITY BIGINT NOT NULL, 
+        --	CONSTRAINT USERS_SECURITY_PK PRIMARY KEY (ID_USER, ID_SECURITY),
+        --  CONSTRAINT USER_SECURITY_FK1 FOREIGN KEY (ID_USER) REFERENCES USERS (ID), 
+        --  CONSTRAINT USER_SECURITY_FK2 FOREIGN KEY (ID_SECURITY) REFERENCES SECURITY (ID_SECURITY)
+        -- );
+
+    CREATE TABLE IF NOT EXISTS PASSWORD (
+        ID_PASSWORD BIGINT AUTO_INCREMENT PRIMARY KEY,
+        PASSWORD VARCHAR(100) NOT NULL
+    );
+
+    CREATE TABLE UTENTI_SEQUENCE (
+        NEXT_VAL BIGINT(20) DEFAULT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+    INSERT INTO UTENTI_SEQUENCE VALUES(3);
+        -- UPDATE UTENTI_SEQUENCE SET next_val=LAST_INSERT_ID(next_val+1);
+        -- SELECT LAST_INSERT_ID();
+
+    CREATE TABLE DETTAGLI_SEQUENCE (
+        NEXT_VAL BIGINT(20) DEFAULT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+    INSERT INTO DETTAGLI_SEQUENCE VALUES(3);
+
+    CREATE PROCEDURE PROC_FIND_ALL()
+      BEGIN 
+
+      END;
+
+    CREATE PROCEDURE PROC_FIND_ALL2()
+      SELECT * FROM USERS;
+
+    DELIMITER $$ ;
+    CREATE PROCEDURE PROC_FIND_ALL_IN(IN x VARCHAR(20), IN y INT)
+      BEGIN 
+        SELECT * FROM USERS;
+      END;
+
+    CREATE PROCEDURE PROC_FIND_ALL_OUT(OUT y VARCHAR(20))
+      BEGIN 
+        SELECT * FROM USERS;
+        SELECT COUNT(*) INTO y FROM USERS;
+      END;
+
+    CREATE PROCEDURE PROC_FIND_ALL_IN_OUT(IN x VARCHAR(20), OUT y INT)
+      BEGIN
+        SELECT COUNT(*) FROM USERS;
+        SELECT COUNT(*) INTO y FROM USERS;
+      END;
+
+    CREATE PROCEDURE PROC_FIND_ALL_IN_OUT2(IN x INT, OUT y VARCHAR(20))	 
+      BEGIN
+        SELECT USERNAME FROM USERS WHERE ID = x;
+        SELECT USERNAME INTO y FROM USERS WHERE ID = x;
+      END;
+
+    CREATE PROCEDURE PROC_FIND_ALL_IN_OUT3(IN x INT, OUT y1 VARCHAR(20), OUT y2 VARCHAR(20), OUT y3 VARCHAR(20))
+      BEGIN
+        SELECT CURRENT_DATE, CURRENT_TIMESTAMP, NOW() FROM DUAL;
+        SELECT CURRENT_DATE, CURRENT_TIMESTAMP, NOW() INTO y1, y2, y3 FROM DUAL;
+        SELECT CURRENT_DATE, CURRENT_TIMESTAMP, NOW() INTO y1, y2, y3 FROM DUAL;
+      END;
+
+    CREATE PROCEDURE PROC_FIND_ALL_CUR(IN x INT, OUT y VARCHAR(20))	 
+      BEGIN
+        DECLARE p_emp INT;
+        DECLARE cur_emp CURSOR FOR
+            SELECT USERNAME FROM USERS;
+        DECLARE CONTINUE HANDLER FOR NOT FOUND SET @noMoreRow = 0;
+
+        OPEN cur_emp;
+
+        LOOPROWS: LOOP
+
+            IF @noMoreRow = 0 THEN
+                CLOSE cur_emp;
+                LEAVE LOOPROWS;
+            END IF;
+
+        FETCH cur_emp INTO p_emp;
+        SELECT p_emp;
+
+        END LOOP;
+
+        CLOSE cur_emp;
+
+      END;
+
+    INSERT INTO GRANTS (ID, CODE, DESCRIPTION, IS_ENABLED) VALUES (1, '1', 'Write', 1);
+    INSERT INTO GRANTS (ID, CODE, DESCRIPTION, IS_ENABLED) VALUES (2, '2', 'Read', 1);
+
+    INSERT INTO ROLES (ID, CODE, DESCRIPTION, IS_ENABLED) VALUES (1, '1', 'Writer', 1);
+    INSERT INTO ROLES (ID, CODE, DESCRIPTION, IS_ENABLED) VALUES (2, '2', 'Viewer', 1);
+
+    -- INSERT INTO USER_GROUP (ID_USER, ID_GROUP) VALUES (1, 1);
+    -- INSERT INTO USER_GROUP (ID_USER, ID_GROUP) VALUES (2, 2);
+
+    INSERT INTO ROLE_GRANT (ID_ROLE, ID_GRANT) VALUES (1, 1);
+    INSERT INTO ROLE_GRANT (ID_ROLE, ID_GRANT) VALUES (1, 2);
+    INSERT INTO ROLE_GRANT (ID_ROLE, ID_GRANT) VALUES (2, 2);
+
+    INSERT INTO `GRUPPI` (ID, CODE, DESCRIPTION, IS_ENABLED, ID_ROLE) VALUES (1, '1', 'AdminGroup', 1, 1);
+    INSERT INTO `GRUPPI` (ID, CODE, DESCRIPTION, IS_ENABLED, ID_ROLE) VALUES (2, '2', 'UserGroup', 1, 2);
+
+    -- INSERT INTO GROUP_ROLE (ID_GROUP, ID_ROLE) VALUES (1, 1);
+    -- INSERT INTO GROUP_ROLE (ID_GROUP, ID_ROLE) VALUES (2, 2);
+
+    INSERT INTO USERS (ID, USERNAME, PASSWORD, IS_ENABLED, DATA_CREAZIONE, ID_GROUP) VALUES (1, 'Admin1', 'AdminPass1', 1, SYSDATE(), 1);
+    INSERT INTO USERS (ID, USERNAME, PASSWORD, IS_ENABLED, DATA_CREAZIONE, ID_GROUP) VALUES (2, 'User1', 'UserPass1', 1, SYSDATE(), 2);
+
+    INSERT INTO DETAILS (ID, ID_USER, NAME, SURNAME, DATA_DI_NASCITA, ETA, SESSO, CF, ADDRESS, PHONE_NUMBER, EMAIL, DATA_DAL, DATA_AL, INFO) 
+    VALUES (1, 1, 'User1name', 'User1sur', DATE_FORMAT( STR_TO_DATE('28/01/2001 18:30:00', '%d/%m/%Y %H:%i:%s'), '%Y-%m-%d %H:%i:%s' ), '40', 'M', 'QWERTY59G10H501A', 'User1address', '3451234567', 'qwerty@asdfgh.com', STR_TO_DATE('28/01/2010', '%d/%m/%Y'), STR_TO_DATE('28/01/2020', '%d/%m/%Y'), '{}');
+    INSERT INTO DETAILS (ID, ID_USER, NAME, SURNAME, DATA_DI_NASCITA, ETA, SESSO, CF, ADDRESS, PHONE_NUMBER, EMAIL, DATA_DAL, DATA_AL, INFO) 
+    VALUES (2, 2, 'User2name', 'User2sur', DATE_FORMAT( STR_TO_DATE('28/01/2000 18:00:00', '%d/%m/%Y %H:%i:%s'), '%Y-%m-%d %H:%i:%s' ), '40', 'M', 'QWERTY59G10H501B', 'User1address', '3451234567', 'qwerty@asdfgh.com', STR_TO_DATE('28/01/2010', '%d/%m/%Y'), STR_TO_DATE('28/01/2020', '%d/%m/%Y'), '{}');
+
+  schema_authentication.sql: |
+    drop table if exists oauth_client_details;
+    create table oauth_client_details (
+      client_id VARCHAR(255) PRIMARY KEY,
+      resource_ids VARCHAR(255),
+      client_secret VARCHAR(255),
+      scope VARCHAR(255),
+      authorized_grant_types VARCHAR(255),
+      web_server_redirect_uri VARCHAR(255),
+      authorities VARCHAR(255),
+      access_token_validity INTEGER,
+      refresh_token_validity INTEGER,
+      additional_information VARCHAR(4096),
+      autoapprove VARCHAR(255)
+    );
+
+    create table if not exists oauth_client_token (
+      token_id VARCHAR(255),
+      token LONG VARBINARY,
+      authentication_id VARCHAR(255) PRIMARY KEY,
+      user_name VARCHAR(255),
+      client_id VARCHAR(255)
+    );
+
+    create table if not exists oauth_access_token (
+      token_id VARCHAR(255),
+      token LONG VARBINARY,
+      authentication_id VARCHAR(255) PRIMARY KEY,
+      user_name VARCHAR(255),
+      client_id VARCHAR(255),
+      authentication LONG VARBINARY,
+      refresh_token VARCHAR(255)
+    );
+
+    create table if not exists oauth_refresh_token (
+      token_id VARCHAR(255),
+      token LONG VARBINARY,
+      authentication LONG VARBINARY
+    );
+
+    create table if not exists oauth_code (
+      code VARCHAR(255), 
+      authentication LONG VARBINARY
+    );
+
+    create table if not exists oauth_approvals (
+      userId VARCHAR(255),
+      clientId VARCHAR(255),
+      scope VARCHAR(255),
+      status VARCHAR(10),
+      expiresAt TIMESTAMP,
+      lastModifiedAt TIMESTAMP
+    );
+
+    INSERT INTO oauth_client_details
+      (client_id, client_secret, scope, authorized_grant_types,
+      web_server_redirect_uri, authorities, access_token_validity,
+      refresh_token_validity, additional_information, autoapprove)
+    VALUES
+      ('system', '$2a$10$gCAnUcUiljvxTk3R2ZQkCuLReveaZB6oOFlsrXV9/x/EDJ4XOclzG', 'WEBAPP,read,write',
+      'password,authorization_code,refresh_token,client_credentials', null, null, 36000, 36000, null, true);
+
+  schema_authorization.sql: |
+    create table users (
+      username varchar(256) not null primary key,
+      password varchar(256) not null,
+      email varchar(256) not null,
+      enabled boolean not null
+    );
+    create table authorities (
+      id bigint not null AUTO_INCREMENT primary key,
+      username varchar(256) not null,
+      authority varchar(256) not null,
+      constraint fk_authorities_users
+      foreign key(username) references users(username)
+    );
+    create table groups1 (
+      id bigint not null AUTO_INCREMENT primary key,
+      group_name varchar(256) not null
+    );
+    create table group_authorities (
+      group_id bigint not null,
+      authority varchar(256) not null,
+      constraint fk_group_authorities_group
+      foreign key(group_id) references groups1(id)
+    );
+
+    create table group_members (
+      id bigint not null AUTO_INCREMENT primary key,
+      username varchar(256) not null,
+      group_id bigint not null,
+      constraint fk_group_members_group
+      foreign key(group_id) references groups1(id)
+    );
+
+    insert into users (username,password,email,enabled) values ('andrea.zaccanti@linearsystem.it','$2a$10$HU78NWoxd3GVwMai2hyZae45bW8mebvidUS2GCXck2R3EoxSzBDMi','andrea.zaccanti@linearsystem.it',1);
+    insert into authorities(username,authority) values ('andrea.zaccanti@linearsystem.it','ROLE_USER');
+    insert into users (username,password,email,enabled) values ('infoserviziweb@highteck.net','$2a$10$HU78NWoxd3GVwMai2hyZae45bW8mebvidUS2GCXck2R3EoxSzBDMi','infoserviziweb@highteck.net',1);
+    insert into authorities(username,authority) values ('infoserviziweb@highteck.net','ROLE_ADMIN');
+
+    -- Create the Groups
+    insert into groups1(group_name) values ('Users');
+    insert into groups1(group_name) values ('Administrators');
+
+    -- Map the Groups to Roles
+    insert into group_authorities(group_id, authority) select id,'ROLE_USER' from groups1 where group_name='Users';
+    insert into group_authorities(group_id, authority) select id,'ROLE_USER' from groups1 where group_name='Administrators';
+    insert into group_authorities(group_id, authority) select id,'ROLE_ADMIN' from groups1 where group_name='Administrators';
+
+    -- Map the users to Groups
+    insert into group_members(group_id, username) select id,'andrea.zaccanti@linearsystem.it' from groups1 where group_name='Users';
+    insert into group_members(group_id, username) select id,'infoserviziweb@highteck.net' from groups1 where group_name='Administrators';
+    

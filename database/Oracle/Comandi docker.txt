@@ -1,0 +1,42 @@
+sudo docker stop oracle OPPURE CTRL+C -> sudo docker rm oracle
+
+sudo docker run --name oracle --privileged -p 1521:1521 absolutapps/oracle-12c-ee (12.1.0.2.0)
+sudo docker run --name oracle --privileged -v $(pwd)/oradata:/u01/app/oracle -p 1521:1521 absolutapps/oracle-12c-ee -> ls: cannot access /u01/app/oracle/oradata/orcl: No such file or directory
+sudo docker run --name oracle --privileged -v ~/oradata:/u01/app/oracle -p 8080:8080 -p 1521:1521 absolutapps/oracle-12c-ee
+
+sudo docker logs -f oracle
+
+sudo docker exec -it oracle bash -c "source /home/oracle/.bashrc; sqlplus /nolog"
+ 
+SQL> connect sys as sysdba;
+Enter password: oracle
+
+SE DA ERRORE: ORA-12547: TNS:lost contact PROVARE ANCHE:
+
+sudo docker exec -it oracle sh -c 'gosu oracle sqlplus "sys as sysdba"'
+Enter password: oracle
+OPPURE ANCORA
+sudo docker exec -it oracle sh -c 'gosu oracle sqlplus / as sysdba'
+ 
+DROP USER AndreaUSR CASCADE;
+
+CREATE USER ANDREAUSR IDENTIFIED BY ANDREAUSR;
+--SELECT * FROM dba_users;
+
+GRANT CREATE SESSION TO ANDREAUSR;
+
+ALTER USER ANDREAUSR QUOTA UNLIMITED ON USERS; 
+-- GRANT UNLIMITED TABLESPACE TO ANDREAUSR;
+-- ALTER USER ANDREAUSR QUOTA 100M ON USERS;
+
+ALTER SESSION SET current_schema = ANDREAUSR;
+
+GRANT ALL PRIVILEGES TO ANDREAUSR;
+
+CREATE TABLE ITEM ("ID" NUMBER(10) NOT NULL, "NAME" VARCHAR2(32) NOT NULL, "VALUE" VARCHAR2(255) NOT NULL, CONSTRAINT "ITEM_PK" PRIMARY KEY ("ID"));
+
+
+
+select value from v$parameter where name='service_names'
+
+SELECT USERNAME from SYS.ALL_USERS;

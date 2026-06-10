@@ -1,5 +1,6 @@
 package my.maven.project.apigateway.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -15,7 +16,7 @@ import org.springframework.security.oauth2.provider.token.RemoteTokenServices;
  * 
  * {"error":"unauthorized","error_description":"Full authentication is required to access this resource"}
  * 
- * IL CONTROLLO DEL TOKEN E' DELEGATO ALL'AUTORIZATION SERVER
+ * IL CONTROLLO DEL TOKEN E' DELEGATO ALL'AUTHORIZATION SERVER
  * 
  * @author andrea
  * 
@@ -32,6 +33,15 @@ import org.springframework.security.oauth2.provider.token.RemoteTokenServices;
 @Configuration
 @EnableResourceServer
 public class OAuth2ResourceServerJWTRemoteConfig extends ResourceServerConfigurerAdapter {
+	
+    @Value("${oauth-check-token-url}")
+    private String checkTokenUrl;
+    
+    @Value("${oauth-check-token-clientId}")
+    private String checkTokenClientId;
+    
+    @Value("${oauth-check-token-clientSecret}")
+    private String checkTokenClientSecret;
 
     @Override
     public void configure(final HttpSecurity http) throws Exception {
@@ -42,13 +52,13 @@ public class OAuth2ResourceServerJWTRemoteConfig extends ResourceServerConfigure
 		    	.antMatchers("/oauth/**").permitAll()
 		    	
 		    	//IN CASO DI CHIAMATA CENTRALIZZATA PER LA GENERAZIONE DEL TOKEN:
-		    	// curl -X POST --user 'fooClientIdPassword:secret' -d "grant_type=password&username=user1&password=user1" http://localhost:8080/SecurityAPI/spring-security-oauth-server/oauth/token
+		    	// curl -X POST --user 'fooClientIdPassword:secret' -d "grant_type=password&username=user1&password=user1" http://localhost:8080/SecurityAPI/security-server/oauth/token
 		    	//E' STATO NECESSARIO AGGIUNGERE QUESTA RIGA:
-		    	//Finding route for path: /SecurityAPI/spring-security-oauth-server/oauth/token
+		    	//Finding route for path: /SecurityAPI/security-server/oauth/token
 		    	//route matched=ZuulRoute{id='SpringBootOAuth2OpenIDJWTServer', path='/SecurityAPI/**', serviceId='SpringBootOAuth2OpenIDJWTServer', url='null', stripPrefix=true, retryable=null, sensitiveHeaders=[], customSensitiveHeaders=false, }
-//		    	.antMatchers("/SecurityAPI/spring-security-oauth-server/oauth/token").permitAll()
-		    	.antMatchers("/SecurityAPI/spring-security-oauth-server/oauth/**").permitAll()
-		    	.antMatchers("/SecurityAPI/spring-security-oauth-server/token/**").permitAll() // PER L'ACCESSO AL TokenController
+//		    	.antMatchers("/SecurityAPI/security-server/oauth/token").permitAll()
+		    	.antMatchers("/SecurityAPI/security-server/oauth/**").permitAll()
+		    	.antMatchers("/SecurityAPI/security-server/token/**").permitAll() // PER L'ACCESSO AL TokenController
 		    	
 		    	.antMatchers("/**").authenticated()
         ;
@@ -59,9 +69,9 @@ public class OAuth2ResourceServerJWTRemoteConfig extends ResourceServerConfigure
     @Primary
     public RemoteTokenServices tokenServices() {
         final RemoteTokenServices tokenService = new RemoteTokenServices();
-        tokenService.setCheckTokenEndpointUrl("http://autorizationserver:8081/spring-security-oauth-server/oauth/check_token");
-        tokenService.setClientId("fooClientIdPassword");
-        tokenService.setClientSecret("secret");
+        tokenService.setCheckTokenEndpointUrl(checkTokenUrl);
+        tokenService.setClientId(checkTokenClientId);
+        tokenService.setClientSecret(checkTokenClientId);
         return tokenService;
     }
 

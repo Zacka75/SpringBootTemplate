@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!-- http://logback.qos.ch/manual/configuration.html -->
+
+<!-- <configuration> -->
+<!-- <configuration debug="true"> -->
+<!-- <configuration scan="true" scanPeriod="30 seconds"> -->
+<configuration debug="true" scan="true" scanPeriod="10 seconds" > 
+
+<!-- To include a file use the file attribute. You can use relative paths but note that the current directory is defined by the application and is not necessarily related to the path of the configuration file. -->
+<!--  	<include file="${global.appconf.dir}/config/logback-included.xml"/>  -->
+	<include file="config/logback-included.xml"/> 
+	
+<!-- 	To include a resource, i.e a file found on the class path, use the resource attribute. -->
+<!-- 	<include resource="includedConfig.xml"/> -->
+
+<!-- 	To include the contents of a URL use the url attribute. -->
+<!-- 	<include url="http://some.host.com/includedConfig.xml"/> -->
+
+<!-- 	If it cannot find the file to be included, logback will complain by printing a status message. In case the included file is optional, you can suppress the warning message by setting optional attribute to true in the <include> element. -->
+<!-- 	<include optional="true" ..../> -->
+ 	
+</configuration>

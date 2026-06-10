@@ -7,13 +7,13 @@
 	<artifactId>Security</artifactId>
 	<packaging>pom</packaging>
 	
-	<name>Security</name>
-	<description>Spring Boot Template - Authenticazione e Autorizzazione richieste</description>
+	<name>SecurityServer</name>
+	<description>Spring Boot Security Server - Authenticazione e Autorizzazione richieste</description>
 	
 	<parent>
 		<groupId>my.maven.project.SpringBootTemplate</groupId>
 		<artifactId>SpringBootTemplate</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+		<version>1.0.0</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 	
@@ -26,7 +26,7 @@
 	</dependencies>
 	
 	<modules>
-		<module>SpringBootOAuth2OpenIDJWTServer</module>
+		<module>SecurityServer</module>
 
 	</modules>	
 	

@@ -3,17 +3,17 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	
-	<groupId>my.maven.project.SpringBootTemplate.microservice.template</groupId>
 	<artifactId>Template</artifactId>
 	<packaging>jar</packaging>
 	
 	<name>Template</name>
 	<description>Spring Boot Microservices Template</description>
+	<url>http://localhost:8082/Template</url>
 	
 	<parent>
 		<groupId>my.maven.project.SpringBootTemplate.microservice</groupId>
 		<artifactId>Microservice</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+		<version>1.0.0</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 	
@@ -21,21 +21,135 @@
 
 	</properties>
 	
-	<dependencies>
+	<dependencies>  
 	
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+				
+		<dependency>
+		  <groupId>org.springframework.boot</groupId>
+		  <artifactId>spring-boot-starter-hateoas</artifactId>
+		</dependency>		
+	
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-rest</artifactId>
+<!-- 			<exclusions> -->
+<!-- 		        <exclusion> -->
+<!-- 		          <groupId>org.springframework.hateoas</groupId> -->
+<!-- 		          <artifactId>spring-hateoas</artifactId> -->
+<!-- 		        </exclusion> -->
+<!-- 		    </exclusions> -->
+		</dependency>
+
+        <!-- HYSTRIX AND TURBINE -->	
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-netflix-turbine</artifactId>
+			<version>2.2.10.RELEASE</version> <!-- 2021-11-17 ULTIMATE -->
 		</dependency>
 		
-		<dependency>
-			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-netflix-hystrix-stream</artifactId>
-		</dependency>
+<!--    healthEndpointWebMvcHandlerMapping defined in class path resource [org/springframework/boot/actuate/autoconfigure/health/HealthEndpointWebExtensionConfiguration$MvcAdditionalHealthEndpointPathsConfiguration.class] -->
+<!--    org.springframework.cloud.client.CommonsClientAutoConfiguration$ActuatorConfiguration (field private java.util.List org.springframework.cloud.client.CommonsClientAutoConfiguration$ActuatorConfiguration.hasFeatures) -->
+<!-- |  org.springframework.cloud.netflix.hystrix.stream.HystrixStreamAutoConfiguration (field private org.springframework.cloud.netflix.hystrix.stream.HystrixStreamProperties org.springframework.cloud.netflix.hystrix.stream.HystrixStreamAutoConfiguration.properties) -->
+<!-- 		<dependency> -->
+<!-- 			<groupId>org.springframework.cloud</groupId> -->
+<!-- 			<artifactId>spring-cloud-netflix-hystrix-stream</artifactId> -->
+<!-- 			<version>2.2.10.RELEASE</version> 2021-11-17 ULTIMATE -->
+<!-- 		</dependency> -->
+
+        <!-- RABBIT MQ -->		
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-stream-rabbit</artifactId>
 		</dependency>
+		
+		<!-- KAFKA -->	
+		<dependency>
+		    <groupId>org.springframework.kafka</groupId>
+		    <artifactId>spring-kafka</artifactId>
+<!--		    <version>3.1.2</version>-->
+		</dependency>		
+
+        <!-- MAIL CLIENT -->		
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+        
+        <!-- TRANSACTION MANAGER -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jta-bitronix</artifactId>
+			<version>2.4.13</version>
+		</dependency>    
+		<dependency>
+		    <groupId>javax.resource</groupId>
+		    <artifactId>javax.resource-api</artifactId>
+		    <version>1.7.1</version>
+		</dependency>  
+		
+	   	<!-- GSON DEPENDENCIES -->
+	   	<dependency>
+		    <groupId>com.google.code.gson</groupId>
+		    <artifactId>gson</artifactId>
+ 		    <version>2.8.6</version>
+<!--  		    <version>2.10.1</version> -->
+		</dependency>		      
+        
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+<!-- 	    <version>1.4.199</version> -->
+<!-- 	    java.lang.RuntimeException: Error scanning entry META-INF/versions/9/org/h2/util/Bits.class -->
+<!-- 	    It seems that your use an outdated version of Jetty that does not support multi-release jars. Jetty got support of multi-release jars in 2017 before release of H2 1.4.197. -->
+<!-- 	    https://groups.google.com/forum/#!topic/h2-database/UocTx4hBFN0 -->
+<!-- 	    	<version>1.4.196</version> -->
+	    	<scope>runtime</scope>
+        </dependency>
+
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+        <!-- ORACLE SQL CONNECTOR-->
+<!--        <dependency> -->
+<!--            <groupId>com.oracle.database.jdbc</groupId> -->
+<!--            <artifactId>ojdbc8</artifactId> -->
+<!--             java.sql.SQLException: Tipo di colonna non valido: getBLOB not implemented for class oracle.jdbc.driver.T4CVarcharAccessor -->
+<!--             <version>12.2.0.1</version> -->
+<!--             <version>18.15.0.0</version> -->
+<!--             <version>19.8.0.0</version> -->
+<!-- 			<version>21.5.0.0</version> -->
+<!-- 			<artifactId>ojdbc10</artifactId> -->
+<!-- 			<version>19.3.0.0</version> -->
+<!-- 			<version>19.14.0.0</version> -->
+<!-- 			<artifactId>ojdbc11</artifactId> -->
+<!-- 			<version>21.1.0.0</version>		 -->
+<!-- 			<version>21.5.0.0</version>		 -->
+<!--            <scope>runtime</scope>  -->
+<!--             <systemPath></systemPath> -->
+<!--        </dependency> --> 	
+
+		<!-- DEPENDENCY FOR WebClient AND WebTestClient -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-webflux</artifactId>
+		    <scope>test</scope>
+		</dependency>
+		
+		<!-- DEPENDENCY FOR MultipartEntityBuilder -->
+		<dependency>
+		    <groupId>org.apache.httpcomponents</groupId>
+		    <artifactId>httpmime</artifactId>
+		    <version>4.5.14</version>
+		    <scope>test</scope>
+		</dependency>
+		
 
 	</dependencies>
 	

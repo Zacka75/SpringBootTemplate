@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: es02
+  name: es02
+  namespace: template
+spec:
+  ports:
+    - name: "9200"
+      port: 9200
+      targetPort: 9200
+      protocol: TCP
+      nodePort: 30007
+  selector:
+    io.kompose.service: es02
+  type: NodePort
+status:
+  loadBalancer: {}

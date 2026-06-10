@@ -1,0 +1,118 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: template-configmap
+  namespace: template
+data:
+
+  application.properties: |
+    spring.profiles.active=dev,mysql,jpa,configuration-disable,eureka,discovery,rabbitmq-disable
+    spring.application.name=Template
+    server.port=8082
+    server.servlet.context-path=/Template
+    secret.key= ug4QM2wKqEwA2cYP+01IRtCpldXfdAyS+1zrbKAMIhQ=
+    secret.init.vector= CKzab2ZiOwzUKK83vIRsWQ==
+    ms-timeout-reading= 30000
+    ms-timeout-connection= 5000
+    approvazioni-uri= http://APPROVAZIONI/Approvazioni/
+    oauth-check-token-url=http://securityserver:8081/security-server/oauth/check_token
+    oauth-check-token-clientId=system
+    oauth-check-token-clientSecret=system
+
+  application-dev.properties: |
+    logs-path=./logs
+    logging.level.=ERROR
+    logging.level.root=info
+    logging.level.org.springframework=INFO
+    logging.level.org.springframework.web=DEBUG
+    logging.level.org.springframework.web.server.adapter.HttpWebHandlerAdapter=DEBUG
+    logging.level.org.springframework.transaction=INFO
+    logging.level.org.springframework.security=DEBUG
+    logging.level.org.hibernate=INFO
+    logging.level.org.hibernate.SQL=INFO
+    logging.level.org.hibernate.type.descriptor.sql=INFO
+    logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE
+    logging.level.org.hibernate.cache=DEBUG
+    logging.file.path=./logs
+    logging.file.name=${spring.application.name}.log
+    logging.file.max-history=5
+    logging.file.max-size=10MB
+    logging.pattern.rolling-file-name=${logs-path}/${spring.application.name}-%d{yyyy-MM-dd}.%i.gz
+    logging.logback.rollingpolicy.file-name-pattern=${logs-path}/${spring.application.name}-%d{yyyy-MM-dd}.%i.gz
+    spring.http.log-request-details=true
+    spring.mvc.log-request-details=true
+    spring.codec.log-request-details=true 
+    spring.servlet.multipart.enabled=true
+    spring.servlet.multipart.location=${java.io.tmpdir}
+    spring.servlet.multipart.max-file-size=10240KB
+    spring.servlet.multipart.max-request-size=10240KB
+    file.upload.path=../deploy/upload/
+    smtp-host: authsmtp.securemail.pro
+    smtp-port: 465
+    smtp-username: mdm@linearlab.it
+    smtp-password: mdmlinearlab  
+    smtp-reply-from: noreply@linearsystem.it
+
+  application-eureka.properties: |
+    eureka.client.enabled=true
+    eureka.client.register-with-eureka=true
+    eureka.client.fetch-registry=true
+    eureka.client.serviceUrl.defaultZone=http://servicediscovery:8761/eureka
+    eureka.client.healthcheck.enabled=true
+    spring.cloud.discovery.enabled=true
+    spring.cloud.service-registry.auto-registration.enabled=true
+
+  application-configuration-disable.properties: |
+    spring.cloud.config.enabled=false
+    spring.cloud.config.discovery.enabled=false
+
+  application-configuration.properties: |
+    spring.cloud.config.enabled=true
+    spring.cloud.config.fail-fast=false
+    spring.cloud.config.discovery.enabled=true
+    spring.config.import=optional:configserver:http://configurationserver:8888
+    spring.cloud.config.server.git.cloneOnStart=true
+
+  application-jpa.properties: |
+    spring.datasource.hikari.connection-timeout=6000
+    spring.datasource.hikari.maximum-pool-size=5
+    spring.jpa.openInView=false
+    spring.jpa.show-sql=false
+    spring.jpa.properties.hibernate.show_sql=false
+    spring.jpa.properties.hibernate.format_sql=false
+    spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    logging.level.root= info
+    logging.level.org.springframework.web: DEBUG
+    logging.level.org.springframework.transaction: TRACE
+    logging.level.org.hibernate.SQL: DEBUG
+    logging.level.org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    spring.jpa.properties.hibernate.generate_statistics=false
+    spring.jpa.properties.hibernate.session.events.log.LOG_QUERIES_SLOWER_THAN_MS=1
+    spring.jpa.properties.hibernate.temp.use_jdbc_metadata_defaults=false 
+
+  application-mysql.properties: |
+    spring.datasource.url=jdbc:mysql://mysqlserver:3306/usersDB
+    spring.datasource.username=adminuser
+    spring.datasource.password=adminpass
+    spring.datasource.driverClassName=com.mysql.cj.jdbc.Driver
+    spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+    spring.datasource.xa.dataSourceClassName=com.mysql.cj.jdbc.MysqlXADataSource
+    spring.datasource.xa.data-source-class-name=com.mysql.cj.jdbc.MysqlXADataSource
+    spring.jpa.database=MYSQL 
+    spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect 
+    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+  application-rabbitmq-disable.properties: |
+    rabbit.auto-startup=false
+    spring.rabbitmq.dynamic=false
+    spring.rabbitmq.listener.auto-startup=false
+    spring.rabbitmq.listener.direct.auto-startup=false
+    spring.rabbitmq.listener.direct.retry.enabled=false
+    spring.rabbitmq.listener.simple.auto-startup=false
+    spring.rabbitmq.listener.stream.auto-startup=false
+
+  application-rabbitmq.properties: |
+    spring.rabbitmq.host=rabbitmqserver
+    spring.rabbitmq.port=5672
+    spring.rabbitmq.username=guest
+    spring.rabbitmq.password=guest

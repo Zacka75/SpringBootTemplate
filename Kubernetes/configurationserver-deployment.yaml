@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: configurationserver
+  name: configurationserver
+  namespace: template  
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: configurationserver
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: configurationserver
+    spec:
+      containers:
+        - image: infoserviziweb/configurationserver
+#          livenessProbe:
+#            exec:
+#              command:
+#                - curl -f http://localhost:8888 || exit 1
+#            failureThreshold: 5
+#            periodSeconds: 10
+#            timeoutSeconds: 60
+          name: configurationserver
+          ports:
+            - containerPort: 8888
+              hostPort: 8888
+              protocol: TCP
+          resources: {}
+          env:
+#            - name: SPRING_CLOUD_CONFIG_SERVER_GIT_URI
+#              value: /config-local-git	
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://172.22.0.4:8761/eureka
+            - name: EUREKA_HOST
+              value: eurekaserver
+            - name: EUREKA_PORT
+              value: "8761"
+            - name: SERVER_PORT
+              value: "8082"
+            - name: SPRING_PROFILES_ACTIVE
+              value: docker
+          volumeMounts:
+            - mountPath: /config-local-git2 # CON /config-local-git VIENE MONTATA VUOTA, MENTRE RINOMINANDOLA GIA' TROVA UNA /config-local-git MA CON IL RELATIVO CONTENUTO
+              name: configurationserver-claim0
+      hostname: configurationserver
+      restartPolicy: Always
+      volumes:
+        - name: configurationserver-claim0
+          persistentVolumeClaim:
+            claimName: configurationserver-claim0
+#          hostPath:
+#            path: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Cloud/ConfigurationServer/config-local-git/
+status: {}

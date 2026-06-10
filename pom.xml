@@ -3,19 +3,18 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	
-	<groupId>it.linearsystem.dme</groupId>
-	<artifactId>digital_management_events</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<groupId>my.maven.project.SpringBootTemplate</groupId>
+	<artifactId>SpringBootTemplate</artifactId>
+    <version>1.0.0</version>
 	<packaging>pom</packaging>
 	
-	<name>DME</name>
-	<description>Progetto DME - Digital Management of Events</description>
+	<name>SpringBootTemplate</name>
+	<description>Progetto Spring Boot Template</description>
 	
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-<!-- 		<version>2.3.0.RELEASE</version> -->
-		<version>2.2.6.RELEASE</version>
+		<version>2.7.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	
@@ -24,12 +23,20 @@
 		<java-version>1.8</java-version>
 		<skipTests>true</skipTests>
 		
-		<spring-cloud.version>Hoxton.SR4</spring-cloud.version>
+<!-- <spring-cloud.version>Hoxton.SR4</spring-cloud.version> --> <!-- <version>2.2.6.RELEASE</version> -->
+<!-- <spring-cloud.version>Hoxton.SR11</spring-cloud.version> --> <!-- <version>2.3.8.RELEASE</version> -->
+<!-- <spring-cloud.version>2020.0.4</spring-cloud.version> --> <!-- <version>2.4.0</version> <version>2.5.0</version> -->
+<!-- <spring-cloud.version>2021.0.1</spring-cloud.version>  <version>2.6.0</version> -->
+<!-- <spring-cloud.version>2021.0.4</spring-cloud.version> <version>2.7.0</version>		 -->
+<!-- 2021.0.5/                                         2022-11-03 17:33         -   -->
+<!-- 2021.0.6/                                         2023-02-24 03:42         -   -->
+    	<spring-cloud.version>2021.0.4</spring-cloud.version>
 
 	</properties>
 	
 	<dependencies>
 
+        <!--  org.springframework.dao.InvalidDataAccessApiUsageException: Name for parameter binding must not be null or empty! For named parameters you need to use @Param for query method parameters on Java versions < 8.; nested exception is java.lang.IllegalArgumentException: Name for parameter binding must not be null or empty! For named parameters you need to use @Param for query method parameters on Java versions < 8. -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
@@ -42,30 +49,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
             <optional>true</optional>
-        </dependency>		
-		
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<scope>compile</scope>
-			<optional>true</optional>
-		</dependency>
-		
-		<dependency>
-			<groupId>mysql</groupId>
-			<artifactId>mysql-connector-java</artifactId>
-			<scope>runtime</scope>
-		</dependency>  
-		
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-<!-- 	    <version>1.4.199</version> -->
-<!-- 	    java.lang.RuntimeException: Error scanning entry META-INF/versions/9/org/h2/util/Bits.class -->
-<!-- 	    It seems that your use an outdated version of Jetty that does not support multi-release jars. Jetty got support of multi-release jars in 2017 before release of H2 1.4.197. -->
-<!-- 	    https://groups.google.com/forum/#!topic/h2-database/UocTx4hBFN0 -->
-<!-- 	    	<version>1.4.196</version> -->
-	    	<scope>runtime</scope>
         </dependency>			
 		
 		<dependency>
@@ -80,13 +63,20 @@
 			</exclusions>
 		</dependency>
 		
+        <!-- NECESSARIA DALLA VERISONE 2.4.0 DI SPRING BOOT CHE VIENE TOLTA COME DIPENDENZA DA SPRING CLOUD CONSUL DISCOVERY -->
+<!--    	<dependency>
+    		<groupId>commons-lang</groupId>
+    		<artifactId>commons-lang</artifactId>
+    		<version>2.6</version>
+    	</dependency>	-->
+    	
 	</dependencies>
 	
 <!-- mvn clean install	 -->
 	<modules>
-		<module>DME_Cloud</module>
-		<module>DME_Security</module>
-		<module>DME_Microservice</module>
+		<module>Cloud</module>
+		<module>Security</module>
+		<module>Microservice</module>
 	</modules>
 
 	<build>
@@ -105,6 +95,62 @@
 <!--                     </execution> -->
 <!--                 </executions> -->
 			</plugin>
+			
+<!--             <plugin> -->
+<!--                 <groupId>org.springframework.boot</groupId> -->
+<!--                 <artifactId>spring-boot-maven-plugin</artifactId> -->
+<!--                 <configuration> -->
+<!--                     <excludes> -->
+<!--                         <exclude> -->
+<!--                             <groupId>org.projectlombok</groupId> -->
+<!--                             <artifactId>lombok</artifactId> -->
+<!--                         </exclude> -->
+<!--                     </excludes> -->
+<!--                 </configuration> -->
+<!--                 <executions> -->
+<!--                     <execution> -->
+<!--                         <goals> -->
+<!--                             <goal>repackage</goal> -->
+<!--                         </goals> -->
+<!--                         <configuration> -->
+<!--                             <layout>${packaging.layout}</layout> -->
+<!--                             <classifier>microservice</classifier> -->
+<!--                             <mainClass> -->
+<!--                                 com.lambda_expressions.ReAM.status_manager.StatusManagerApplication -->
+<!--                             </mainClass> -->
+<!--                         </configuration> -->
+<!--                     </execution> -->
+<!--                 </executions> -->
+<!--             </plugin> -->			
+			
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<version>3.1.0</version>
+				<executions>
+					<execution>
+						<id>copy-config</id>
+<!-- 						<phase>install</phase> NON HA MESSO LA CARTELLA jpos/res/* NEL JAR -->
+						<phase>validate</phase><!-- HA MESSO LA CARTELLA jpos/res/* NEL JAR -->
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/classes/</outputDirectory>
+							<includeEmptyDirs>true</includeEmptyDirs>
+							<resources>
+								<resource>
+									<directory>src/main/resources</directory>
+									<includes>
+										<include>server.p12</include>
+									</includes>
+									<filtering>false</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>	
 	
@@ -116,11 +162,619 @@
 				<defaultGoal>clean install</defaultGoal>
 			</build>
 			<modules>
-				<module>DME_Cloud</module>
-				<module>DME_Security</module>
-				<module>DME_Microservice</module>				
+				<module>Cloud</module>
+				<module>Security</module>
+				<module>Microservice</module>				
 			</modules>
 		</profile>
+		
+		<profile>
+            <id>prod</id>
+            <properties>
+                <packagingType>jar</packagingType>
+            </properties>
+            <build>
+                <resources>
+                    <resource>
+                        <directory>src/main/resources</directory>
+                        <filtering>true</filtering>
+<!--                         <excludes> -->
+<!--                             <exclude>**/*.yml</exclude> -->
+<!--                         </excludes> -->
+                    </resource>
+                </resources>
+            </build>
+        </profile>
+        
+        <!-- mvn -e -X verify -P doc ALTERNATIVA WEB : https://apidoc.curvednebula.com/#/ UNA VOLTA GENERATO IL JSON DAL WEB -->
+        <profile>
+            <id>doc</id>
+            <properties>
+                <packagingType>jar</packagingType>
+            </properties>
+            <dependencies>
+            
+<!-- 	    <dependency> -->
+<!-- 	        <groupId>org.springdoc</groupId> -->
+<!-- 	        <artifactId>springdoc-openapi-security</artifactId> -->
+<!-- 	        <version>1.6.7</version> -->
+<!-- 	    </dependency>					 -->
+            
+            </dependencies>
+            
+            <build>
+            
+            	<plugins>
+            	
+            	<!-- JAVADOC -->
+		<!--             <plugin> -->
+		<!--                 <groupId>org.apache.maven.plugins</groupId> -->
+		<!--                 <artifactId>maven-compiler-plugin</artifactId> -->
+		<!--                 <configuration> -->
+		<!--                     <annotationProcessorPaths> -->
+		<!--                         <path> -->
+		<!--                             <groupId>com.github.therapi</groupId> -->
+		<!--                             <artifactId>therapi-runtime-javadoc-scribe</artifactId> -->
+		<!--                             <version>0.15.0</version> -->
+		<!--                         </path> -->
+		<!--                     </annotationProcessorPaths> -->
+		<!--                 </configuration> -->
+		<!--             </plugin> -->            	
+            	
+		            <plugin>
+		                <groupId>org.springframework.boot</groupId>
+		                <artifactId>spring-boot-maven-plugin</artifactId>
+		                <configuration>
+					        <jvmArguments>-Dspring.application.admin.enabled=true</jvmArguments>
+					    </configuration>
+					    <executions>
+					        <execution>
+					        	<phase>package</phase>
+					            <goals>
+		<!-- 			            		<goal>start</goal> -->
+		<!-- 			                <goal>start</goal> Unable to find a suitable main class, please add a 'mainClass' property -->
+		<!-- 			                <goal>stop</goal> Unable to find a suitable main class, please add a 'mainClass' property -->
+		<!-- 							<goal>build-image</goal> Unable to find a suitable main class, please add a 'mainClass' property -->
+									<goal>build-info</goal>
+									<goal>help</goal>
+									<goal>repackage</goal>
+		<!-- 							<goal>run</goal> Unable to find a suitable main class, please add a 'mainClass' property -->
+					            </goals>
+					        </execution>
+					    </executions>
+		
+		<!-- 				<executions> -->
+		<!-- 					<execution> -->
+		<!-- 						<id>pre-integration-test</id> -->
+		<!-- 						<goals> -->
+		<!-- 							<goal>start</goal> -->
+		<!-- 						</goals> -->
+		<!-- 					</execution> -->
+		<!-- 					<execution> -->
+		<!-- 						<id>post-integration-test</id> -->
+		<!-- 						<goals> -->
+		<!-- 							<goal>stop</goal> -->
+		<!-- 						</goals> -->
+		<!-- 					</execution> -->
+		<!-- 				</executions> -->
+		            </plugin>
+		            
+<!-- 		   <plugin> -->
+<!--                 <groupId>org.asciidoctor</groupId> -->
+<!--                 <artifactId>asciidoctor-maven-plugin</artifactId> -->
+<!--                 <version>1.5.3</version> -->
+<!--                 <configuration> -->
+<!--                     <sourceDirectory>${project.basedir}/src/main/asciidoc/</sourceDirectory> -->
+<!--                     <sourceDocumentName>index.adoc</sourceDocumentName> -->
+<!--                     <backend>html5</backend> -->
+<!--                     <outputDirectory>${project.build.directory}/generated-sources/swagger-html/</outputDirectory> -->
+<!--                     <attributes> -->
+<!--                         <toc>left</toc> -->
+<!--                         <toclevels>3</toclevels> -->
+<!--                         <generated>${project.build.directory}/generated-sources/swagger/</generated> -->
+<!--                     </attributes> -->
+<!--                 </configuration> -->
+<!--                 <dependencies> -->
+<!--                     <dependency> -->
+<!--                         <groupId>org.jruby</groupId> -->
+<!--                         <artifactId>jruby-complete</artifactId> -->
+<!--                         <version>1.7.21</version> -->
+<!--                     </dependency> -->
+<!--                 </dependencies> -->
+                <!--                <executions>-->
+                <!--                    <execution>-->
+                <!--                        <id>output-html</id>-->
+                <!--                        <phase>prepare-package</phase>-->
+                <!--                        <goals>-->
+                <!--                            <goal>process-asciidoc</goal>-->
+                <!--                        </goals>-->
+                <!--                    </execution>-->
+                <!--                </executions>-->
+<!--             </plugin> -->
+            
+<!--             <plugin> -->
+<!--                 <groupId>org.asciidoctor</groupId> -->
+<!--                 <artifactId>asciidoctor-maven-plugin</artifactId> -->
+<!-- 			    <version>1.5.8</version> -->
+<!-- 				<version>1.5.3</version> -->
+<!--                 <executions> -->
+<!--                     <execution> -->
+<!--                         <id>generate-docs</id> -->
+<!--                         <phase>prepare-package</phase> -->
+<!--                         <goals> -->
+<!--                             <goal>process-asciidoc</goal> -->
+<!--                         </goals> -->
+<!--                         <configuration> -->
+<!--                             <sourceDocumentName>index.adoc</sourceDocumentName> -->
+<!--                             <backend>html</backend> -->
+<!--                             <doctype>book</doctype> -->
+<!--                             <attributes> -->
+<!--                                 <imagesdir>./</imagesdir> -->
+<!--                                 <snippets>${project.build.directory}/generated-snippets</snippets> -->
+<!--                             </attributes> -->
+<!--                         </configuration> -->
+<!--                     </execution> -->
+<!--                 </executions> -->
+<!--                 <dependencies> -->
+<!--                     <dependency> -->
+<!--                         <groupId>org.springframework.restdocs</groupId> -->
+<!--                         <artifactId>spring-restdocs-asciidoctor</artifactId> -->
+<!--                         <version>${spring-restdocs.version}</version> -->
+<!--                     </dependency> -->
+<!--                 </dependencies> -->
+<!--             </plugin> -->
+
+<!--             <plugin> -->
+<!--                 <groupId>io.github.swagger2markup</groupId> -->
+<!--                 <artifactId>swagger2markup-maven-plugin</artifactId> -->
+<!--                 <version>1.3.3</version> -->
+<!--                 <configuration> -->
+<!--                     <swaggerInput>${project.build.directory}/generated-sources/swagger.json</swaggerInput> -->
+<!--                     <outputDir>${project.build.directory}/generated-sources/swagger/</outputDir> -->
+<!--                     <config> -->
+<!--                         <swagger2markup.markupLanguage>ASCIIDOC</swagger2markup.markupLanguage> -->
+<!--                     </config> -->
+<!--                 </configuration> -->
+                <!--                <executions>-->
+                <!--                    <execution>-->
+                <!--                        <phase>prepare-package</phase>-->
+                <!--                        <goals>-->
+                <!--                            <goal>convertSwagger2markup</goal>-->
+                <!--                        </goals>-->
+                <!--                    </execution>-->
+                <!--                </executions>-->
+<!--             </plugin> -->
+		            		
+					<!-- https://www.baeldung.com/swagger-generate-pdf -->
+		            <!-- This plugin produces the swagger.json -->
+					<plugin>
+					    <groupId>com.github.kongchen</groupId>
+					    <artifactId>swagger-maven-plugin</artifactId>
+					    <version>3.1.3</version>
+					    <configuration>
+					        <apiSources>
+							    <apiSource>
+							        <springmvc>true</springmvc>
+									<locations>it.linearsystem.mdm.distribuzioni.controller.DistribuzioniController</locations>
+									<basePath>/api</basePath>
+									<info>
+								        <title>DEMO REST API</title>
+									    <description>A simple DEMO project for REST API documentation</description>
+									    <version>v1</version>
+									</info>
+									<swaggerDirectory>${project.build.directory}/api</swaggerDirectory>
+							        <attachSwaggerArtifact>true</attachSwaggerArtifact>
+					            </apiSource>
+					        </apiSources>
+					    </configuration>
+					    <executions>
+					        <execution>
+					            <phase>package</phase>
+					            <goals>
+									<goal>generate</goal>
+					            </goals>
+					        </execution>
+					    </executions>
+					</plugin>
+		
+					<!-- DOCUMENTAZIONE: https://springdoc.org/#migrating-from-springfox -->
+					<!-- PLUGIN PER LA CREAZIONE DEL openapi.json - https://codesoapbox.dev/generate-client-code-from-spring-boot-using-springdoc-openapi-and-maven/ -->
+					<plugin>
+						<groupId>org.springdoc</groupId>
+						<artifactId>springdoc-openapi-maven-plugin</artifactId>
+						<version>1.4</version>
+						<executions>
+							<execution>
+								<id>integration-test</id>
+								<phase>package</phase>
+								<goals>
+									<goal>generate</goal>
+								</goals>
+							</execution>
+						</executions>
+						<configuration>
+							<apiDocsUrl>http://localhost:8189/distribuzioni/v3/api-docs</apiDocsUrl>
+							<outputFileName>openapi.json</outputFileName>
+							<outputDir>${project.build.directory}/api</outputDir>
+							<skip>false</skip>
+		<!-- 					<headers> -->
+		<!-- 						<header1key>header1value</header1key> -->
+		<!-- 						<header2key>header2value</header2key> -->
+		<!-- 					</headers> -->
+						</configuration>
+					</plugin>
+					
+					<!-- It takes the swagger.json output of the previous plugin as its input to produce Asciidoc -->
+		<!-- 			<plugin> -->
+		<!-- 			    <groupId>io.github.robwin</groupId> -->
+		<!-- 			    <artifactId>swagger2markup-maven-plugin</artifactId> -->
+		<!-- 			    <version>0.9.3</version> -->
+		<!-- 			    <configuration> -->
+		<!-- 			        <inputDirectory>${project.build.directory}/api</inputDirectory> -->
+		<!-- 					<outputDirectory>${project.build.directory}/asciidoc</outputDirectory> -->
+		<!-- 			        <markupLanguage>asciidoc</markupLanguage> -->
+		<!-- 			    </configuration> -->
+		<!-- 			    <executions> -->
+		<!-- 			        <execution> -->
+		<!-- 				    <phase>package</phase> -->
+		<!-- 			            <goals> -->
+		<!-- 			                <goal>process-swagger</goal> -->
+		<!-- 			            </goals> -->
+		<!-- 			        </execution> -->
+		<!-- 			    </executions> -->
+		<!-- 			</plugin> -->
+					
+					<!-- Type of parameter 'Accept' must not be blank -->
+		<!--             <plugin> -->
+		<!--                 <groupId>io.github.swagger2markup</groupId> -->
+		<!--                 <artifactId>swagger2markup-maven-plugin</artifactId> -->
+		<!--                 <version>1.3.7</version> -->
+		<!--                 <configuration> -->
+		<!--                     <swaggerInput>${project.build.directory}/generated-sources/swagger.json</swaggerInput> -->
+		<!-- 					<swaggerInput>${project.build.directory}/api/swagger.json</swaggerInput> -->
+		<!-- 					<swaggerInput>${project.build.directory}/api/openapi.json</swaggerInput> -->
+		<!-- 					<swaggerInput>${project.build.directory}/openapi.json</swaggerInput> -->
+		<!--                     <outputDir>${project.build.directory}/asciidoc/</outputDir> -->
+		<!--                     <config> -->
+		<!--                         <swagger2markup.markupLanguage>ASCIIDOC</swagger2markup.markupLanguage> -->
+		<!--                     </config> -->
+		<!--                 </configuration> -->
+		<!--                 <executions> -->
+		<!--                     <execution> -->
+		<!--                         <phase>package</phase> -->
+		<!--                         <goals> -->
+		<!--                             <goal>convertSwagger2markup</goal> -->
+		<!--                         </goals> -->
+		<!--                     </execution> -->
+		<!--                 </executions> -->
+		                <!-- Execution default of goal io.github.swagger2markup:swagger2markup-maven-plugin:1.3.7:convertSwagger2markup failed: Plugin io.github.swagger2markup:swagger2markup-maven-plugin:1.3.7 or one of its dependencies could not be resolved: The following artifacts could not be resolved: nl.jworks.markdown_to_asciidoc:markdown_to_asciidoc:jar:1.0, ch.netzwerg:paleo-core:jar:0.11.0: Failure to find nl.jworks.markdown_to_asciidoc:markdown_to_asciidoc:jar:1.0 in https://repo.maven.apache.org/maven2 was cached in the local repository, resolution will not be reattempted until the update interval of central has elapsed or updates are forced -> [Help 1] -->
+		                <!-- Replace the dependencies that aren't in Maven Central -->
+		<!-- 			    <dependencies> -->
+		     <!-- 			    <dependency> --> 
+		<!-- 			            <groupId>ca.szc.thirdparty.nl.jworks.markdown_to_asciidoc</groupId> -->
+		<!-- 			            <artifactId>markdown_to_asciidoc</artifactId> -->
+					            <!-- Keep in sync with markup-document-builder's dependency -->
+		<!-- 			            <version>1.0</version> -->
+		      <!-- 			        </dependency> --> 
+		<!-- 			        <dependency> -->
+		<!-- 			            <groupId>io.github.swagger2markup</groupId> -->
+		<!-- 			            <artifactId>swagger2markup</artifactId> -->
+					            <!-- Keep in sync with swagger2markup-maven-plugin's dependency -->
+		<!-- 			            <version>1.1.0</version> -->
+		<!-- 						<version>1.3.3</version> -->
+		<!-- 			            <exclusions> -->
+					                    <!-- A required class was missing while executing io.github.swagger2markup:swagger2markup-maven-plugin:1.3.7:convertSwagger2markup: nl/jworks/markdown_to_asciidoc/Converter -->
+		<!-- 			                <exclusion> -->
+		<!-- 			                    <groupId>nl.jworks.markdown_to_asciidoc</groupId> -->
+		<!-- 			                    <artifactId>markdown_to_asciidoc</artifactId> -->
+		<!-- 			                </exclusion> -->
+									<!-- java.lang.ClassNotFoundException: ch.netzwerg.paleo.ColumnIds$StringColumnId -->
+		<!-- 			                <exclusion> -->
+		<!-- 			                    <groupId>ch.netzwerg</groupId> -->
+		<!-- 			                    <artifactId>paleo-core</artifactId> -->
+		<!-- 			                </exclusion>			                 -->
+		<!-- 			            </exclusions> -->
+		<!-- 			        </dependency> -->
+		<!-- 			    </dependencies> -->
+		<!--             </plugin>	 -->
+		
+					<!-- PLUGIN CHE PRENDE IN INPUT DAL PRECEDENTE IL FILE openapi.json E PRODUCE GLI Asciidoc -->
+		            <!-- https://openapi-generator.tech/docs/plugins -->
+		            <plugin>
+		                <groupId>org.openapitools</groupId>
+		                <artifactId>openapi-generator-maven-plugin</artifactId>
+		                <version>6.0.0</version>
+		                <executions>
+		                    <execution>
+		<!--                         <id>angular-client-code-generation</id> -->
+		<!--                         <phase>post-integration-test</phase> -->
+								<phase>package</phase>
+		                        <goals>
+		                            <goal>generate</goal>
+		                        </goals>
+		                        <configuration>
+		                            <inputSpec>${project.build.directory}/api/openapi.json</inputSpec>
+		                            <output>${project.build.directory}/asciidoc</output>
+		<!--                             <generatorName>java</generatorName> -->
+		                             <generatorName>asciidoc</generatorName>
+		                            <!--
+		                                Use this option to dump the configuration help for the specified generator
+		                                instead of generating sources:
+		                                <configHelp>true</configHelp>
+		                            -->
+		<!--                             <configOptions> -->
+		                                <!--
+		                                    Put generator-specific parameters here, e.g. for typescript-angular:
+		                                    <apiModulePrefix>Backend</apiModulePrefix>
+		                                 -->
+		<!--                                  <sourceFolder>src/gen/java/main</sourceFolder> -->
+		<!--                             </configOptions> -->
+		                        </configuration>
+		                    </execution>
+		                </executions>
+		            </plugin>
+					
+					<!-- PLUGIN CHE PRODUCE UN PDF FILE DAGLI Asciidoc - https://docs.asciidoctor.org/pdf-converter/2.1/theme/apply-theme/ - https://docs.asciidoctor.org/maven-tools/latest/ -->
+					<plugin>
+					    <groupId>org.asciidoctor</groupId>
+					    <artifactId>asciidoctor-maven-plugin</artifactId>
+					    <version>2.2.2</version>
+					    <dependencies>
+					        <dependency>
+						    <groupId>org.asciidoctor</groupId>
+					            <artifactId>asciidoctorj-pdf</artifactId>
+					            <version>1.6.2</version>
+					        </dependency>
+					    </dependencies>
+					    <configuration>
+							<sourceDirectory>${project.build.directory}/doc/asciidoc</sourceDirectory>
+					        <sourceDocumentName>index.adoc</sourceDocumentName>
+<!-- 					        <doctype>book</doctype> -->
+<!-- 					        <attributes> -->
+<!-- 					            <doctype>book</doctype> -->
+<!-- 					            <toc>left</toc> -->
+<!-- 					            <toclevels>2</toclevels> -->
+<!-- 								<generated>${project.build.directory}/asciidoctor</generated> -->
+<!-- 										<source-highlighter>rouge</source-highlighter> -->
+<!-- 		                                <icons>font</icons> -->
+<!-- 		                                <pagenums/> -->
+<!-- 		                                <toc/> -->
+<!-- 		                                <idprefix/> -->
+<!-- 		                                <idseparator>-</idseparator> -->
+<!-- 					        </attributes> -->
+					    </configuration>
+					    <executions>
+					        <execution>
+<!-- 					            <id>asciidoc-to-pdf</id> -->
+					            <id>generate-pdf-doc-default-theme</id>
+					            <phase>package</phase>
+					            <goals>
+					                <goal>process-asciidoc</goal>
+					            </goals>
+					            <configuration>
+					                <backend>pdf</backend>
+					                <doctype>book</doctype>
+					                <outputDirectory>${project.build.directory}/doc/pdf</outputDirectory>
+					                <attributes>
+		                                <source-highlighter>rouge</source-highlighter>
+		                                <icons>font</icons>
+		                                <pagenums/>
+		                                <toc/>
+		                                <idprefix/>
+		                                <idseparator>-</idseparator>
+		                            </attributes>
+					            </configuration>
+					        </execution>
+					        
+							<execution>
+		                        <id>generate-pdf-doc-custom-theme</id>
+<!-- 		                        <phase>generate-resources</phase> -->
+		                        <phase>package</phase>
+		                        <goals>
+		                            <goal>process-asciidoc</goal>
+		                        </goals>
+		                        <configuration>
+		                            <backend>pdf</backend>
+<!-- 		                            <outputDirectory>${project.build.directory}/generated-docs-custom-theme</outputDirectory> -->
+		                            <outputDirectory>${project.build.directory}/doc/pdf</outputDirectory>
+		                            <outputFile>index-custom-theme.pdf</outputFile>
+		                            <!-- Use `book` docType to enable title page generation -->
+		                            <doctype>book</doctype>
+		                            <headerFooter>true</headerFooter>
+		                            <attributes>
+		                                <pdf-theme>custom</pdf-theme>
+<!-- 		                                <pdf-themesdir>${project.basedir}/src/main/resources/doc/theme</pdf-themesdir> -->
+		                                <pdf-themesdir>${project.basedir}/../doc/theme</pdf-themesdir>
+<!--                                 		<pdf-fontsdir>${pdf.cjk.kaigen.download.dir}/fonts</pdf-fontsdir> -->	
+<!-- 										<linkcss>false</linkcss> -->	                                
+		                                <source-highlighter>rouge</source-highlighter>
+		                                <icons>font</icons>
+		                                <pagenums/>
+		                                <toc/>
+		                                <idprefix/>
+		                                <idseparator>-</idseparator>
+<!-- 		                                <imagesdir>${project.basedir}/src/main/resources/doc/theme</imagesdir> -->		                                
+		                                <imagesdir>${project.basedir}/../doc/theme</imagesdir>
+		                                <allow-uri-read/>
+		                            </attributes>
+		                        </configuration>
+		                    </execution>
+		                    
+							<execution>
+		                        <id>generate-pdf-doc-custom-theme2</id>
+		                        <phase>package</phase>
+		                        <goals>
+		                            <goal>process-asciidoc</goal>
+		                        </goals>
+		                        <configuration>
+		                            <backend>pdf</backend>
+		                            <outputDirectory>${project.build.directory}/doc/pdf</outputDirectory>
+		                            <outputFile>index-custom-theme2.pdf</outputFile>
+		                            <!-- Use `book` docType to enable title page generation -->
+		                            <doctype>book</doctype>
+		                            <headerFooter>true</headerFooter>
+		                            <attributes>
+		                                <pdf-theme>custom</pdf-theme>
+<!-- 		                                <pdf-themesdir>${project.basedir}/src/main/resources/doc/theme</pdf-themesdir> -->
+		                                <pdf-themesdir>${project.basedir}/../doc/theme</pdf-themesdir>
+<!-- 		                                <pdf-fontsdir>${pdf.cjk.kaigen.download.dir}/fonts</pdf-fontsdir> -->
+										<linkcss>false</linkcss>
+										<embedded/>
+										<sectnums>true</sectnums>
+		                                <source-highlighter>coderay</source-highlighter>
+		                                <icons>font</icons>
+		                                <pagenum>true</pagenum>
+		                                <toc/>
+		                                <idprefix/>
+		                                <idseparator>-</idseparator>
+<!-- 		                                <imagesdir>${project.basedir}/src/main/resources/doc/theme</imagesdir> -->
+		                                <imagesdir>${project.basedir}/../doc/theme</imagesdir>
+		                                <allow-uri-read/>
+		                            </attributes>
+<!-- 		                            <requires> -->
+<!-- 										<require>asciidoctor-diagram</require> -->
+<!-- 									</requires> -->
+		                        </configuration>
+		                    </execution>
+		                    
+							<execution>
+		                        <id>generate-pdf-doc-custom-theme3</id>
+		                        <phase>package</phase>
+		                        <goals>
+		                            <goal>process-asciidoc</goal>
+		                        </goals>
+		                        <configuration>
+		                            <backend>pdf</backend>
+		                            <outputDirectory>${project.build.directory}/doc/pdf</outputDirectory>
+		                            <outputFile>index-custom-theme3.pdf</outputFile>
+		                            <!-- Use `book` docType to enable title page generation -->
+		                            <doctype>book</doctype>
+		                            <headerFooter>true</headerFooter>
+		                            <attributes>
+		                                <pdf-theme>custom2</pdf-theme>
+<!-- 		                                <pdf-themesdir>${project.basedir}/src/main/resources/doc/theme</pdf-themesdir> -->
+		                                <pdf-themesdir>${project.basedir}/../doc/theme</pdf-themesdir>
+<!-- 		                                <pdf-fontsdir>${pdf.cjk.kaigen.download.dir}/fonts</pdf-fontsdir> -->
+										<linkcss>false</linkcss>
+		                                <source-highlighter>coderay</source-highlighter>
+		                                <icons>font</icons>
+		                                <pagenum>true</pagenum>
+<!-- 		                                <toc/> -->
+		                                <toc>left</toc>
+					            		<toclevels>2</toclevels>
+		                                <idprefix/>
+		                                <idseparator>-</idseparator>
+<!-- 		                                <imagesdir>${project.basedir}/src/main/resources/doc/theme</imagesdir> -->
+		                                <imagesdir>${project.basedir}/../doc/theme</imagesdir>
+		                                <allow-uri-read/>
+		                            </attributes>
+<!-- 		                            <requires> -->
+<!-- 										<require>asciidoctor-diagram</require> -->
+<!-- 									</requires> -->
+									<enableVerbose>true</enableVerbose>
+		                        </configuration>
+		                    </execution>		                    
+		                    		                    
+					    </executions>
+					</plugin> 	
+ 	 			
+<!-- 		            <plugin> -->
+<!-- 		                <groupId>org.asciidoctor</groupId> -->
+<!-- 		                <artifactId>asciidoctor-maven-plugin</artifactId> -->
+<!-- 						<version>2.2.2</version> -->
+<!-- 		                <executions> -->
+<!-- 		                    <execution> -->
+<!-- 		                        <id>generate-docs</id> -->
+<!-- 		                        <phase>prepare-package</phase> -->
+<!-- 		                        <goals> -->
+<!-- 		                            <goal>process-asciidoc</goal> -->
+<!-- 		                        </goals> -->
+<!-- 		                        <configuration> -->
+<!-- 		                            <sourceDocumentName>index.adoc</sourceDocumentName> -->
+<!-- 		                            <backend>pdf</backend> -->
+<!-- 		                            <doctype>book</doctype> -->
+<!-- 		                            <attributes> -->
+<!-- 		                                <imagesdir>./</imagesdir> -->
+<!-- 		                                <snippets>${project.build.directory}/generated-snippets</snippets> -->
+<!-- 		                            </attributes> -->
+<!-- 		                            <sourceDirectory>src/main/asciidoc</sourceDirectory> -->
+<!--                 					<outputDirectory>target/generated-docs</outputDirectory> -->
+<!-- 		                        </configuration> -->
+<!-- 		                    </execution> -->
+<!-- 		                </executions> -->
+<!-- 		                <dependencies> -->
+<!-- 		                    <dependency> -->
+<!-- 		                        <groupId>org.springframework.restdocs</groupId> -->
+<!-- 		                        <artifactId>spring-restdocs-asciidoctor</artifactId> -->
+<!-- 		                        <version>2.0.7.RELEASE</version> -->
+<!-- 		                    </dependency> -->
+<!-- 		                    <dependency> -->
+<!-- 						    	<groupId>org.asciidoctor</groupId> -->
+<!-- 					            <artifactId>asciidoctorj-pdf</artifactId> -->
+<!-- 					            <version>2.3.3</version> -->
+<!-- 					        </dependency> -->
+<!-- 		                </dependencies> -->
+<!-- 		            </plugin>  -->
+		               			
+<!-- 		            <plugin> -->
+<!-- 		                <artifactId>maven-resources-plugin</artifactId> -->
+<!-- 		                <executions> -->
+<!-- 		                    <execution> -->
+<!-- 		                        <id>copy-resources</id> -->
+<!-- 		                        <phase>prepare-package</phase> -->
+<!-- 		                        <goals> -->
+<!-- 		                            <goal>copy-resources</goal> -->
+<!-- 		                        </goals> -->
+<!-- 		                        <configuration> -->
+<!-- 		                            <outputDirectory> -->
+<!-- 		                                ${project.build.outputDirectory}/static/docs -->
+<!-- 		                            </outputDirectory> -->
+<!-- 		                            <resources> -->
+<!-- 		                                <resource> -->
+<!-- 		                                    <directory> -->
+<!-- 		                                        ${project.build.directory}/generated-docs -->
+<!-- 		                                    </directory> -->
+<!-- 		                                </resource> -->
+<!-- 		                            </resources> -->
+<!-- 		                        </configuration> -->
+<!-- 		                    </execution> -->
+<!-- 		                </executions> -->
+<!-- 		            </plugin> 		               											           	 -->
+            	
+            	</plugins>
+            
+            </build>
+            
+<!-- 	<repositories> -->
+<!-- 	    <repository> -->
+<!-- 	        <snapshots> -->
+<!-- 	            <enabled>false</enabled> -->
+<!-- 	        </snapshots> -->
+<!-- 	        <id>jcenter-releases</id> -->
+<!-- 	        <name>jcenter</name> -->
+<!-- 	        <url>http://jcenter.bintray.com</url> -->
+<!-- 	    </repository> -->
+<!-- 	    <repository> -->
+<!-- 	      <id>jcenter-snapshots</id> -->
+<!-- 	      <name>jcenter</name> -->
+<!-- 	      <url>http://oss.jfrog.org/artifactory/oss-snapshot-local/</url> -->
+<!-- 	    </repository>	     -->
+<!-- 	</repositories>   -->             
+            
+            <!-- COMMENTATO NEL CAMBIO VERSIONE DI SPRING BOOT 2.7.0 -->
+<!-- 		    <pluginRepositories> -->
+<!-- 		        <pluginRepository> -->
+<!-- 		            <snapshots> -->
+<!-- 		                <enabled>false</enabled> -->
+<!-- 		            </snapshots> -->
+<!-- 		            <id>jcenter-releases</id> -->
+<!-- 		            <name>jcenter</name> -->
+<!-- 		            <url>https://jcenter.bintray.com/</url> -->
+<!-- 		        </pluginRepository> -->
+<!-- 		    </pluginRepositories> -->
+            
+        </profile>        
+        
 	</profiles>	
 	
 </project>

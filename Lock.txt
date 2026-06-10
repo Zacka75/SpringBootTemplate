@@ -1,0 +1,7 @@
+https://www.baeldung.com/java-jpa-transaction-locks
+
+https://vladmihalcea.com/spring-data-jpa-locking/
+
+https://stackoverflow.com/questions/35523428/spring-jpa-lock
+
+https://www.logicbig.com/tutorials/spring-framework/spring-data/pessimistic-locking-and-lock-annotation.html

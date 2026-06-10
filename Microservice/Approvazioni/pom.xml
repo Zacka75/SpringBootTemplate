@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>Approvazioni</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Approvazioni</name>
+    <description>Spring Boot Microservices Approvazioni</description>
+    <url>http://localhost:8083/approvazioni</url>
+    
+	<parent>
+		<groupId>my.maven.project.SpringBootTemplate.microservice</groupId>
+		<artifactId>Microservice</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../pom.xml</relativePath>
+	</parent>
+    
+    <dependencies>
+    
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>    
+         
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+        
+<!--		<dependency>
+		    <groupId>org.keycloak</groupId>
+		    <artifactId>keycloak-admin-client</artifactId>
+		    <version>17.0.0</version>
+		</dependency> -->
+		
+       <!-- TRANSACTION MANAGER -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jta-bitronix</artifactId>
+			<version>2.4.13</version>
+		</dependency>    
+		<dependency>
+		    <groupId>javax.resource</groupId>
+		    <artifactId>javax.resource-api</artifactId>
+		    <version>1.7.1</version>
+		</dependency>  
+		
+	   	<!-- GSON DEPENDENCIES -->
+	   	<dependency>
+		    <groupId>com.google.code.gson</groupId>
+		    <artifactId>gson</artifactId>
+ 		    <version>2.8.6</version>
+		</dependency>	
+		
+		<!-- SecurityUtils - FileUtils -->
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.6</version>
+		</dependency>	      
+        
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+<!-- 	    <version>1.4.199</version> -->
+<!-- 	    java.lang.RuntimeException: Error scanning entry META-INF/versions/9/org/h2/util/Bits.class -->
+<!-- 	    It seems that your use an outdated version of Jetty that does not support multi-release jars. Jetty got support of multi-release jars in 2017 before release of H2 1.4.197. -->
+<!-- 	    https://groups.google.com/forum/#!topic/h2-database/UocTx4hBFN0 -->
+<!-- 	    	<version>1.4.196</version> -->
+	    	<scope>runtime</scope>
+        </dependency>
+
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		
+<!-- 		<dependency> -->
+<!-- 			<groupId>com.oracle.database.jdbc</groupId> -->
+<!-- 			<artifactId>ojdbc8</artifactId> -->
+<!-- 			<scope>runtime</scope> -->
+<!-- 		</dependency> -->		
+        
+    </dependencies>
+        
+</project>

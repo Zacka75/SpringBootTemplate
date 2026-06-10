@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: es02
+  name: es02
+  namespace: template
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: es02
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: es02
+    spec:
+      containers:
+        - env:
+            - name: ES_JAVA_OPTS
+              value: -Xms512m -Xmx512m
+            - name: BOOTSTRAP_MEMORY_LOCK
+              value: "true"
+            - name: cluster.initial_master_nodes
+              value: es01 # 172.22.0.7
+            - name: CLUSTER_NAME
+              value: es-docker-cluster
+            - name: discovery.seed_hosts
+              value: es01,es02
+            - name: NODE_NAME
+              value: es02
+            - name: NETWORK_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: es02-configmap
+                  key: network.host
+          image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+          name: es02
+          ports:
+            - containerPort: 9200
+              hostPort: 9201
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - mountPath: /usr/share/elasticsearch/data
+              name: data02
+      hostname: es02
+      restartPolicy: Always
+      volumes:
+        - name: data02
+          persistentVolumeClaim:
+            claimName: es02-claim0
+#          configMap:
+#            name: "es02-configmap"
+status: {}

@@ -1,11 +1,12 @@
-FROM openjdk:8-jre-alpine AS BUILD
+#FROM openjdk:8-jre-alpine AS BUILD
+FROM adoptopenjdk/openjdk8:alpine-slim AS BUILD
 
 MAINTAINER Andrea
 
 VOLUME /tmp
 
 #The project JAR file is added to the container as app.jar and then #executed in the ENTRYPOINT
-ADD target/APIGateway-0.0.1-SNAPSHOT.jar APIGateway-0.0.1-docker.jar
+ADD target/APIGateway-1.0.0.jar APIGateway-1.0.0-docker.jar
 
 #ARG JAR_FILE
 
@@ -22,17 +23,11 @@ ADD target/APIGateway-0.0.1-SNAPSHOT.jar APIGateway-0.0.1-docker.jar
 
 #WORKDIR /app
 
-#COPY target/Template-0.0.1-SNAPSHOT.jar target/Template-0.0.1-SNAPSHOT.jar
-#COPY target/lib target/lib
-
 #on which port our application is listing
 EXPOSE 8080
 
 #CMD ["node", "src/index.js"]
 
-#USER nonroot:nonroot
-
 # To reduce Tomcat startup time we added a system property pointing # to “/dev/urandom” as a source of entropy.
-#ENTRYPOINT ["java", "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8002", "-jar", "consumer-docker.jar"]
-#ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom" ,"-jar","target/SSM_Voucher-1.0.0.jar"]
-ENTRYPOINT ["java", "-jar", "APIGateway-0.0.1-docker.jar"]
+ENTRYPOINT ["java", "-jar", "APIGateway-1.0.0-docker.jar", "--spring.profiles.active=docker"]
+#ENTRYPOINT ["java", "-jar", "APIGateway-1.0.0-docker.jar", "--spring.config.additional-location=/settings/"]

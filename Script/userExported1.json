@@ -1,0 +1,20 @@
+{
+  "checksum": "e/8cAA5eKFNK2OIK3FKpVILuzPc/ufIIEWVQOYRFClcZ8jblukEAx1GoKyYwXiWz",
+  "id": 1,
+  "username": "PippoUPD",
+  "password": "PlutoUPD",
+  "enable": true,
+  "group_id": 1,
+  "details": {
+    "id": 10,
+    "name": "PippoUPD",
+    "surname": "PippoUPD",
+    "data_nascita": "2022-10-30",
+    "eta": 30,
+    "sesso": "M",
+    "cf": "ZCCNDR75D04H501V",
+    "address": "Indirizzo di Pippo, 10",
+    "phone_number": "0123456789",
+    "email": "qwerty@asdfgh.com"
+  }
+}

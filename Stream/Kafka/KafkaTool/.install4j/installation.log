@@ -1,0 +1,210 @@
+[INFO] logger started at Tue Nov 09 14:56:40 CET 2021
+[INFO] executable name: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/offsetexplorer.sh
+[INFO] install4j version: 8.0.4 (build 8111)
+[INFO] Properties: 
+-- listing properties --
+java.runtime.name=Java(TM) SE Runtime Environment
+exe4j.moduleName=/media/D/workspaceJ2EE/Spring/SpringB...
+sun.boot.library.path=/opt/Java/jdk1.8.0_131/jre/lib/amd64
+java.vm.version=25.131-b11
+java.vm.vendor=Oracle Corporation
+java.vendor.url=http://java.oracle.com/
+path.separator=:
+java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+file.encoding.pkg=sun.io
+user.country=IT
+sun.java.launcher=SUN_STANDARD
+sun.os.patch.level=unknown
+install4j.exeDir=/media/D/workspaceJ2EE/Spring/SpringB...
+java.vm.specification.name=Java Virtual Machine Specification
+user.dir=/media/D/workspaceJ2EE/Spring/SpringB...
+java.runtime.version=1.8.0_131-b11
+java.awt.graphicsenv=sun.awt.X11GraphicsEnvironment
+java.endorsed.dirs=/opt/Java/jdk1.8.0_131/jre/lib/endorsed
+os.arch=amd64
+java.io.tmpdir=/tmp
+line.separator=
+
+java.vm.specification.vendor=Oracle Corporation
+os.name=Linux
+exe4j.totalDataLength=19863597
+sun.java2d.noddraw=true
+sun.jnu.encoding=UTF-8
+java.library.path=/media/D/workspaceJ2EE/Spring/SpringB...
+sun.awt.enableExtraMouseButtons=true
+install4j.launcherId=476
+java.specification.name=Java Platform API Specification
+java.class.version=52.0
+sun.management.compiler=HotSpot 64-Bit Tiered Compilers
+os.version=4.20.13-200.fc29.x86_64
+install4j.swt=false
+user.home=/home/andrea
+install4j.cwd=/media/D/workspaceJ2EE/Spring/SpringB...
+user.timezone=Europe/Rome
+java.awt.printerjob=sun.print.PSPrinterJob
+java.specification.version=1.8
+file.encoding=UTF-8
+install4j.jvmDir=/opt/Java/jdk1.8.0_131/jre
+user.name=andrea
+java.class.path=i4jruntime.jar:launcher0.jar
+java.vm.specification.version=1.8
+sun.arch.data.model=64
+java.home=/opt/Java/jdk1.8.0_131/jre
+sun.java.command=install4j.Installer2343726053
+java.specification.vendor=Oracle Corporation
+user.language=it
+awt.toolkit=sun.awt.X11.XToolkit
+java.vm.info=mixed mode
+java.version=1.8.0_131
+java.ext.dirs=/opt/Java/jdk1.8.0_131/jre/lib/ext:/u...
+sun.boot.class.path=/opt/Java/jdk1.8.0_131/jre/lib/resour...
+java.vendor=Oracle Corporation
+install4j.appDir=/media/D/workspaceJ2EE/Spring/SpringB...
+file.separator=/
+java.vendor.url.bug=http://bugreport.sun.com/bugreport/
+sun.cpu.endian=little
+sun.io.unicode.encoding=UnicodeLittle
+sun.font.fontmanager=sun.awt.X11FontManager
+sun.cpu.isalist=
+[INFO] Variable changed: sys.resolveUserSpecificInstallationDir=false[class java.lang.String]
+[INFO] com.install4j.runtime.beans.actions.misc.RequestPrivilegesAction [ID 13]: Execute action
+       Property allRequested: false
+       Property failIfNotObtainedMac: true
+       Property failIfNotObtainedWin: true
+       Property failIfNotRootUnix: false
+       Property obtainIfAdminMac: false
+       Property obtainIfAdminWin: true
+       Property obtainIfNormalMac: false
+       Property obtainIfNormalWin: false
+       Property rollbackSupported: false
+       Property updateInstallationDirectory: true
+       Variable changed: sys.resolveUserSpecificInstallationDir=true[class java.lang.Boolean]
+       Execute action successful after 9 ms
+[INFO] com.install4j.runtime.beans.screens.StartupScreen [ID 1]: command: move 1 screens, executing actions, checking condition
+[INFO] com.install4j.runtime.beans.screens.WelcomeScreen [ID 2]: Show screen
+[INFO] com.install4j.runtime.beans.screens.WelcomeScreen [ID 2]: command: move 1 screens, executing actions, checking condition
+[INFO] com.install4j.runtime.beans.screens.LicenseScreen [ID 120]: Show screen
+[INFO] com.install4j.runtime.beans.screens.LicenseScreen [ID 120]: command: move 1 screens, executing actions, checking condition
+[INFO] com.install4j.runtime.beans.screens.InstallationDirectoryScreen [ID 4]: Show screen
+       Variable changed: sys.installationDir=/media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool[class java.lang.String]
+       checking writable with maximum
+[INFO] com.install4j.runtime.beans.actions.misc.LoadResponseFileAction [ID 5]: Execute action
+       Property excludedVariables: [sys.installationDir]
+       Property file: null
+       Property overwriteStrategy: Do not overwrite command line
+       Property registerForResponseFile: true
+       Property rollbackSupported: false
+       Response file /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/response.varfile does not exist
+       Execute action successful after 4 ms
+[INFO] com.install4j.runtime.beans.screens.InstallationDirectoryScreen [ID 4]: command: move 1 screens, executing actions, checking condition
+[INFO] com.install4j.runtime.beans.screens.StandardProgramGroupScreen [ID 7]: Show screen
+       Variable changed: sys.symlinkDir=/usr/local/bin[class java.lang.String]
+       Variable changed: sys.programGroupDisabled=false[class java.lang.Boolean]
+[INFO] com.install4j.runtime.beans.screens.StandardProgramGroupScreen [ID 7]: command: move 1 screens, executing actions, checking condition
+[INFO] com.install4j.runtime.beans.screens.InstallationScreen [ID 8]: Show screen
+[INFO] com.install4j.runtime.beans.actions.InstallFilesAction [ID 9]: Execute action
+       Property directoryResolverScript: null
+       Property fileFilterScript: null
+       Property sizeCalculatorScript: null
+       Property acceptAllCertificates: false
+       Property checkFreeSpace: true
+       Property delay: false
+       Property installRuntime: true
+       Property rollbackSupported: true
+       Property saveDownloadedFiles: false
+       Property showFileNames: true
+       Property triggerReboot: true
+       Property updateBundledJre: true
+       Property validateApplicationId: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/offsetexplorer.png; size: 42340 bytes; exists: false
+       File options set to: [fileTime: Sun Sep 26 16:41:00 CEST 2021, mode: 644, overwriteMode: Always, shared: false, uninstallMode: Always, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/uninstall.png; size: 6648 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/avro.jar; size: 587956 bytes; exists: false
+       File options set to: [fileTime: Sun Sep 26 16:41:00 CEST 2021, mode: 644, overwriteMode: Always, shared: false, uninstallMode: If created, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/glazedlists.jar; size: 838837 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/gson-2.3.1.jar; size: 210856 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jackson-annotations.jar; size: 68080 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jackson-core.jar; size: 349331 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jackson-databind.jar; size: 1405163 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jakarta.ws.rs-api.jar; size: 140376 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jersey-common.jar; size: 1168344 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jgoodies-common-1.6.0.jar; size: 31348 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jgoodies-looks-2.5.3.jar; size: 402425 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jide-oss.jar; size: 1914161 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/jline.jar; size: 87325 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/kafka-avro-serializer.jar; size: 28194 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/kafka-clients.jar; size: 3267230 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/kafka-schema-registry-client.jar; size: 115318 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/kafka-schema-serializer.jar; size: 29534 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/log4j.jar; size: 391834 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/lz4.jar; size: 639985 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/ofjar.jar; size: 759228 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/slf4j-api.jar; size: 41117 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/slf4j-log4j12.jar; size: 8867 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/snappy.jar; size: 2021167 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/zkclient.jar; size: 64009 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/zookeeper.jar; size: 604182 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/lib/zstd.jar; size: 4056079 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/offsetexplorer; size: 14595 bytes; exists: false
+       File options set to: [fileTime: Sun Sep 26 16:41:00 CEST 2021, mode: 755, overwriteMode: If newer otherwise ask, shared: false, uninstallMode: If created, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/offsetexplorer.vmoptions; size: 243 bytes; exists: false
+       File options set to: [fileTime: Sun Sep 26 16:41:00 CEST 2021, mode: 644, overwriteMode: Never, shared: false, uninstallMode: If created, but not for update, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins/example/checksum/buildJar.cmd; size: 42 bytes; exists: false
+       File options set to: [fileTime: Sun Sep 26 16:41:00 CEST 2021, mode: 644, overwriteMode: Always ask except for update, shared: false, uninstallMode: If created, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins/example/checksum/compile.cmd; size: 110 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins/example/checksum/readme.txt; size: 2383 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins/example/checksum/src/com/kafkatool/external/ChecksumDecorator.java; size: 720 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins/example/checksum/src/com/kafkatool/external/ICustomMessageDecorator.java; size: 350 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/plugins/example/checksum/src/com/kafkatool/external/ICustomMessageDecorator2.java; size: 327 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/uninstall; size: 13772 bytes; exists: false
+       File options set to: [fileTime: Sun Sep 26 16:41:00 CEST 2021, mode: 700, overwriteMode: If newer otherwise ask, shared: false, uninstallMode: If created, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/inst_jre.cfg; size: 27 bytes; exists: false
+       File options set to: [fileTime: Tue Nov 09 14:59:43 CET 2021, mode: 644, overwriteMode: Always, shared: false, uninstallMode: If created, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4jruntime.jar; size: 1944414 bytes; exists: false
+       File options set to: [fileTime: Tue Nov 09 14:59:43 CET 2021, mode: 644, overwriteMode: Always, shared: false, uninstallMode: Always, delayIfNecessary: false]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/MessagesDefault; size: 34270 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4jparams.conf; size: 52561 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/stats.properties; size: 446 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4jempty.ttf; size: 1004 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/user.jar; size: 8390 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/launcher0.jar; size: 717 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/launcher1d1794eb.jar; size: 816 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/launcher2bfa42ba.jar; size: 758 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4j_extf_0_12re6lh.utf8; size: 34270 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4j_extf_1_12re6lh.txt; size: 6504 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4j_extf_2_12re6lh_18gg8kx.png; size: 9202 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/i4j_extf_2_12re6lh_18gg8kx@2x.png; size: 15419 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/libi4jinst.dylib; size: 129936 bytes; exists: false
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/libi4jinst2.dylib; size: 67032 bytes; exists: false
+       Execute action successful after 1381 ms
+[INFO] com.install4j.runtime.beans.actions.desktop.CreateProgramGroupAction [ID 10]: Execute action
+       Property categories: Application
+       Property linkDirectory: /usr/local/bin
+       Property programGroupEntryConfigs: []
+       Property programGroupName: 
+       Property uninstallerMenuName: Offset Explorer 2 Uninstaller
+       Property addDefaultLauncherLinks: true
+       Property addUninstaller: true
+       Property allUsers: true
+       Property failForSymlinksNotCreated: false
+       Property rollbackSupported: true
+       Property unixMenuEntries: true
+       Property unixSymlinks: true
+       Variable changed: sys.programGroupName=Offset Explorer 2[class java.lang.String]
+       Install file: /media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool/.install4j/install4j_1rly2i1-offsetexplorer.desktop; size: 360 bytes; exists: false
+       File options set to: [fileTime: Tue Nov 09 14:59:43 CET 2021, mode: 755, overwriteMode: Always, shared: false, uninstallMode: Always, delayIfNecessary: false]
+[ERROR] com.install4j.runtime.beans.actions.desktop.CreateProgramGroupAction [ID 10]: /usr/local/bin/offsetexplorer
+[INFO] com.install4j.runtime.beans.actions.desktop.CreateProgramGroupAction [ID 10]: Execute action successful after 526 ms
+[INFO] com.install4j.runtime.beans.actions.desktop.RegisterAddRemoveAction [ID 11]: Execute action
+       Property icon: null
+       Property iconSource: Installer icon
+       Property itemName: Offset Explorer 2 2.2
+       Property persistentProperties: {}
+       Property rollbackSupported: true
+       Execute action successful after 1 ms
+[INFO] com.install4j.runtime.beans.screens.InstallationScreen [ID 8]: Rollback barrier reached
+       command: move 1 screens, executing actions, checking condition
+[INFO] com.install4j.runtime.beans.screens.FinishedScreen [ID 12]: Show screen
+[INFO] com.install4j.runtime.beans.screens.FinishedScreen [ID 12]: command: finish
+       cleaning up
+       Finished

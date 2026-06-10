@@ -1,0 +1,22 @@
+# LOGS CONFIGURATION 
+logs-path: ../logs   
+logging:
+  level: 
+    root: info
+    org:
+      springframework:
+        web: DEBUG
+      hibernate:
+        SQL: DEBUG
+        type.descriptor.sql.BasicBinder: TRACE   
+        cache: DEBUG 
+                            
+  file:
+    path: /var/log
+    max-size: 10MB
+    max-history: 5
+    name: ${logs-path}/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: ${logs-path}/${spring.application.name}-%d{yyyy-MM-dd}.%i.gz
+  

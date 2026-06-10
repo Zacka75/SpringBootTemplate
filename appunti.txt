@@ -1,0 +1,88 @@
+sudo lsof -i -P -n |grep #portnumber      #trova chi utilizza una determinata porta
+
+
+docker-compose down --rmi all
+
+docker system prune #sfascia tutto (cit. lupini)
+docker container prune #sfascia tutto (cit. lupini)
+docker image prune #sfascia tutto (cit. lupini)
+
+docker-compose up --build -d nomeservizio, nomeservizio1, nomeservizio2
+
+
+docker-compose down --rmi local #rimuove le immagini in maniera "safe"
+
+
+INSTALLAZIONE DOCKER PER LINUX 64BIT
+
+
+Scaricare i binari al seguente link:
+
+https://download.docker.com/linux/static/stable/x86_64/   --- OS: REDHAT/CENTOS
+
+Estrarre il pacchetto
+
+ $ tar xzvf /path/to/<FILE>.tar.gz
+
+ Spostare in /usr/bin
+
+ $ sudo cp docker/* /usr/bin/
+
+
+ Startare il servizio
+
+ $ sudo dockerd &
+
+
+
+
+
+
+N.B: usare root visto che ssm non è nei sudoers. Andrebbe fatta un'utenza dedicata a docker.
+
+
+
+EXPORT DI UN CONTAINER:
+docker save "nome IMMAGINE che ho utilizzato in locale" -o "nome container che ho utilizzato in locale".docker
+
+successivamente faccio SCP del file nella macchina remota.
+
+IMPORT DI UNA IMMAGINE (da fare nella macchina remota offline):
+
+docker load -i "path del file che ho ottenuto in locale col save"
+
+
+
+INSTALLAZIONE DOCKER COMPOSE
+
+COPIARE IN /USR/LOCAL/BIN il file docker-compose
+
+una volta che eseguirete il comando docker-compose, avrete il seguente errore "docker-compose: error while loading shared libraries: libz.so.1: failed to map segment from shared object: Operation not permitted",
+
+per risolvere, eseguire da root il seguente comando: $ sudo mount /tmp -o remount,exec
+
+
+CONFIGURAZIONE SWARM
+
+connettersi in ssh alla macchina prescelta come master swarm e eseguire il seguente comando:  $ docker swarm init --advertise-addr <MANAGER-IP>
+MANAGER-IP è l'indirizzo della macchina master. il comando restituirà in stdout un comando da copiare ed eseguire sulla macchina scelta come slave.
+
+
+Al momento, per far partire correttamente i servizi sui nodi managers e workers, ho dovuto copiare il build context del docker-composeSwarm.yml in maniera speculare su tutti i membri dello swarm.
+Il build context lo si capisce da come è strutturato il docker-composeSwarm, in genere consiste nella cartella dove è localizzato il .yaml e tutte le sotto cartelle che vengono passate al momento della creazione dei containers.
+
+
+
+INSTALLAZIONE DOCKER MACHINE
+
+scaricare il binario corretto al link https://github.com/docker/machine/releases/
+
+e copiare in /usr/local/bin.
+
+eseguire successivamente chmod +x /usr/local/bin/docker-machine
+
+
+
+
+
+

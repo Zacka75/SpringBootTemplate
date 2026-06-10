@@ -1,0 +1,50 @@
+extends:
+  - default-with-fallback-font
+  
+title-page:
+  align: left
+  logo:
+    image: image:header.png[align=center]
+    top: 0%
+    
+page:
+  margin: [0.75in, 1in, 0.75in, 1in]
+  
+base:
+  line-height-length: 20
+  
+heading:
+  font-color: #0000FF
+  font-size: 12
+  line-height: 1.2
+#link:
+#  font-color: #009900
+
+header:
+  height: 0.75in
+  line-height: 1
+  recto:
+    right:
+      content: '{document-title}'
+  verso:
+    left:
+      content: '{document-title}'
+      
+footer:
+  height: 0.75in
+  line-height: 1
+  recto:
+    right:
+#      content: '{chapter-title} | *{page-number}*'
+      content: 'Questo documento è di proprietà della LINEAR SYSTEM S.r.l. a socio unico che se ne riserva tutti i diritti | {chapter-title} | *{page-number}*'
+  verso:
+    left:
+#      content: '*{page-number}* | {chapter-title}'
+      content: '*{page-number}* | {chapter-title} | Questo documento è di proprietà della LINEAR SYSTEM S.r.l. a socio unico che se ne riserva tutti i diritti'
+
+#image:
+#  align: center
+#caption:
+#  align: center
+#  font-color: #FF0000
+#  font-size: 10

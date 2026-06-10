@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    hikari:
+      connection-timeout: 6000
+      maximum-pool-size: 5
+
+  jpa:
+    open-in-view: false
+    show-sql: false
+#    generate-ddl: false
+    hibernate.naming.physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+        generate_statistics: false  # Generate and log statistics        
+        session.events.log.LOG_QUERIES_SLOWER_THAN_MS: 1  
+#        dialect: org.hibernate.dialect.Oracle12cDialect
+#        ddl-auto: validate 
+        temp:
+          use_jdbc_metadata_defaults: false
+
+logging:
+  level: 
+    root: info
+    org:
+      springframework:
+        web: DEBUG
+        transaction: TRACE
+      hibernate:
+        SQL: DEBUG
+        type.descriptor.sql.BasicBinder: TRACE   
+        cache: DEBUG 

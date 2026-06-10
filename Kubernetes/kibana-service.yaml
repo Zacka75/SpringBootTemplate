@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: kibana
+  name: kibana
+  namespace: template
+spec:
+  ports:
+    - name: "5601"
+      port: 5601
+      targetPort: 5601
+      protocol: TCP
+      nodePort: 30008
+  selector:
+    io.kompose.service: kibana
+  type: NodePort
+status:
+  loadBalancer: {}

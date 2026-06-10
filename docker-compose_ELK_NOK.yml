@@ -1,0 +1,357 @@
+version: '3.7'
+
+# https://www.cloudsavvyit.com/14508/how-to-assign-a-static-ip-to-a-docker-container/
+networks:
+
+  templatenet:
+    driver: bridge
+#    driver: overlay	
+    ipam:
+      config:
+        - subnet: 172.22.0.0/16
+#    external:
+#      name: templatenet
+
+services:
+
+  configurationserver:
+    hostname: configurationserver
+    build:
+      ./Cloud/ConfigurationServer
+    ports:
+      - 8888:8888
+    volumes:
+      - ./Cloud/ConfigurationServer/config-local-git:/config-local-git
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.3
+    healthcheck:
+        test: ["CMD", "curl", "-f", "http://localhost:8888"]
+        interval: 1s
+        timeout: 10s
+        retries: 10
+#    healthcheck:
+#      test: "exit 0"
+
+  servicediscovery:
+    hostname: servicediscovery
+    build:
+      ./Cloud/ServiceDiscovery
+    ports:
+      - 8761:8761
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.4
+
+  apigateway:
+    hostname: apigateway
+    build:
+      ./Cloud/APIGateway
+    ports:
+      - 8080:8080
+    networks:
+      - templatenet
+    extra_hosts:
+      - "eurekaserver:172.22.0.4"
+      - "autorizationserver:172.22.0.20"
+    depends_on:
+      - servicediscovery
+
+  circuitbreaker:
+    hostname: circuitbreaker
+    build:
+      ./Cloud/CircuitBreaker
+    ports:
+      - 8083:8083
+    networks:
+      - templatenet
+    extra_hosts:
+      - "eurekaserver:172.22.0.4"
+    depends_on:
+      - servicediscovery
+
+  authorizationserver:
+    hostname: authorizationserver
+    build:
+      ./Security/SpringBootOAuth2OpenIDJWTServer
+    ports:
+      - 8081:8081
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.20
+    extra_hosts:
+      - "eurekaserver:172.22.0.4"
+    depends_on:
+      - servicediscovery
+      - mysqlserver
+
+  template:
+    hostname: template
+    container_name: Template
+#	 image: "Template-0.0.1-SNAPSHOT"
+#    image: openjdk:8-jdk-alpine
+#    command: bash -c "sleep 2 && until ping -qc1 configurationserver; do sleep 1; done &>/dev/null"
+#    command: ["./wait-for-it.sh", "configurationserver:8888", "--", "python", "app.py"] NOK
+#    command: ["/mnt/wait-for-process.sh", "configurationserver:8888"]
+#    command: sh -c "dockerize -wait tcp://configurationserver:8888 -timeout 300s -wait-retry-interval 30s /sayhello" NOK
+#    command: bash -c "while ! curl -s rabbitmq:5672 > /dev/null; do echo waiting for xxx; sleep 3; done; start.sh"
+#    command: bash -c "for i in {1..100} ; do if ! curl -s rabbitmq:5672 > /dev/null ; then echo waiting on rabbitmq for $i seconds; sleep $i; fi; done; start.sh"
+#    command: sh -c "/wait && /sayhello"
+#    command: >
+#      /bin/sh -c "
+#        echo Waiting for configurationserver service start...;
+#        while ! nc -z configurationserver 8888;
+#        do
+#          sleep 1;
+#        done;
+#        echo Connected!;
+#      "
+#    command: ["sh", "-e", "/mnt/wait-for-process.sh", "configurationserver", "8888"]
+#    entrypoint: /mnt/wait-for-process.sh configurationserver:8888
+    entrypoint: ["sh", "-e", "/mnt/wait-for-process.sh", "configurationserver", "8888", "Template-0.0.1-docker.jar"]
+#    entrypoint: ["sh", "-e", "/mnt/wait-for-process.sh", "logstashserver", "4560", "Template-0.0.1-docker.jar"]
+#     entrypoint: ./docker-entrypoint.sh db 5432
+    volumes:
+      - ./wait-for-process.sh:/mnt/wait-for-process.sh
+    build:
+      ./Microservice/Template
+#      context: . #yaml.scanner.ScannerError: mapping values are not allowed here
+#      dockerfile: ./Microservice/Template/Dockerfile
+#    build:
+#      context: ./dir
+#      dockerfile: Dockerfile-alternate
+#      target: prod
+#      args:
+#        buildno: 1
+    ports:
+      - 8082:8082
+#    volumes:
+#      - ./ltm:/ltm
+#	  - ./etc:/etc
+    networks:
+      - templatenet  
+    extra_hosts:
+      - "configurationserver:172.22.0.3"
+      - "eurekaserver:172.22.0.4"
+      - "logstashserver:172.22.0.21"  
+    depends_on:
+      - configurationserver
+      - servicediscovery  
+      - mysqlserver
+#      - authorizationserver
+#      - apigateway
+#      - circuitbreaker
+      - logstash
+#      - es01
+#      - es02
+#      - kibana
+#    restart: on-failure
+#    restart: unless-stopped
+#    restart: always
+    links:
+      - configurationserver
+      - servicediscovery
+      - mysqlserver
+      - logstash
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://172.22.0.4:8761/eureka
+      EUREKA_HOST: eurekaserver
+      EUREKA_PORT: 8761
+      SERVER_PORT: 8082
+      SPRING_PROFILES_ACTIVE: docker
+#      - MYSQL_URL=jdbc:mysql://mysqlserver/petclinic
+#	command: ./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000"
+    healthcheck:
+        test: ["CMD", "curl", "-fk", "http://172.22.0.3:8888"]
+        interval: 1s
+        timeout: 10s
+        retries: 10
+#    healthcheck:
+#        test: "/usr/bin/mysql --user=root --password=root --execute \"SHOW DATABASES;\""
+#        interval: 2s
+#        timeout: 10s
+#        retries: 5
+
+  mysqlserver:
+#    image: mysql:8.0.23
+    build: ./database/
+#    build: ./build/mysql/ #this is pointing to my Dockerfile
+    container_name: mysqlcontainer
+#    command: --default-authentication-plugin=mysql_native_password # NON CONOSCE QUESTA PROPERTY
+#    command: mysqld --user=root
+#    command: mysqld --init-file="/tmp/database/install_db.sql"
+#    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+#    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password --init-file /docker-entrypoint-initdb.d/init.sql  
+#    restart: always
+#    env_file: .env
+    ports:
+      - 3306:3306
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.6
+    environment:
+#      - MYSQL_PORT=3306
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+      - MYSQL_USER=andrea
+      - MYSQL_PASSWORD=andrea
+      - MYSQL_DATABASE=andreaDB
+#    volumes:
+#      - ./mysql/data:/var/lib/mysql
+#      - ./mysql/my.cnf:/etc/my.cnf
+#      - mysql_data:/var/lib/mysql # The designated data directory /var/lib/mysql/ is unusable. You can remove all files that the server added to it.
+#      - mysql_config:/etc/mysql/conf.d
+#      - ./Security/SpringBootOAuth2OpenIDJWTServer/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql:ro
+#      - ./Security/SpringBootOAuth2OpenIDJWTServer/src/main/resources/data.sql:/docker-entrypoint-initdb.d/2_data.sql:ro
+#      - db-data:/docker-entrypoint-initdb.d
+#      - ./configs/mysql/data:/docker-entrypoint-initdb.d
+#      - ./docker/mysql/data:/var/lib/mysql:rw
+#      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+#      - ./Security/SpringBootOAuth2OpenIDJWTServer/src/main/resources/data:/var/lib/mysql:rw
+#       - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+#         - /home/user/db/mysql/data:/var/lib/mysql
+#         - /home/user/db/mysql/init:/docker-entrypoint-initdb.d/:ro
+#    healthcheck:
+#      test: "/usr/bin/mysql --user=root --password=password --execute \"SHOW DATABASES;\""
+#      interval: 2s
+#      timeout: 20s
+#      retries: 10
+
+#volumes:
+#    mysql_data:
+#    mysql_config:
+#    db-data:
+#      external: true
+
+#  postgres:
+#    image: postgres:11.2-alpine
+#    environment:
+#      POSTGRES_PASSWORD: root
+#      POSTGRES_USER: root
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - ./init-db/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+#      - ./databasePSQL/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+
+#	mariadb:
+#	  image: mariadb
+#	  ports:
+#	     - 3306:3306
+#	  expose:
+#	     - 3306
+#	  volumes:
+#	     - ./docker/mariadb/data:/var/lib/mysql:rw
+#	     - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+#	  environment:
+#	     MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+#    build: ./Elasticsearch
+    container_name: es01
+    hostname: es01
+    ports:
+      - 9200:9200
+    environment:
+      - node.name=es01
+      - cluster.name=es-docker-cluster
+      - discovery.seed_hosts=es01,es02
+#      - cluster.initial_master_nodes=es01,es02 PER PROBLEMI DI ELEGIBILITA' MASTER (master not discovered or elected yet, an election requires two nodes with ids)
+      - cluster.initial_master_nodes=es01
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - data01:/usr/share/elasticsearch/data
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.7
+    extra_hosts:
+      - "es02:172.22.0.8"
+
+  es02:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+#    build: ./Elasticsearch
+    container_name: es02
+    hostname: es02
+#    ports:
+#      - 9201:9200
+    environment:
+      - node.name=es02
+      - cluster.name=es-docker-cluster
+      - discovery.seed_hosts=es01,es02
+#      - cluster.initial_master_nodes=es01,es02 PER PROBLEMI DI ELEGIBILITA' MASTER (master not discovered or elected yet, an election requires two nodes with ids)
+      - cluster.initial_master_nodes=172.22.0.7
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - data02:/usr/share/elasticsearch/data
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.8
+    extra_hosts:
+      - "es01:172.22.0.7"
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.15.2
+    container_name: kibana
+    ports:
+      - 5601:5601
+    environment:
+     - SERVERNAME=localhost
+     - ELASTICSEARCH_URL=http://es01:9200
+     - ELASTICSEARCH_HOSTS=http://es01:9200
+    volumes:
+      - certs:/etc/certs
+      - ./Logging/Kibana/kibana.yml:/usr/share/kibana/config/kibana.yml
+    networks:
+      - templatenet
+    depends_on:
+      - es01
+      - es02
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.15.2
+#    build:
+#      context: logstash/
+#      args:
+#        ELK_VERSION: $ELK_VERSION
+    container_name: logstash
+    hostname: logstash
+    ports:
+      - 9600:9600
+      - 8089:8089
+    volumes:
+      - type: bind
+        source: ./Logging/Logstash/settings/logstash.yml
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+      - type: bind
+        source: ./Logging/Logstash/pipelines
+        target: /usr/share/logstash/pipeline
+        read_only: true
+    environment:
+      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
+    networks:
+      templatenet:
+        ipv4_address: 172.22.0.21
+    depends_on:
+      - es01
+      - es02
+
+volumes:
+  data01:
+    driver: local
+  data02:
+    driver: local
+  certs:
+    driver: local
+

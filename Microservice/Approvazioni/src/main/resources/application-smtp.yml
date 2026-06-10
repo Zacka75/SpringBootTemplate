@@ -1,0 +1,6 @@
+smtp-host: authsmtp.securemail.pro
+smtp-port: 465
+smtp-username: mdm@linearlab.it
+smtp-password: mdmlinearlab  
+smtp-reply-from: noreply@linearsystem.it
+    

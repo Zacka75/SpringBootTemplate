@@ -1,0 +1,6 @@
+# install4j response file for Offset Explorer 2 2.2
+sys.adminRights$Boolean=false
+sys.installationDir=/media/D/workspaceJ2EE/Spring/SpringBootTemplate/Stream/Kafka/KafkaTool
+sys.languageId=en
+sys.programGroupDisabled$Boolean=false
+sys.symlinkDir=/usr/local/bin

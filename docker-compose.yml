@@ -1,21 +1,39 @@
-version: '3.7'
+version: '3.9'
 
 # https://www.cloudsavvyit.com/14508/how-to-assign-a-static-ip-to-a-docker-container/
+#sudo docker-compose build --no-cache  
+#sudo docker-compose --verbose up
+# sudo docker-compose up mysqlserver servicediscovery securityserver configurationserver apigateway template approvazioni
+#sudo docker-compose down
+
+#sudo docker system prune --all
+#sudo docker-compose down --rmi all -v --remove-orphans
+
+#sudo docker network create dockernetwork --driver bridge
+#sudo docker network inspect dockernetwork
+
+#sudo docker exec -it Template /bin/sh
+
+#https://stackoverflow.com/questions/31746182/docker-compose-wait-for-container-x-before-starting-y
+#https://docs.docker.com/compose/compose-file/05-services/#healthcheck
+#https://docs.docker.com/compose/compose-file/compose-file-v3/
+
 networks:
 
   ssmnet:
     driver: bridge
-#    driver: overlay	
+#    driver: overlay	# PER docker-swarm
     ipam:
       config:
         - subnet: 172.22.0.0/16
 #    external:
-#      name: ssmnet
+#      name: ssmnet     # VUOLE UNA RETE ESTERNA ESISTENTE
 
 services:
 
   configurationserver:
     hostname: configurationserver
+    container_name: ConfigurationServer
     build:
       ./Cloud/ConfigurationServer
     ports:
@@ -25,9 +43,16 @@ services:
     networks:
       ssmnet:
         ipv4_address: 172.22.0.3
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
+      interval: 10s # SPECIFICA IL TEMPO O L'INTERVALLO TEMPORALE DA ASPETTARE PRIMA DI ESEGUIRE IL PROCESSO DI HEALTHCHECK SARA' ESEGUITO E QUINDI LA SUA TEMPORIZZAZIONE ( DEFAULT = 30s )
+      timeout: 60s # DEFINISCE LA DURATA TEMPORALE PER ASPETTARE CHE UN HEALTHCHECK RITORNI UN EXIT CODE PRIMA DI DICHIARARLO FAILED ( DEFAULT = 30s )
+      retries: 5 # USATO PER DEFINIRE IN NUMERO DI TENTATIVI HEALTHCHECK FALLITI RICHIESTI PER DICHIARARE UN CONTAINER COME UNHEALTHY ( DEFAULT = 3 )
+      start_period: 20s ( DEFAULT = 0s ) # SPECIFICA IL NUMERO DI SECONDI CHE IL CONTAINER HA BISOGNO PER IL BOOTSTRAP; DURANTE QUESTO PERIODO, UN CONTROLLO HEALTCHECK CON UN CODICE D'USCITA MAGGIORE DI 1 NON MARCHERA' IL CONTAINER COME UNHEALTHY, MENTRE UN CODICE UGUALE A 0 MARKERA' IL CONTAINER COME HEALTHY
 
   servicediscovery:
     hostname: servicediscovery
+    container_name: ServiceDiscovery
     build:
       ./Cloud/ServiceDiscovery
     ports:
@@ -35,87 +60,180 @@ services:
     networks:
       ssmnet:
         ipv4_address: 172.22.0.4
+    healthcheck:
+      test: ["CMD", "nc", "-z","localhost", "8761"]
+      interval: 10s # SPECIFICA IL TEMPO O L'INTERVALLO TEMPORALE DA ASPETTARE PRIMA DI ESEGUIRE IL PROCESSO DI HEALTHCHECK SARA' ESEGUITO E QUINDI LA SUA TEMPORIZZAZIONE ( DEFAULT = 30s )
+      timeout: 60s # DEFINISCE LA DURATA TEMPORALE PER ASPETTARE CHE UN HEALTHCHECK RITORNI UN EXIT CODE PRIMA DI DICHIARARLO FAILED ( DEFAULT = 30s )
+      retries: 5 # USATO PER DEFINIRE IN NUMERO DI TENTATIVI HEALTHCHECK FALLITI RICHIESTI PER DICHIARARE UN CONTAINER COME UNHEALTHY ( DEFAULT = 3 )
+      start_period: 20s ( DEFAULT = 0s ) # SPECIFICA IL NUMERO DI SECONDI CHE IL CONTAINER HA BISOGNO PER IL BOOTSTRAP; DURANTE QUESTO PERIODO, UN CONTROLLO HEALTCHECK CON UN CODICE D'USCITA MAGGIORE DI 1 NON MARCHERA' IL CONTAINER COME UNHEALTHY, MENTRE UN CODICE UGUALE A 0 MARKERA' IL CONTAINER COME HEALTHY
 
   apigateway:
     hostname: apigateway
+    container_name: ApiGateway
     build:
       ./Cloud/APIGateway
     ports:
       - 8080:8080
     networks:
-      - ssmnet
+      ssmnet:
+        ipv4_address: 172.22.0.12
     extra_hosts:
       - "eurekaserver:172.22.0.4"
-      - "autorizationserver:172.22.0.5"
+      - "autorizationserver:172.22.0.15"
+      - "template:172.22.0.18"
+      - "approvazioni:172.22.0.19"      
     depends_on:
+      servicediscovery:
+        condition: service_healthy
+    links:
       - servicediscovery
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
 
-  circuitbreaker:
-    hostname: circuitbreaker
-    build:
-      ./Cloud/CircuitBreaker
-    ports:
-      - 8083:8083
-    networks:
-      - ssmnet
-    extra_hosts:
-      - "eurekaserver:172.22.0.4"
-    depends_on:
-      - servicediscovery
+#  circuitbreaker:
+#    hostname: circuitbreaker
+#    container_name: CircuitBreaker
+#    build:
+#      ./Cloud/CircuitBreaker
+#    ports:
+#      - 8083:8083
+#    networks:
+#      - ssmnet
+#    extra_hosts:
+#      - "eurekaserver:172.22.0.4"
+#    depends_on:
+#      - servicediscovery
+#    links:
+#      - servicediscovery
 
-  authorizationserver:
-    hostname: authorizationserver
+  securityserver:
+    hostname: securityserver
+    container_name: SecurityServer
     build:
-      ./Security/SpringBootOAuth2OpenIDJWTServer
+      ./Security/SecurityServer
     ports:
       - 8081:8081
     networks:
       ssmnet:
-        ipv4_address: 172.22.0.5
+        ipv4_address: 172.22.0.15
     extra_hosts:
       - "eurekaserver:172.22.0.4"
     depends_on:
+      servicediscovery:
+        condition: service_healthy
+      mysqlserver:
+        condition: service_healthy
+    links:
       - servicediscovery
       - mysqlserver
 
   template:
     hostname: template
+    container_name: Template
+#    command: ["sh", "-e", "/usr/bin/sleep.sh"]
+#    command: "su root -c '/usr/bin/sleep.sh'"
+#    command: bash -c "sleep 10;"
+#    command: 'dockerize -wait=tcp://configurationserver:8888'
+#    command: bash -c "sleep 10 && until ping -qc1 configurationserver; do sleep 10; done &>/dev/null"
+#    command: /bin/sh -c "echo Waiting for service start...; && while ! nc -z configurationserver 8888; && do sleep 1; && done; && echo Connected!;"
+#	command: ./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000"
+#    privileged: true
+#    user: root
 #	 image: "Template-0.0.1-SNAPSHOT"
 #    image: openjdk:8-jdk-alpine
-#	links:
-#      - sampleeureka
     build:
       ./Microservice/Template
-#      context: . #yaml.scanner.ScannerError: mapping values are not allowed here
-#      dockerfile: ./Microservice/Template/Dockerfile
+#      context: ./Microservice/Template
+#      dockerfile: Dockerfile
+#      target: build  # MULTI STAGE
+#      args:
+#        - BASE_IMAGE=maven:3.6.0-jdk-11-slim
+#        - BASE_IMAGE=maven:3.9.8-amazoncorretto-8
     ports:
       - 8082:8082
-#    volumes:
+      - 5006:5006
+    volumes:
+      - ./Microservice/Template/log:/logs
 #      - ./ltm:/ltm
 #	  - ./etc:/etc
-    networks:
-      - ssmnet  
+    networks: 
+      ssmnet:
+        ipv4_address: 172.22.0.18
     extra_hosts:
       - "configurationserver:172.22.0.3"
-      - "eurekaserver:172.22.0.4"  
+      - "eurekaserver:172.22.0.4"
+      - "logstashserver:172.22.0.9"
+      - "rabbitmqserver:172.22.0.11"
     depends_on:
+#      configurationserver:
+#        condition: service_healthy # NON PARTE IL PROGETTO ANCHE SE L'URL http://localhost:8888/actuator/health RISPONDE {"status":"UP"}
+#        condition: service_started
+#        condition: service_completed_successfully # NON PARTE IL PROGETTO
+##        condition: service_healthy # ERROR: for template  Service "configurationserver" is missing a healthcheck configuration -> DOPO AVER SETTATO healthcheck SU CONFIGSERVER NON PARTE PIU IL PROGETTO
+      servicediscovery:
+        condition: service_healthy
+      mysqlserver:
+        condition: service_healthy
+#      logstash:
+#        condition: service_started
+    links:
       - configurationserver
-      - servicediscovery  
+      - servicediscovery
       - mysqlserver
+#      - logstash
+    restart: on-failure # always - on-failure
+#    healthcheck:
+#      test: "exit 0"
+#      test: "sh status.sh"
     environment:
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://172.22.0.4:8761/eureka
-      EUREKA_HOST: eurekaserver
-      EUREKA_PORT: 8761
-      SERVER_PORT: 8082
-      SPRING_PROFILES_ACTIVE: docker
-#      - MYSQL_URL=jdbc:mysql://mysqlserver/petclinic
-#	command: ./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000"
+      spring.config.import: configserver:http://configurationserver:8888
+      SPRING_PROFILES_ACTIVE: docker,discovery
+      spring.kafka.bootstrap-servers: localhost:9092
+      spring.kafka.consumer.group-id: myGroup
+      kafka.topic.name: myTopic
+      JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5006
+
+  approvazioni:
+    hostname: approvazioni
+    container_name: Approvazioni
+    build:
+      ./Microservice/Approvazioni
+    ports:
+      - 8083:8083
+      - 5005:5005
+    volumes:
+      - ./Microservice/Approvazioni/log:/logs
+    networks: 
+      ssmnet:
+        ipv4_address: 172.22.0.19
+    extra_hosts:
+      - "eurekaserver:172.22.0.4"
+      - "rabbitmqserver:172.22.0.11"
+      - "mysqlserver:172.22.0.6"
+    depends_on:
+      servicediscovery:
+        condition: service_healthy
+      mysqlserver:
+        condition: service_healthy
+#      logstash:
+#        condition: service_started
+    links:
+      - servicediscovery
+      - mysqlserver
+#      - logstash
+    environment:
+      SPRING_PROFILES_ACTIVE: logging,mysql,jpa,smtp,configuration-disable,eureka,discovery1
+      ms-template-base-uri: http://172.22.0.18:8082/Template/template/
+#      ms-template-base-uri: http://TEMPLATE/Template/
+      spring.datasource.url: jdbc:mysql://mysqlserver:3306/approvazioniDB
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8761/eureka
+      JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005
 
   mysqlserver:
-#    image: mysql:8.0.23
-    build: ./database/
-#    build: ./build/mysql/ #this is pointing to my Dockerfile
     container_name: mysqlcontainer
+#    image: mysql:8.0.23
+    build: ./database/MySQL/
+#    build: ./build/mysql/ #this is pointing to my Dockerfile
 #    command: --default-authentication-plugin=mysql_native_password # NON CONOSCE QUESTA PROPERTY
 #    command: mysqld --user=root
 #    command: mysqld --init-file="/tmp/database/install_db.sql"
@@ -132,29 +250,152 @@ services:
 #      - MYSQL_PORT=3306
       - MYSQL_ROOT_PASSWORD=root
       - MYSQL_ALLOW_EMPTY_PASSWORD=true
-      - MYSQL_USER=andrea
-      - MYSQL_PASSWORD=andrea
-      - MYSQL_DATABASE=andreaDB
-#    volumes:
-#      - ./mysql/data:/var/lib/mysql
-#      - ./mysql/my.cnf:/etc/my.cnf
-#      - mysql_data:/var/lib/mysql # The designated data directory /var/lib/mysql/ is unusable. You can remove all files that the server added to it.
-#      - mysql_config:/etc/mysql/conf.d
-#      - ./Security/SpringBootOAuth2OpenIDJWTServer/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql:ro
-#      - ./Security/SpringBootOAuth2OpenIDJWTServer/src/main/resources/data.sql:/docker-entrypoint-initdb.d/2_data.sql:ro
-#      - db-data:/docker-entrypoint-initdb.d
-#      - ./configs/mysql/data:/docker-entrypoint-initdb.d
-#      - ./docker/mysql/data:/var/lib/mysql:rw
-#      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
-#      - ./Security/SpringBootOAuth2OpenIDJWTServer/src/main/resources/data:/var/lib/mysql:rw
-#       - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
-#         - /home/user/db/mysql/data:/var/lib/mysql
-#         - /home/user/db/mysql/init:/docker-entrypoint-initdb.d/:ro
-#    healthcheck:
-#      test: "/usr/bin/mysql --user=root --password=password --execute \"SHOW DATABASES;\""
-#      interval: 2s
-#      timeout: 20s
-#      retries: 10
+      - MYSQL_USER=system
+      - MYSQL_PASSWORD=system
+      - MYSQL_DATABASE=securityDB
+    volumes:
+#      - ./mysql/data:/var/lib/mysql:rw # NOK NON RIESCE A SCRIVERE SU PARTIZIONI NTFS
+#      - ~/mysql/data:/var/lib/mysql # NOK NON SI RIESCE A CAPIRE DOVE PUNTA, NON E' LA HOME
+      - /home/andrea/mysql/data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uandrea", "-pandrea"] # OK
+#      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "andrea", "-pandrea"] # OK
+      interval: 10s # SPECIFICA IL TEMPO O L'INTERVALLO TEMPORALE DA ASPETTARE PRIMA DI ESEGUIRE IL PROCESSO DI HEALTHCHECK SARA' ESEGUITO E QUINDI LA SUA TEMPORIZZAZIONE ( DEFAULT = 30s )
+      timeout: 60s # DEFINISCE LA DURATA TEMPORALE PER ASPETTARE CHE UN HEALTHCHECK RITORNI UN EXIT CODE PRIMA DI DICHIARARLO FAILED ( DEFAULT = 30s )
+      retries: 5 # USATO PER DEFINIRE IN NUMERO DI TENTATIVI HEALTHCHECK FALLITI RICHIESTI PER DICHIARARE UN CONTAINER COME UNHEALTHY ( DEFAULT = 3 )
+      start_period: 20s ( DEFAULT = 0s ) # SPECIFICA IL NUMERO DI SECONDI CHE IL CONTAINER HA BISOGNO PER IL BOOTSTRAP; DURANTE QUESTO PERIODO, UN CONTROLLO HEALTCHECK CON UN CODICE D'USCITA MAGGIORE DI 1 NON MARCHERA' IL CONTAINER COME UNHEALTHY, MENTRE UN CODICE UGUALE A 0 MARKERA' IL CONTAINER COME HEALTHY
+
+  rabbitmq:
+    container_name: "rabbitmq"
+    image: rabbitmq:3.8-management
+    environment:
+      - RABBITMQ_DEFAULT_USER=rabbit
+      - RABBITMQ_DEFAULT_PASS=rabbit
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.11
+
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+    container_name: es01
+    hostname: es01
+# sysctl: setting key "vm.max_map_count": Read-only file system -> IN THE HOST sudo vi /etc/sysctl.conf -> vm.max_map_count=262144 -> sudo sysctl --system -> PER VERIFICA: sysctl vm.max_map_count
+#    command: '"vm.max_map_count=262144" >> /etc/sysctl.conf' # /usr/local/bin/docker-entrypoint.sh: line 37: exec: vm.max_map_count=262144: not found
+#    command: "su root -c 'sysctl -w vm.max_map_count=262144'" # sysctl: setting key "vm.max_map_count": Read-only file system
+#    command: ["sh", "-e", "/mnt/init.sh"] # sh: /mnt/init.sh: No such file or directory
+#    privileged: true
+#    user: root
+    ports:
+      - 9200:9200
+    environment:
+      - node.name=es01
+      - cluster.name=es-docker-cluster
+      - discovery.seed_hosts=es01,es02
+#      - cluster.initial_master_nodes=es01,es02 PER PROBLEMI DI ELEGIBILITA' MASTER (master not discovered or elected yet, an election requires two nodes with ids)
+      - cluster.initial_master_nodes=es01
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - data01:/usr/share/elasticsearch/data
+#      - ./init.sh:/mnt/init.sh
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.7
+    extra_hosts:
+      - "es02:172.22.0.8"
+
+  es02:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+    container_name: es02
+    hostname: es02
+    ports:
+      - 9201:9200
+    environment:
+      - node.name=es02
+      - cluster.name=es-docker-cluster
+      - discovery.seed_hosts=es01,es02
+#      - cluster.initial_master_nodes=es01,es02 PER PROBLEMI DI ELEGIBILITA' MASTER (master not discovered or elected yet, an election requires two nodes with ids)
+      - cluster.initial_master_nodes=172.22.0.7
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - data02:/usr/share/elasticsearch/data
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.8
+    extra_hosts:
+      - "es01:172.22.0.7"
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.15.2
+    container_name: logstash
+    hostname: logstash
+    ports:
+      - 9600:9600
+      - 8089:8089
+    volumes:
+      - type: bind
+        source: ./Logging/Logstash/settings/logstash.yml
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+      - type: bind
+        source: ./Logging/Logstash/pipelines
+        target: /usr/share/logstash/pipeline
+        read_only: true
+    environment:
+      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.9
+    depends_on:
+      - es01
+      - es02
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.15.2
+    container_name: kibana
+    ports:
+      - 5601:5601
+    environment:
+     - SERVERNAME=localhost
+     - ELASTICSEARCH_URL=http://es01:9200
+#     - ELASTICSEARCH_HOSTS=http://es01:9200
+     - ELASTICSEARCH_HOSTS='["http://es01:9200","http://es02:9201"]'
+#      ELASTICSEARCH_USERNAME: kibana_system
+#      ELASTICSEARCH_PASSWORD: CHANGEME
+#      ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES: $CERTS_DIR/ca/ca.crt
+#      SERVER_SSL_ENABLED: "true"
+#      SERVER_SSL_KEY: $CERTS_DIR/kib01/kib01.key
+#      SERVER_SSL_CERTIFICATE: $CERTS_DIR/kib01/kib01.crt
+    volumes:
+      - certs:/etc/certs #$CERTS_DIR
+      - ./Logging/Kibana/kibana.yml:/usr/share/kibana/config/kibana.yml
+    networks:
+      ssmnet:
+        ipv4_address: 172.22.0.20
+#    depends_on: {"es01": {"condition": "service_healthy"}}
+    depends_on:
+      - es01
+      - es02
+
+volumes:
+  data01:
+    driver: local
+  data02:
+    driver: local
+  certs:
+    driver: local
 
 #volumes:
 #    mysql_data:

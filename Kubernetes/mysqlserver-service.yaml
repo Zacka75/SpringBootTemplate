@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: mysqlserver
+  name: mysqlserver
+  namespace: template
+spec:
+  ports:
+    - name: "3306"
+      port: 3306
+      targetPort: 3306
+      nodePort: 30001
+  selector:
+    io.kompose.service: mysqlserver
+  type: NodePort
+status:
+  loadBalancer: {}

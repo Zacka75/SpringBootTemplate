@@ -1,0 +1,10 @@
+keycloak:
+  auth-server-url: http://10.142.0.6:8080/auth
+  realm: linearsystem
+  bearer-only: true
+  public-client: true
+  use-resource-role-mappings: false   
+  resource: springboot-mc
+  credentials:
+    secret: 6ec171d9-06b7-4a18-b557-9d750f8537ea  
+  

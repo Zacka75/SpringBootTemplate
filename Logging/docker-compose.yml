@@ -1,0 +1,159 @@
+version: '3.7'
+
+# https://www.cloudsavvyit.com/14508/how-to-assign-a-static-ip-to-a-docker-container/
+networks:
+
+  logging-net:
+    driver: bridge
+#    driver: overlay	
+    ipam:
+      config:
+        - subnet: 172.22.0.0/16
+#    external:
+#      name: ssmnet
+
+# https://github.com/elastic/stack-docker/blob/master/docker-compose.yml
+
+services:
+
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+#    build: ./Elasticsearch
+    container_name: es01
+    hostname: es01
+# sysctl: setting key "vm.max_map_count": Read-only file system -> IN THE HOST sudo vi /etc/sysctl.conf -> vm.max_map_count=262144 -> sudo sysctl --system -> PER VERIFICA: sysctl vm.max_map_count
+#    command: '"vm.max_map_count=262144" >> /etc/sysctl.conf'
+#    command: "su root -c 'sysctl -w vm.max_map_count=262144'"
+#    command: ["sh", "-e", "/mnt/init.sh"]
+#    privileged: true
+#    user: root
+    ports:
+      - 9200:9200
+    environment:
+      - node.name=es01
+      - cluster.name=es-docker-cluster
+      - discovery.seed_hosts=es01,es02
+#      - cluster.initial_master_nodes=es01,es02 PER PROBLEMI DI ELEGIBILITA' MASTER (master not discovered or elected yet, an election requires two nodes with ids)
+      - cluster.initial_master_nodes=es01
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - data01:/usr/share/elasticsearch/data
+#      - ./init.sh:/mnt/init.sh
+    networks:
+      logging-net:
+        ipv4_address: 172.22.0.3
+    extra_hosts:
+      - "es02:172.22.0.4"
+
+  es02:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.15.2
+#    build: ./Elasticsearch
+    container_name: es02
+    hostname: es02
+#    ports:
+#      - 9201:9200
+    environment:
+      - node.name=es02
+      - cluster.name=es-docker-cluster
+      - discovery.seed_hosts=es01,es02
+#      - cluster.initial_master_nodes=es01,es02 PER PROBLEMI DI ELEGIBILITA' MASTER (master not discovered or elected yet, an election requires two nodes with ids)
+      - cluster.initial_master_nodes=172.22.0.3
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - data02:/usr/share/elasticsearch/data
+    networks:
+#      - logging-net
+      logging-net:
+        ipv4_address: 172.22.0.4
+    extra_hosts:
+      - "es01:172.22.0.3"
+
+  kibana:
+#    image: docker.elastic.co/kibana/kibana:${VERSION}
+    image: docker.elastic.co/kibana/kibana:7.15.2
+    container_name: kibana
+    ports:
+      - 5601:5601
+    environment:
+     - SERVERNAME=localhost
+     - ELASTICSEARCH_URL=http://es01:9200
+     - ELASTICSEARCH_HOSTS=http://es01:9200
+#     - ELASTICSEARCH_HOSTS='["http://es01:9200","http://es02:9201"]'
+#      ELASTICSEARCH_USERNAME: kibana_system
+#      ELASTICSEARCH_PASSWORD: CHANGEME
+#      ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES: $CERTS_DIR/ca/ca.crt
+#      SERVER_SSL_ENABLED: "true"
+#      SERVER_SSL_KEY: $CERTS_DIR/kib01/kib01.key
+#      SERVER_SSL_CERTIFICATE: $CERTS_DIR/kib01/kib01.crt
+#     - ./Kibana/kibana.yml:/usr/share/kibana/config/kibana.yml
+    volumes:
+      - certs:/etc/certs #$CERTS_DIR
+      - ./Kibana/kibana.yml:/usr/share/kibana/config/kibana.yml
+#      - type: bind
+#        source: ./Kibana/kibana.yml
+#        target: /usr/share/kibana/config/kybana.yml
+#        read_only: true
+    networks:
+      - logging-net
+#    depends_on: {"es01": {"condition": "service_healthy"}}
+    depends_on:
+      - es01
+      - es02
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.15.2
+#    build:
+#      context: logstash/
+#      args:
+#        ELK_VERSION: $ELK_VERSION
+    container_name: logstash
+    hostname: logstash
+    ports:
+      - 9600:9600
+      - 8089:8089
+    volumes:
+#    - settings:/usr/share/logstash/pipeline/
+#     - ./settings/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+#    - ./settings/pipelines.yml:/usr/share/logstash/config/pipelines.yml
+#    - ./pipelines:/usr/share/logstash/pipeline:ro
+#    - ./data:/usr/share/logstash/data
+      - type: bind
+        source: ./Logstash/settings/logstash.yml
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+      - type: bind
+        source: ./Logstash/pipelines
+        target: /usr/share/logstash/pipeline
+        read_only: true
+#      - type: bind
+#        source: ./data
+#        target: /usr/share/logs/
+#        read_only: true
+    environment:
+      LS_JAVA_OPTS: "-Xmx256m -Xms256m"
+#    depends_on:
+#      - elasticsearch
+    networks:
+      - logging-net
+    depends_on:
+      - es01
+      - es02
+
+volumes:
+  data01:
+    driver: local
+  data02:
+    driver: local
+  certs:
+    driver: local
+

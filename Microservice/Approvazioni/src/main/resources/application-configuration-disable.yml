@@ -1,0 +1,38 @@
+# CONFIGURATION CLIENT
+spring:
+  cloud:
+    config:
+      enabled: false
+#      fail-fast: true
+#      server.git:
+#        uri: file://${user.dir}/config-local-git
+#        cloneOnStart: true
+      discovery:
+        enabled: false
+#        service-id: Template 
+#        profile: prod
+#        send-state: true
+        
+#  config.import: configserver:http://localhost:8888
+
+#spring.cloud.config.uri=http://configurationserver:8888
+#spring.cloud.config.uri=http://localhost:8888
+#spring.cloud.config.uri=http://172.22.0.3:8888
+
+#spring.cloud.config.server.git.uri=file:///media/D/workspaceJ2EE/Spring/SpringBootTemplate/Cloud/ConfigurationServer/config-local-git
+#NOspring.cloud.config.server.git.basedir.path=config-local-git
+#spring.cloud.config.server.git.uri: file://${user.home}/config-local-git
+#NOK:spring.cloud.config.server.git.uri: file://${project.build.directory}/config-local-git
+#OK:spring.cloud.config.server.git.uri=file:///media/veracrypt1/workspaceMDM/MDM-BE/MDM_Cloud/ConfigurationServer/config-local-git
+# spring.cloud.config.server.git.uri=file://${user.dir}/config-local-git
+
+#DEPRECATED: spring.cloud.config.uri: http://localhost:8888 - https://user:secret@myconfig.mycompany.com
+#IN: spring.config.import: configserver:http://localhost:8888
+#spring.config.import: "optional:configserver:" o spring.config.import=optional:configserver:
+
+# spring.config.import=configserver:http://localhost:8888
+#spring.config.import=optional:configserver:http://configurationserver:8888
+#spring.config.import=optional:configserver:'http://localhost:8888' 
+
+#Verify any repository issue in service startup
+# spring.cloud.config.server.git.cloneOnStart=true

@@ -1,0 +1,17 @@
+WEB: http://192.168.49.2:5601/ (http://192.168.49.2:30008/status)
+
+- Add data
+
+- Create index pattern ( https://www.elastic.co/guide/en/kibana/7.15/index-patterns.html )
+- name: log*
+- timestamp: @timestamp
+
+- Dev Tools - elenco endpoint - cercare GET _cat/indices e cliccare su PLAY
+  Scrivere gli endpoint: PUT sample -> 
+
+6) Con il browser andare su localhost:5601 per vedere la Dashboard di Kibana
+
+7) Nel menu delle impostazioni, creare in indice di nome: logstash-* e Time-field name: @timestamp
+
+8) Andare nel menu Discover ed analizzare i log
+

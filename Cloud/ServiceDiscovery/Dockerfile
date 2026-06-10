@@ -1,11 +1,12 @@
-FROM openjdk:8-jre-alpine AS BUILD
+#FROM openjdk:8-jre-alpine AS BUILD
+FROM adoptopenjdk/openjdk8:alpine-slim AS BUILD
 
 MAINTAINER Andrea
 
 VOLUME /tmp
 
 #The project JAR file is added to the container as app.jar and then #executed in the ENTRYPOINT
-ADD target/ServiceDiscovery-0.0.1-SNAPSHOT.jar ServiceDiscovery-0.0.1-docker.jar
+ADD target/ServiceDiscovery-1.0.0.jar ServiceDiscovery-1.0.0-docker.jar
 
 #ARG JAR_FILE
 
@@ -35,4 +36,4 @@ EXPOSE 8761
 # To reduce Tomcat startup time we added a system property pointing # to “/dev/urandom” as a source of entropy.
 #ENTRYPOINT ["java", "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8002", "-jar", "consumer-docker.jar"]
 #ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom" ,"-jar","target/SSM_Voucher-1.0.0.jar"]
-ENTRYPOINT ["java", "-jar", "ServiceDiscovery-0.0.1-docker.jar"]
+ENTRYPOINT ["java", "-jar", "ServiceDiscovery-1.0.0-docker.jar", "--spring.profiles.active=docker"]

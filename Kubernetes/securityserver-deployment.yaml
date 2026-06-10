@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: ./kompose convert -f ../docker-compose.yml
+    kompose.version: 1.31.2 (a92241f79)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: securityserver
+  name: securityserver
+  namespace: template
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: securityserver
+  strategy: {}
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: ./kompose convert -f ../docker-compose.yml
+        kompose.version: 1.31.2 (a92241f79)
+      creationTimestamp: null
+      labels:
+        io.kompose.network/springboottemplate-ssmnet: "true"
+        io.kompose.service: securityserver
+    spec:
+      containers:
+        - name: securityserver
+#          image: infoserviziweb/securityserver
+          image: securityserver
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+              hostPort: 8081
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: securityserver-claim0
+              mountPath: /settings
+      hostname: securityserver
+      restartPolicy: Always
+      volumes:
+        - name: securityserver-claim0
+          configMap:
+            name: securityserver-configmap
+#            defaultMode: 0744
+            items:
+            - key: "application.properties"
+              path: "application.properties"
+            - key: "application-dev.properties"
+              path: "application-dev.properties"
+            - key: "application-eureka.properties"
+              path: "application-eureka.properties"
+            - key: "application-jpa.properties"
+              path: "application-jpa.properties"
+            - key: "application-mysql.properties"
+              path: "application-mysql.properties"
+status: {}
